@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
+import { DatasheetDownloads } from "@/components/DatasheetDownloads";
 import { ProductCTA } from "@/components/ProductCTA";
 import { ProductHero } from "@/components/ProductHero";
 import { HightechTip } from "@/components/HightechTip";
 import { FAQList } from "@/components/FAQList";
 import { JsonLd } from "@/components/JsonLd";
+import { toneDatasheet, type LineaIrToneId } from "@/lib/datasheets";
 import { getNanoProduct, release, truth } from "@/lib/truth";
 import { toneName } from "@/lib/tones";
 
@@ -240,6 +242,7 @@ export default async function TonePage({ params }: { params: Promise<{ tone: str
             </table>
           </div>
           {extra.vltNote ? <p className="install-times-note">{extra.vltNote}</p> : null}
+          <DatasheetDownloads items={[toneDatasheet(film.id as LineaIrToneId, "casa")]} />
         </div>
       </section>
       <section className="section">

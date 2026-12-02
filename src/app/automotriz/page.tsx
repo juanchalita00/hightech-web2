@@ -8,6 +8,7 @@ import { JaliscoLaw } from "@/components/JaliscoLaw";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadMagnet } from "@/components/LeadMagnet";
 import { PriceBlock } from "@/components/PriceBlock";
+import { AutomotiveToneDatasheets } from "@/components/AutomotiveToneDatasheets";
 import { ProductCTA } from "@/components/ProductCTA";
 import { HightechTip } from "@/components/HightechTip";
 import { Icon } from "@/components/Icon";
@@ -106,6 +107,7 @@ export default function AutomotivePage() {
             footnote="Un vehículo más grande se cotiza aparte. Garantía de 10 años."
           />
           <p className="tone-cta"><Link className="button button-secondary" href="/peliculas/nanoceramica/">¿Cuál tono me conviene? <Icon name="arrow" size={18} /></Link></p>
+          <AutomotiveToneDatasheets />
         </div>
       </section>
 
