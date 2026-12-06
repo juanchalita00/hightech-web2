@@ -45,7 +45,28 @@
 .missIcon { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; margin-bottom: 1.2rem; border-radius: 50%; background: var(--accent-soft); color: var(--brand); }
 .missTitle { margin: 0 0 1rem; font-family: var(--font-overpass), var(--font-body), sans-serif; font-size: clamp(1.75rem, 6vw, 2.6rem); line-height: 1.1; letter-spacing: -.02em; color: var(--brand-deep); }
 .missText { margin: 0 0 .75rem; font-size: 1.08rem; color: var(--ink); }
-.typed { margin: 1rem 0 0; padding: .7rem 1rem; border-radius: var(--radius-sm); background: var(--surface-alt); color: var(--ink-soft); font-size: .95rem; overflow-wrap: anywhere; }
-.typed strong { color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.missHelp { margin-top: 1.6rem; }
+
+/* Buscador de folio (índice y 404). La casilla mide 18 px: con menos de 16 px el iPhone hace zoom. */
+.search { margin-top: 1.4rem; }
+.searchLabel { display: block; margin: 0 0 .25rem; font-weight: 800; font-size: 1.02rem; color: var(--brand-deep); }
+.searchHint { margin: 0 0 .7rem; font-size: .95rem; color: var(--ink-soft); }
+.searchRow { display: flex; flex-direction: column; gap: .7rem; }
+.searchInput {
+  width: 100%; min-height: 52px; padding: .7rem 1rem;
+  border: 2px solid #b9c3d6; border-radius: var(--radius-sm); background: white; color: var(--ink);
+  font: inherit; font-size: 1.125rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+}
+.searchInput::placeholder { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.searchInput:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--brand); }
+.searchInput[aria-invalid="true"] { border-color: #b42318; }
+.searchButton { width: 100%; min-height: 52px; font-size: 1.02rem; cursor: pointer; }
+.searchError { margin: .8rem 0 0; padding: .7rem 1rem; border-radius: var(--radius-sm); background: #fef3f2; border: 1px solid #fecdca; color: #8a1c12; font-weight: 650; }
+
+@media (min-width: 640px) {
+  .searchRow { flex-direction: row; }
+  .searchInput { flex: 1 1 auto; }
+  .searchButton { width: auto; flex: 0 0 auto; padding-inline: 1.6rem; }
+}
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
 .actions > a { flex: 1 1 14rem; }

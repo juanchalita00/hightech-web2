@@ -46,6 +46,9 @@ for(const rel of ['src/app/certificados/[folio]/page.tsx','src/app/certificados/
   const text=src(rel);
   if(/\b(metadata|generateMetadata)\b/.test(text) && !text.includes('certificadoMetadata(')) errors.push(`${rel}: los metadatos deben salir de certificadoMetadata (noindex).`);
 }
+// Límite de consultas (adenda 5): el middleware debe cubrir /certificados y /certificados/* y responder 429.
+const mw=src('src/middleware.ts');
+if(!mw.includes('"/certificados"')||!mw.includes('"/certificados/:path*"')||!mw.includes('status: 429')) errors.push('src/middleware.ts: falta el límite de consultas de /certificados (matcher o 429).');
 const nextConfig=src('next.config.ts');
 if(!nextConfig.includes('"/certificados/:path*"')||!nextConfig.includes('X-Robots-Tag')) errors.push('Certificados: falta el header X-Robots-Tag en next.config.ts.');
 

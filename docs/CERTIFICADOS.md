@@ -10,35 +10,60 @@ Folios vigentes (adenda 4 de Groki, 6-dic-2026):
 | `HT-26-3XPDM` | José Manuel Navarro Saucedo | `public/certificados/HT-26-3XPDM-tf8i9ggz7j56.pdf` |
 | `HT-26-XEXNS` | Alejandro Pantoja Munguia | `public/certificados/HT-26-XEXNS-mx664rhk4saf.pdf` |
 
-Los PDF son copias exactas de los «-digital» de `certificados-curso-2026-12/v3/` (no los de imprenta ni impresión). Los folios de prueba `HT-CUR-2026-001` y `-002` se quitaron y ya dan 404.
+Los PDF son copias exactas de los «-digital» de `certificados-curso-2026-12/v3/` (no los de imprenta ni impresión); en `fab3390` se cambiaron por la versión con rúbrica (14:12). Los folios de prueba `HT-CUR-2026-001` y `-002` se quitaron y ya dan 404.
 
 ## Qué hay
 
 | Pieza | Archivo |
 |---|---|
 | Datos (la única fuente) | `content/certificados.json` |
-| Búsqueda, fechas y metadatos | `src/lib/certificados.ts` |
+| Búsqueda, normalización (`normalizeFolio`, `parseFolioInput`), fechas y metadatos | `src/lib/certificados.ts` |
+| Buscador `/certificados/` (200, noindex) | `src/app/certificados/page.tsx` |
+| El formulario (índice y 404) | `src/app/certificados/FolioSearch.tsx` (+ `FolioBuscado.tsx`, que lo precarga en el 404) |
 | Folio válido | `src/app/certificados/[folio]/page.tsx` |
-| Folio que no existe (404) | `src/app/certificados/not-found.tsx` |
-| `/certificados/` sin folio (404) | `src/app/certificados/page.tsx` |
+| Folio que no existe (404 con buscador) | `src/app/certificados/not-found.tsx` |
+| Redirección del buscador (307) y límite de consultas (429) | `src/middleware.ts` |
 | Estilo | `src/app/certificados/certificados.module.css` (tokens de `globals.css`) |
 | `X-Robots-Tag: noindex, nofollow` | `next.config.ts` → `headers()` |
 | PDF de cada folio | `public/certificados/<FOLIO>-<código>.pdf`, referenciado en el campo `pdf` |
-| Candados | `scripts/validate-content.mjs` y `scripts/validate-seo.mjs` |
+| Candados | `scripts/validate-content.mjs` y `scripts/validate-seo.mjs` (este revisa también que el middleware cubra `/certificados`) |
 
 Reglas:
 
 - **Marca:** en toda la página de certificados se escribe «Hightech Polarizados», pegado (corrección de Fer, 6-dic-2026). Sale del campo `emisor` de `content/certificados.json`. `validate:content` falla si la marca aparece separada en dos palabras en los archivos de certificados.
 - **Sello:** «Certificado válido» y, debajo, «Emitido por Hightech Polarizados».
 - **Folio:** `HT-AA-XXXXX`, con 5 caracteres al azar del alfabeto `23456789ABCDEFGHJKMNPQRSTUVWXYZ` (sin 0, 1, I, L, O). No son consecutivos. `validate:content` rechaza cualquier otro formato.
-- No hay índice ni lista de folios. `/certificados/` responde 404.
+- `/certificados/` es el **buscador** (200, `noindex`): título, una línea de ayuda, la casilla «Escribe el folio de tu certificado» y el botón «Consultar». **No lista folios** ni nombres. Sin captcha.
 - Solo se publica el **nombre**, completo y en un solo campo (`nombre`). Ningún otro dato personal (ni correo, ni teléfono, ni CURP). `validate:content` falla si aparece otro campo.
-- El folio se encuentra sin importar mayúsculas, espacios ni guiones largos: `ht-26-3xpdm` encuentra `HT-26-3XPDM`.
+- **Normalización** (una sola función, `normalizeFolio` en `src/lib/certificados.ts`, que usan el buscador, el middleware y `[folio]`): quita espacios por fuera y por dentro, pasa a mayúsculas, cuenta los guiones largos como guion normal y acepta guiones de más o de menos. `ht 26 xexns`, `HT26XEXNS`, `ht--26--xexns` y `ht-26-xexns` llevan todos a `HT-26-XEXNS`.
 - Fuera de Google: `noindex, nofollow` en la página y en el header. No va en `sitemap.ts`, ni en `content/routes.json`, ni en el menú, ni en enlaces internos. **No** se bloquea en `robots.txt`: Google tiene que poder entrar para ver el `noindex`. `validate:seo` revisa todo esto.
-- Folio que no existe: 404, tono amable, WhatsApp y teléfono tomados de `content/publication-truth.json`.
+- Folio que no existe: 404, tono amable, el buscador precargado, y WhatsApp y teléfono tomados de `content/publication-truth.json`.
 - En estas páginas se oculta el botón flotante de WhatsApp (regla `:has()` en `certificados.module.css`, solo aplica aquí): en el celular tapaba los datos, y el 404 ya trae su propio botón. El aviso de cookies sí se muestra.
-- Ojo: en Next 16, el 404 de una ruta dinámica (`notFound()`) llega con el HTML vacío y se pinta con JavaScript (pasa igual en `/blog/<slug>` del sitio). El código 404 y el `noindex` sí van en la respuesta; sin JavaScript no se ve el texto.
+- Ojo: en Next 16, el 404 de una ruta dinámica (`notFound()`) llega con el HTML vacío y se pinta con JavaScript (pasa igual en `/blog/<slug>` del sitio). El código 404 y el `noindex` sí van en la respuesta; sin JavaScript no se ve el texto (ni el buscador de esa pantalla). El buscador de `/certificados/` sí funciona sin JavaScript.
 - El QR de los PDF apunta a la URL **sin** diagonal final. El sitio tiene `trailingSlash: true`, así que responde 308 a `…/<FOLIO>/` y luego 200. Funciona; es un salto extra.
+
+## Buscador
+
+- Es un **form GET** normal a `/certificados/?folio=...`: funciona igual con y sin JavaScript (probado con Chrome en los dos modos).
+- `src/middleware.ts` lee `folio` con `parseFolioInput`:
+  - si sirve → **307** a `/certificados/<FOLIO>/` (ya con la diagonal final, para no sumar un 308);
+  - si viene **vacío** → la página se queda en `/certificados/` y dice «Escribe el folio. Lo encuentras en tu certificado, junto al código QR.»;
+  - si es **basura** (símbolos, más de 40 caracteres) → se queda y dice «Eso no parece un folio. Escríbelo como viene en tu certificado: empieza con HT.»;
+  - un folio con buena forma que no existe → 307 → **404** con el mismo buscador, precargado con lo que se buscó.
+- El `action` del form es `/certificados/` (con diagonal). `/certificados?folio=...` sin diagonal también funciona: 308 → 307.
+- Casilla: `label` real, `autocomplete="off"`, `autocapitalize="characters"`, `inputmode="text"`, letra de 18 px (con menos de 16 px el iPhone hace zoom), foco visible de 3 px. El error va con `aria-invalid`, `aria-describedby` y `role="alert"`.
+- **Privacidad:** `FolioSearch.tsx` y `FolioBuscado.tsx` **no** importan `src/lib/certificados.ts`. Si lo hicieran, `content/certificados.json` (nombres y folios) acabaría en el JavaScript del navegador. Comprobación: `grep -rl -e Navarro -e Pantoja .next/static` no debe encontrar nada.
+
+## Límite de consultas (429)
+
+- En `src/middleware.ts`, **solo** para `/certificados` y `/certificados/*` (página, buscador y PDF). El resto del sitio no cuenta ni se bloquea.
+- **30 solicitudes por minuto por IP**, en ventana fija (empieza con la primera solicitud de esa IP y dura 60 s).
+- La IP sale de `x-real-ip` o, si no está, del primer valor de `x-forwarded-for`. En Vercel esos headers los pone la plataforma. Fuera de Vercel (por ejemplo, `npm run start` sin proxy) los puede mandar cualquiera; así es como se prueba.
+- Al pasarse: **429** con `Retry-After` (segundos que faltan), `Cache-Control: no-store`, `X-Robots-Tag: noindex, nofollow` y una página corta con la marca y el teléfono: «Hiciste muchas consultas seguidas. Espera un minuto y vuelve a intentar.».
+- **El contador vive en memoria y es por instancia.** Cada instancia del servidor (en Vercel, cada función o región que esté despierta) lleva su propia cuenta y la pierde al reiniciarse. Sirve para frenar a quien pruebe folios a mano o con un script sencillo; no frena un ataque repartido entre muchas IPs o instancias. Para que el Map no crezca sin fin, cada minuto se borran las ventanas vencidas, y si hay más de 10,000 IPs se borran las más viejas.
+- **Mejora recomendada:** una regla de **rate limit en Vercel Firewall (WAF)** para `/certificados`, configurada en el panel de Vercel del proyecto (Firewall → reglas personalizadas → Rate limit). Esa cuenta es global y se aplica antes de llegar al sitio. **Rod no tiene acceso al equipo `hightech4` en Vercel**: la tiene que configurar quien administre ese equipo. Cuando exista, el límite del middleware puede quedarse como segunda capa.
+- Para cambiar los números: `CERT_LIMIT` y `CERT_WINDOW_MS` en `src/middleware.ts`.
+- El middleware sigue respondiendo **410** en `/author`, `/wp-admin`, `/wp-login.php` y `/wp-sitemap-users-1.xml`, como antes; solo se agregaron `/certificados` y `/certificados/:path*` a su `matcher`.
 
 ## Corregir un nombre (por ejemplo, Munguia → Munguía)
 

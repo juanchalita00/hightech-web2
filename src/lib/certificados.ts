@@ -24,7 +24,17 @@ export function certificadoMetadata(title: string, description: string, canonica
   };
 }
 
-/** Mayúsculas, sin espacios y con guiones normales: "ht-26-3xpdm " → "HT-26-3XPDM". */
+/** Largo máximo que se acepta en el buscador (un folio real mide 11). */
+export const FOLIO_MAX_LENGTH = 40;
+
+/**
+ * La única normalización de folios (buscador, /certificados/[folio] y validación).
+ * - quita espacios por fuera y por dentro, y pasa a mayúsculas;
+ * - guiones raros (‐ – — −) cuentan como guion normal;
+ * - con guiones de más o de menos, un folio HT + 2 dígitos + 5 caracteres queda como HT-AA-XXXXX:
+ *   "ht 26 xexns", "HT26XEXNS", "ht--26-xexns" → "HT-26-XEXNS".
+ * Lo que no tiene esa forma solo se limpia (y luego no se encuentra).
+ */
 export function normalizeFolio(raw: string): string {
   let value = raw;
   try {
@@ -32,11 +42,31 @@ export function normalizeFolio(raw: string): string {
   } catch {
     // Si el folio trae un % suelto se usa tal cual.
   }
-  return value
+  const clean = value
     .normalize("NFKC")
     .replace(/[‐-―−]/g, "-")
     .replace(/\s+/g, "")
     .toUpperCase();
+  const compact = clean.replace(/-+/g, "");
+  const match = compact.match(/^HT(\d{2})([A-Z0-9]{5})$/);
+  if (match) return `HT-${match[1]}-${match[2]}`;
+  return clean.replace(/-{2,}/g, "-").replace(/^-+|-+$/g, "");
+}
+
+export type FolioInput = { ok: true; folio: string } | { ok: false; reason: "vacio" | "invalido" };
+
+/**
+ * Lo que escribe la persona en el buscador:
+ * - vacío → se queda en /certificados con un mensaje;
+ * - basura (símbolos, demasiado largo) → se queda con un mensaje;
+ * - lo demás → se busca en /certificados/<FOLIO>/ (si no existe, ahí sale el 404 amable).
+ */
+export function parseFolioInput(raw: string | undefined | null): FolioInput {
+  if (raw == null || raw.trim() === "") return { ok: false, reason: "vacio" };
+  const folio = normalizeFolio(raw);
+  if (!folio) return { ok: false, reason: "vacio" };
+  if (folio.length > FOLIO_MAX_LENGTH || !/^[A-Z0-9]+(?:-[A-Z0-9]+)*$/.test(folio)) return { ok: false, reason: "invalido" };
+  return { ok: true, folio };
 }
 
 /** Solo se encuentran los folios con estado VALIDO. */
