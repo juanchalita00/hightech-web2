@@ -79,7 +79,6 @@ export default async function CertificadoPage({ params }: { params: Promise<{ fo
             ) : null}
           </div>
           <footer className={styles.issuer}>
-            <p>Emitido por {certificadoEmisor}</p>
             <Image src="/brand/hightech-logo-tight.png" alt={certificadoEmisor} width={455} height={195} sizes="132px" />
           </footer>
         </article>
