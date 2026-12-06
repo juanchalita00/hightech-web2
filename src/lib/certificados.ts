@@ -1,8 +1,28 @@
+import type { Metadata } from "next";
 import data from "../../content/certificados.json";
 
 export type Certificado = (typeof data.certificados)[number];
 
 export const certificadoEmisor = data.emisor;
+
+// Fuera de Google: noindex en la página (y X-Robots-Tag en next.config.ts). No va en el sitemap ni en el menú.
+const robots = { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } };
+
+/**
+ * Metadatos de las páginas de certificados con la marca «Hightech Polarizados» (Fer, 6-dic-2026),
+ * en vez de la plantilla general del sitio. Solo aplica a /certificados.
+ */
+export function certificadoMetadata(title: string, description: string, canonical?: string): Metadata {
+  const full = `${title} | ${data.emisor}`;
+  return {
+    title: { absolute: full },
+    description,
+    ...(canonical ? { alternates: { canonical } } : {}),
+    robots,
+    openGraph: { type: "website", locale: "es_MX", siteName: data.emisor, title: full, description, images: [{ url: "/og/hightech-og.jpg", width: 1200, height: 630, alt: data.emisor }] },
+    twitter: { card: "summary_large_image", title: full, description, images: ["/og/hightech-og.jpg"] },
+  };
+}
 
 /** Mayúsculas, sin espacios y con guiones normales: "ht-cur-2026-001 " → "HT-CUR-2026-001". */
 export function normalizeFolio(raw: string): string {

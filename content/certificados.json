@@ -1,6 +1,6 @@
 {
-  "_nota": "Certificados que se validan en /certificados/[folio]/. Cómo agregar folios: docs/CERTIFICADOS.md. Solo el nombre de la persona; ningún otro dato personal.",
-  "emisor": "High Tech Polarizados",
+  "_nota": "Certificados que se validan en /certificados/[folio]/. Cómo agregar folios: docs/CERTIFICADOS.md. Solo el nombre de la persona; ningún otro dato personal. pdf: archivo en public/certificados/ con folio + código aleatorio de 10 o más caracteres.",
+  "emisor": "Hightech Polarizados",
   "certificados": [
     {
       "folio": "HT-CUR-2026-001",
@@ -12,7 +12,8 @@
       "lugar": "Zapopan, Jalisco",
       "taller": "Elite Car Detailing",
       "expedido": "2026-12-06",
-      "estado": "VALIDO"
+      "estado": "VALIDO",
+      "pdf": "/certificados/HT-CUR-2026-001-ttkqzmetyza6.pdf"
     },
     {
       "folio": "HT-CUR-2026-002",
@@ -24,7 +25,8 @@
       "lugar": "Zapopan, Jalisco",
       "taller": "Elite Car Detailing",
       "expedido": "2026-12-06",
-      "estado": "VALIDO"
+      "estado": "VALIDO",
+      "pdf": "/certificados/HT-CUR-2026-002-xmwvbsi9nei7.pdf"
     }
   ]
 }

@@ -67,9 +67,26 @@ for (const product of truth.nano) {
 const certificados = readJson("content/certificados.json");
 const certKeys = ["folio", "nombre", "curso", "inicio", "fin", "horas", "lugar", "taller", "expedido", "estado"];
 const certFolios = new Set();
+const certPdfs = new Set();
+// Marca de la página de certificados (Fer, 6-dic-2026): «Hightech Polarizados», pegada.
+if (certificados.emisor !== "Hightech Polarizados") errors.push('certificados.json: emisor debe ser "Hightech Polarizados".');
+for (const rel of ["content/certificados.json", "src/lib/certificados.ts", "docs/CERTIFICADOS.md"]) {
+  if (/High Tech/.test(fs.readFileSync(path.join(root, rel), "utf8"))) errors.push(`${rel}: la marca se escribe «Hightech», no «High Tech».`);
+}
+for (const file of fs.readdirSync(path.join(root, "src/app/certificados"), { recursive: true })) {
+  const full = path.join(root, "src/app/certificados", String(file));
+  if (fs.statSync(full).isFile() && /High Tech/.test(fs.readFileSync(full, "utf8"))) errors.push(`src/app/certificados/${file}: la marca se escribe «Hightech», no «High Tech».`);
+}
 for (const cert of certificados.certificados ?? []) {
   const label = cert.folio ?? "(sin folio)";
-  const extra = Object.keys(cert).filter((key) => !certKeys.includes(key));
+  // pdf es opcional; si está, el nombre no se puede adivinar: folio + código aleatorio de 10 o más caracteres.
+  if (cert.pdf != null) {
+    const expected = new RegExp(`^/certificados/${String(cert.folio).replace(/[-]/g, "\\-")}-[a-z0-9]{10,}\\.pdf$`);
+    if (typeof cert.pdf !== "string" || !expected.test(cert.pdf)) errors.push(`certificados ${label}: pdf debe ser /certificados/${label}-<código de 10+ caracteres>.pdf`);
+    else if (!fs.existsSync(path.join(root, "public", cert.pdf))) errors.push(`certificados ${label}: no existe public${cert.pdf}`);
+    certPdfs.add(String(cert.pdf).replace(/^\/certificados\//, ""));
+  }
+  const extra = Object.keys(cert).filter((key) => !certKeys.includes(key) && key !== "pdf");
   if (extra.length) errors.push(`certificados ${label}: campos no permitidos (${extra.join(", ")}). Solo el nombre como dato personal.`);
   for (const key of certKeys) if (cert[key] == null || cert[key] === "") errors.push(`certificados ${label}: falta ${key}.`);
   if (typeof cert.folio !== "string" || !/^HT-[A-Z]{2,5}-\d{4}-\d{3}(-[A-Z0-9]{4,})?$/.test(cert.folio)) errors.push(`certificados ${label}: folio con formato inesperado.`);
@@ -79,6 +96,13 @@ for (const cert of certificados.certificados ?? []) {
   for (const field of ["inicio", "fin", "expedido"]) if (!/^\d{4}-\d{2}-\d{2}$/.test(cert[field] ?? "")) errors.push(`certificados ${label}: ${field} debe ser AAAA-MM-DD.`);
   if (!["VALIDO", "REVOCADO"].includes(cert.estado)) errors.push(`certificados ${label}: estado debe ser VALIDO o REVOCADO.`);
   if (!Number.isFinite(cert.horas) || cert.horas <= 0) errors.push(`certificados ${label}: horas debe ser un número positivo.`);
+}
+
+const certDir = path.join(root, "public/certificados");
+if (fs.existsSync(certDir)) {
+  for (const file of fs.readdirSync(certDir)) {
+    if (!certPdfs.has(file)) errors.push(`public/certificados/${file}: no lo usa ningún folio de content/certificados.json (bórralo o agrégalo).`);
+  }
 }
 
 const paths = routes.map((r) => r.path);

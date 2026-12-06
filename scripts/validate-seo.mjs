@@ -40,8 +40,12 @@ const src=(p)=>fs.readFileSync(path.join(root,p),'utf8');
 if(routes.some(r=>r.path.startsWith('/certificados'))) errors.push('/certificados no debe estar en content/routes.json (alimenta el sitemap).');
 if(src('src/app/sitemap.ts').includes('certificados')) errors.push('sitemap.ts no debe incluir certificados.');
 if(src('src/app/robots.ts').includes('certificados')) errors.push('robots.ts no debe bloquear /certificados: Google tiene que ver el noindex.');
-const certPage=src('src/app/certificados/[folio]/page.tsx');
-if(!/index:\s*false,\s*follow:\s*false/.test(certPage)) errors.push('Certificados: falta robots noindex, nofollow en la página.');
+const certLib=src('src/lib/certificados.ts');
+if(!/index:\s*false,\s*follow:\s*false/.test(certLib)) errors.push('Certificados: falta robots noindex, nofollow en certificadoMetadata (src/lib/certificados.ts).');
+for(const rel of ['src/app/certificados/[folio]/page.tsx','src/app/certificados/page.tsx']){
+  const text=src(rel);
+  if(/\b(metadata|generateMetadata)\b/.test(text) && !text.includes('certificadoMetadata(')) errors.push(`${rel}: los metadatos deben salir de certificadoMetadata (noindex).`);
+}
 const nextConfig=src('next.config.ts');
 if(!nextConfig.includes('"/certificados/:path*"')||!nextConfig.includes('X-Robots-Tag')) errors.push('Certificados: falta el header X-Robots-Tag en next.config.ts.');
 

@@ -2,13 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
-import { certificadoEmisor, fechaLarga, getCertificado, getCertificadoFolios, rangoFechas } from "@/lib/certificados";
+import { certificadoEmisor, certificadoMetadata, fechaLarga, getCertificado, getCertificadoFolios, rangoFechas } from "@/lib/certificados";
 import { truth } from "@/lib/truth";
 import styles from "../certificados.module.css";
 
-// Fuera de Google: noindex en la página (y X-Robots-Tag en next.config.ts). No va en el sitemap ni en el menú.
-const robots = { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } };
-
+// noindex, nofollow: va en certificadoMetadata (y X-Robots-Tag en next.config.ts).
 export function generateStaticParams() {
   return getCertificadoFolios().map((folio) => ({ folio }));
 }
@@ -16,13 +14,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ folio: string }> }): Promise<Metadata> {
   const { folio } = await params;
   const cert = getCertificado(folio);
-  if (!cert) return { title: "Certificado no encontrado", robots };
-  return {
-    title: `Certificado válido ${cert.folio}`,
-    description: `Validación del certificado ${cert.folio}, emitido por ${certificadoEmisor}.`,
-    alternates: { canonical: `/certificados/${cert.folio}/` },
-    robots,
-  };
+  if (!cert) return certificadoMetadata("Certificado no encontrado", "Revisa el folio del certificado.");
+  return certificadoMetadata(
+    `Certificado válido ${cert.folio}`,
+    `Validación del certificado ${cert.folio}, emitido por ${certificadoEmisor}.`,
+    `/certificados/${cert.folio}/`,
+  );
 }
 
 export default async function CertificadoPage({ params }: { params: Promise<{ folio: string }> }) {
@@ -74,6 +71,12 @@ export default async function CertificadoPage({ params }: { params: Promise<{ fo
                 </div>
               ))}
             </dl>
+            {cert.pdf ? (
+              <a className={`button button-primary ${styles.download}`} href={cert.pdf} download={`Certificado-${cert.folio}.pdf`} type="application/pdf">
+                <Icon name="arrow" size={18} className={styles.downloadIcon} />
+                Descargar certificado (PDF)
+              </a>
+            ) : null}
           </div>
           <footer className={styles.issuer}>
             <p>Emitido por {certificadoEmisor}</p>

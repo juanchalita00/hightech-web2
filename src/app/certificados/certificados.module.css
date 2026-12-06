@@ -25,7 +25,11 @@
 .fact dd { margin: 0; font-size: 1.05rem; font-weight: 650; color: var(--ink); overflow-wrap: anywhere; }
 .status { display: inline-flex; align-items: center; gap: .4rem; padding: .15rem .7rem; border-radius: 999px; background: #dcfce7; color: #14532d; font-weight: 800; }
 
+.download { width: 100%; margin-top: 1.6rem; }
+.downloadIcon { transform: rotate(90deg); }
+
 @media (min-width: 640px) {
+  .download { width: auto; }
   .fact { grid-template-columns: 9rem 1fr; gap: 1rem; align-items: baseline; }
 }
 
