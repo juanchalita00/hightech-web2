@@ -35,6 +35,16 @@ const layout=fs.readFileSync(path.join(root,'src/app/layout.tsx'),'utf8');
 if(!layout.includes('organizationSchema()') || !layout.includes('websiteSchema()')) errors.push('Falta schema Organization/WebSite global.');
 if(!layout.includes('localBusinessSchema()')) errors.push('Falta LocalBusiness condicionado por gate NAP.');
 
+// Certificados: noindex (meta + X-Robots-Tag), fuera del sitemap y sin bloqueo en robots.txt (Google debe ver el noindex).
+const src=(p)=>fs.readFileSync(path.join(root,p),'utf8');
+if(routes.some(r=>r.path.startsWith('/certificados'))) errors.push('/certificados no debe estar en content/routes.json (alimenta el sitemap).');
+if(src('src/app/sitemap.ts').includes('certificados')) errors.push('sitemap.ts no debe incluir certificados.');
+if(src('src/app/robots.ts').includes('certificados')) errors.push('robots.ts no debe bloquear /certificados: Google tiene que ver el noindex.');
+const certPage=src('src/app/certificados/[folio]/page.tsx');
+if(!/index:\s*false,\s*follow:\s*false/.test(certPage)) errors.push('Certificados: falta robots noindex, nofollow en la página.');
+const nextConfig=src('next.config.ts');
+if(!nextConfig.includes('"/certificados/:path*"')||!nextConfig.includes('X-Robots-Tag')) errors.push('Certificados: falta el header X-Robots-Tag en next.config.ts.');
+
 if(release.production.napApproved===false && truth.contact.exactAddress!==null) errors.push('NAP cerrado=false pero existe dirección exacta en publication truth.');
 
 if(errors.length){console.error('\nSEO GATE FAILED\n');errors.forEach(e=>console.error(`- ${e}`));process.exit(1);}

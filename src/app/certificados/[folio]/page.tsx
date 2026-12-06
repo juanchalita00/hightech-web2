@@ -1,0 +1,90 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { Icon } from "@/components/Icon";
+import { certificadoEmisor, fechaLarga, getCertificado, getCertificadoFolios, rangoFechas } from "@/lib/certificados";
+import { truth } from "@/lib/truth";
+import styles from "../certificados.module.css";
+
+// Fuera de Google: noindex en la página (y X-Robots-Tag en next.config.ts). No va en el sitemap ni en el menú.
+const robots = { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } };
+
+export function generateStaticParams() {
+  return getCertificadoFolios().map((folio) => ({ folio }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ folio: string }> }): Promise<Metadata> {
+  const { folio } = await params;
+  const cert = getCertificado(folio);
+  if (!cert) return { title: "Certificado no encontrado", robots };
+  return {
+    title: `Certificado válido ${cert.folio}`,
+    description: `Validación del certificado ${cert.folio}, emitido por ${certificadoEmisor}.`,
+    alternates: { canonical: `/certificados/${cert.folio}/` },
+    robots,
+  };
+}
+
+export default async function CertificadoPage({ params }: { params: Promise<{ folio: string }> }) {
+  const { folio } = await params;
+  const cert = getCertificado(folio);
+  if (!cert) notFound();
+
+  const facts: { label: string; value: React.ReactNode }[] = [
+    { label: "Folio", value: cert.folio },
+    { label: "Curso", value: cert.curso },
+    { label: "Fechas", value: rangoFechas(cert.inicio, cert.fin) },
+    { label: "Duración", value: `${cert.horas} horas` },
+    { label: "Lugar", value: cert.lugar },
+    { label: "Taller", value: cert.taller },
+    { label: "Expedido", value: fechaLarga(cert.expedido) },
+    {
+      label: "Estado",
+      value: (
+        <span className={styles.status}>
+          <Icon name="check" size={16} />
+          Válido
+        </span>
+      ),
+    },
+  ];
+
+  return (
+    <section className={styles.page}>
+      <div className={styles.wrap}>
+        <p className={`eyebrow ${styles.kicker}`}>Validación de certificado</p>
+        <article className={styles.card} aria-labelledby="cert-estado">
+          <header className={styles.seal}>
+            <span className={styles.sealIcon} aria-hidden="true">
+              <Icon name="check" size={30} />
+            </span>
+            <div className={styles.sealText}>
+              <h1 id="cert-estado">Certificado válido</h1>
+              <p>Es real. Sus datos están abajo.</p>
+            </div>
+          </header>
+          <div className={styles.body}>
+            <p className={styles.label}>Otorgado a</p>
+            <p className={styles.name}>{cert.nombre}</p>
+            <dl className={styles.facts}>
+              {facts.map((fact) => (
+                <div className={styles.fact} key={fact.label}>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <footer className={styles.issuer}>
+            <p>Emitido por {certificadoEmisor}</p>
+            <Image src="/brand/hightech-logo-tight.png" alt={certificadoEmisor} width={455} height={195} sizes="132px" />
+          </footer>
+        </article>
+        <p className={styles.note}>
+          ¿Tienes una duda? Llámanos al{" "}
+          <a href={`tel:${truth.contact.phoneE164}`}>{truth.contact.phoneDisplay}</a>.
+        </p>
+      </div>
+    </section>
+  );
+}

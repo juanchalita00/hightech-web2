@@ -63,6 +63,24 @@ for (const product of truth.nano) {
   }
 }
 
+// Certificados: folio único y bien formado; solo el nombre como dato personal.
+const certificados = readJson("content/certificados.json");
+const certKeys = ["folio", "nombre", "curso", "inicio", "fin", "horas", "lugar", "taller", "expedido", "estado"];
+const certFolios = new Set();
+for (const cert of certificados.certificados ?? []) {
+  const label = cert.folio ?? "(sin folio)";
+  const extra = Object.keys(cert).filter((key) => !certKeys.includes(key));
+  if (extra.length) errors.push(`certificados ${label}: campos no permitidos (${extra.join(", ")}). Solo el nombre como dato personal.`);
+  for (const key of certKeys) if (cert[key] == null || cert[key] === "") errors.push(`certificados ${label}: falta ${key}.`);
+  if (typeof cert.folio !== "string" || !/^HT-[A-Z]{2,5}-\d{4}-\d{3}(-[A-Z0-9]{4,})?$/.test(cert.folio)) errors.push(`certificados ${label}: folio con formato inesperado.`);
+  const key = String(cert.folio).toUpperCase();
+  if (certFolios.has(key)) errors.push(`certificados ${label}: folio repetido.`);
+  certFolios.add(key);
+  for (const field of ["inicio", "fin", "expedido"]) if (!/^\d{4}-\d{2}-\d{2}$/.test(cert[field] ?? "")) errors.push(`certificados ${label}: ${field} debe ser AAAA-MM-DD.`);
+  if (!["VALIDO", "REVOCADO"].includes(cert.estado)) errors.push(`certificados ${label}: estado debe ser VALIDO o REVOCADO.`);
+  if (!Number.isFinite(cert.horas) || cert.horas <= 0) errors.push(`certificados ${label}: horas debe ser un número positivo.`);
+}
+
 const paths = routes.map((r) => r.path);
 if (new Set(paths).size !== paths.length) errors.push("Hay rutas duplicadas en content/routes.json");
 

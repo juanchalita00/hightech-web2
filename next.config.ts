@@ -31,7 +31,13 @@ const nextConfig: NextConfig = {
     };
     return [wwwToApex, ...base];
   },
-  async headers() { return [{ source: "/(.*)", headers: securityHeaders }]; },
+  async headers() {
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      // Validación de certificados: fuera de los buscadores (también va noindex en la página). No se bloquea en robots.txt.
+      { source: "/certificados/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+    ];
+  },
 };
 
 export default nextConfig;

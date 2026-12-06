@@ -1,0 +1,46 @@
+/* Validación de certificados: usa los tokens de globals.css. */
+
+.page { background: linear-gradient(180deg, var(--surface-alt), var(--surface) 60%); padding: clamp(2rem, 6vw, 5rem) 0 clamp(4rem, 8vw, 6rem); }
+/* Solo en esta página: sin botón flotante de WhatsApp (tapaba los datos en el celular; el 404 ya trae su botón). */
+:global(body):has(.page) :global(.float-whatsapp) { display: none; }
+
+.wrap { width: min(calc(100% - 2rem), 44rem); margin-inline: auto; }
+.kicker { margin: 0 0 1rem; }
+
+.card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-soft); }
+
+.seal { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; padding: clamp(1.25rem, 4vw, 1.9rem) clamp(1.25rem, 5vw, 2.4rem); background: var(--brand-night); color: white; }
+.seal::after { content: ""; position: absolute; inset: auto 0 0 0; height: 4px; background: linear-gradient(90deg, var(--solar-yellow), var(--solar-orange), var(--solar-magenta)); }
+.sealIcon { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: #15803d; color: white; box-shadow: 0 0 0 6px rgba(21, 128, 61, .25); }
+.sealText h1 { margin: 0; font-family: var(--font-overpass), var(--font-body), sans-serif; font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.05; letter-spacing: -.02em; color: white; }
+.sealText p { margin: .35rem 0 0; color: #c9d3f5; font-size: 1rem; }
+
+.body { padding: clamp(1.4rem, 5vw, 2.4rem); }
+.label { margin: 0 0 .2rem; text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; font-weight: 800; color: var(--ink-soft); }
+.name { margin: 0 0 1.6rem; font-family: var(--font-overpass), var(--font-body), sans-serif; font-size: clamp(1.55rem, 5.4vw, 2.2rem); line-height: 1.15; letter-spacing: -.015em; color: var(--brand-deep); overflow-wrap: anywhere; }
+
+.facts { display: grid; grid-template-columns: 1fr; margin: 0; border-top: 1px solid var(--line); }
+.fact { display: grid; grid-template-columns: 1fr; gap: .1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.fact dt { margin: 0; text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; font-weight: 800; color: var(--ink-soft); }
+.fact dd { margin: 0; font-size: 1.05rem; font-weight: 650; color: var(--ink); overflow-wrap: anywhere; }
+.status { display: inline-flex; align-items: center; gap: .4rem; padding: .15rem .7rem; border-radius: 999px; background: #dcfce7; color: #14532d; font-weight: 800; }
+
+@media (min-width: 640px) {
+  .fact { grid-template-columns: 9rem 1fr; gap: 1rem; align-items: baseline; }
+}
+
+.issuer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem clamp(1.4rem, 5vw, 2.4rem); background: var(--surface-blue); border-top: 1px solid var(--line); }
+.issuer p { margin: 0; font-weight: 750; color: var(--brand-deep); }
+.issuer img { display: block; width: 132px; height: auto; }
+
+.note { margin: 1.5rem 0 0; color: var(--ink-soft); font-size: .98rem; }
+.note a { color: var(--brand); font-weight: 750; }
+
+/* No encontrado */
+.missIcon { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; margin-bottom: 1.2rem; border-radius: 50%; background: var(--accent-soft); color: var(--brand); }
+.missTitle { margin: 0 0 1rem; font-family: var(--font-overpass), var(--font-body), sans-serif; font-size: clamp(1.75rem, 6vw, 2.6rem); line-height: 1.1; letter-spacing: -.02em; color: var(--brand-deep); }
+.missText { margin: 0 0 .75rem; font-size: 1.08rem; color: var(--ink); }
+.typed { margin: 1rem 0 0; padding: .7rem 1rem; border-radius: var(--radius-sm); background: var(--surface-alt); color: var(--ink-soft); font-size: .95rem; overflow-wrap: anywhere; }
+.typed strong { color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+.actions > a { flex: 1 1 14rem; }
