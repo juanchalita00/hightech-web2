@@ -30,7 +30,8 @@
 
 @media (min-width: 640px) {
   .download { width: auto; }
-  .fact { grid-template-columns: 9rem 1fr; gap: 1rem; align-items: baseline; }
+  .fact { grid-template-columns: 12.5rem 1fr; gap: 1rem; align-items: baseline; }
+  .fact dt { white-space: nowrap; }
 }
 
 .issuer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem clamp(1.4rem, 5vw, 2.4rem); background: var(--surface-blue); border-top: 1px solid var(--line); }

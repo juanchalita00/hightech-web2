@@ -33,7 +33,7 @@ export default async function CertificadoPage({ params }: { params: Promise<{ fo
     { label: "Fechas", value: rangoFechas(cert.inicio, cert.fin) },
     { label: "Duración", value: `${cert.horas} horas` },
     { label: "Lugar", value: cert.lugar },
-    { label: "Taller", value: cert.taller },
+    { label: "En representación de", value: cert.representacion },
     { label: "Expedido", value: fechaLarga(cert.expedido) },
     {
       label: "Estado",
@@ -57,7 +57,7 @@ export default async function CertificadoPage({ params }: { params: Promise<{ fo
             </span>
             <div className={styles.sealText}>
               <h1 id="cert-estado">Certificado válido</h1>
-              <p>Es real. Sus datos están abajo.</p>
+              <p>Emitido por {certificadoEmisor}</p>
             </div>
           </header>
           <div className={styles.body}>

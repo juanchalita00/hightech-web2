@@ -1,32 +1,32 @@
 {
-  "_nota": "Certificados que se validan en /certificados/[folio]/. Cómo agregar folios: docs/CERTIFICADOS.md. Solo el nombre de la persona; ningún otro dato personal. pdf: archivo en public/certificados/ con folio + código aleatorio de 10 o más caracteres.",
+  "_nota": "Certificados que se validan en /certificados/[folio]/. Cómo agregar folios: docs/CERTIFICADOS.md. Solo el nombre de la persona; ningún otro dato personal. El nombre completo va en un solo campo (nombre). pdf: archivo en public/certificados/ con folio + código aleatorio de 10 o más caracteres.",
   "emisor": "Hightech Polarizados",
   "certificados": [
     {
-      "folio": "HT-CUR-2026-001",
+      "folio": "HT-26-3XPDM",
       "nombre": "José Manuel Navarro Saucedo",
       "curso": "Curso Intensivo de Introducción al Polarizado Automotriz",
       "inicio": "2026-12-04",
       "fin": "2026-12-06",
       "horas": 21,
       "lugar": "Zapopan, Jalisco",
-      "taller": "Elite Car Detailing",
+      "representacion": "Elite Car Detailing",
       "expedido": "2026-12-06",
       "estado": "VALIDO",
-      "pdf": "/certificados/HT-CUR-2026-001-ttkqzmetyza6.pdf"
+      "pdf": "/certificados/HT-26-3XPDM-tf8i9ggz7j56.pdf"
     },
     {
-      "folio": "HT-CUR-2026-002",
+      "folio": "HT-26-XEXNS",
       "nombre": "Alejandro Pantoja Munguia",
       "curso": "Curso Intensivo de Introducción al Polarizado Automotriz",
       "inicio": "2026-12-04",
       "fin": "2026-12-06",
       "horas": 21,
       "lugar": "Zapopan, Jalisco",
-      "taller": "Elite Car Detailing",
+      "representacion": "Elite Car Detailing",
       "expedido": "2026-12-06",
       "estado": "VALIDO",
-      "pdf": "/certificados/HT-CUR-2026-002-xmwvbsi9nei7.pdf"
+      "pdf": "/certificados/HT-26-XEXNS-mx664rhk4saf.pdf"
     }
   ]
 }

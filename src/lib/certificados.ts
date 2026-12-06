@@ -24,7 +24,7 @@ export function certificadoMetadata(title: string, description: string, canonica
   };
 }
 
-/** Mayúsculas, sin espacios y con guiones normales: "ht-cur-2026-001 " → "HT-CUR-2026-001". */
+/** Mayúsculas, sin espacios y con guiones normales: "ht-26-3xpdm " → "HT-26-3XPDM". */
 export function normalizeFolio(raw: string): string {
   let value = raw;
   try {

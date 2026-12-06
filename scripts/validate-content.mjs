@@ -65,7 +65,9 @@ for (const product of truth.nano) {
 
 // Certificados: folio único y bien formado; solo el nombre como dato personal.
 const certificados = readJson("content/certificados.json");
-const certKeys = ["folio", "nombre", "curso", "inicio", "fin", "horas", "lugar", "taller", "expedido", "estado"];
+const certKeys = ["folio", "nombre", "curso", "inicio", "fin", "horas", "lugar", "representacion", "expedido", "estado"];
+// Folio no secuencial: HT-AA-XXXXX con el alfabeto sin caracteres ambiguos (sin 0, 1, I, L, O).
+const certFolioFormat = /^HT-\d{2}-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{5}$/;
 const certFolios = new Set();
 const certPdfs = new Set();
 // Marca de la página de certificados (Fer, 6-dic-2026): «Hightech Polarizados», pegada.
@@ -89,7 +91,7 @@ for (const cert of certificados.certificados ?? []) {
   const extra = Object.keys(cert).filter((key) => !certKeys.includes(key) && key !== "pdf");
   if (extra.length) errors.push(`certificados ${label}: campos no permitidos (${extra.join(", ")}). Solo el nombre como dato personal.`);
   for (const key of certKeys) if (cert[key] == null || cert[key] === "") errors.push(`certificados ${label}: falta ${key}.`);
-  if (typeof cert.folio !== "string" || !/^HT-[A-Z]{2,5}-\d{4}-\d{3}(-[A-Z0-9]{4,})?$/.test(cert.folio)) errors.push(`certificados ${label}: folio con formato inesperado.`);
+  if (typeof cert.folio !== "string" || !certFolioFormat.test(cert.folio)) errors.push(`certificados ${label}: folio debe ser HT-AA-XXXXX (5 caracteres de 23456789ABCDEFGHJKMNPQRSTUVWXYZ).`);
   const key = String(cert.folio).toUpperCase();
   if (certFolios.has(key)) errors.push(`certificados ${label}: folio repetido.`);
   certFolios.add(key);
