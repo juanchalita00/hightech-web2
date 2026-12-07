@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
-import { certificadoEmisor, certificadoMetadata, fechaLarga, getCertificado, getCertificadoFolios, rangoFechas } from "@/lib/certificados";
+import { certificadoEmisor, certificadoMetadata, esCertificadoDeCurso, fechaLarga, getCertificado, getCertificadoFolios, rangoFechas } from "@/lib/certificados";
 import { truth } from "@/lib/truth";
 import styles from "../certificados.module.css";
 
@@ -15,11 +15,11 @@ export async function generateMetadata({ params }: { params: Promise<{ folio: st
   const { folio } = await params;
   const cert = getCertificado(folio);
   if (!cert) return certificadoMetadata("Certificado no encontrado", "Revisa el folio del certificado.");
-  return certificadoMetadata(
-    `Certificado válido ${cert.folio}`,
-    `Validación del certificado ${cert.folio}, emitido por ${certificadoEmisor}.`,
-    `/certificados/${cert.folio}/`,
-  );
+  // De curso: no cambia. Con `tipo` (instalador): la descripción nombra el tipo, sin hablar de curso.
+  const description = esCertificadoDeCurso(cert)
+    ? `Validación del certificado ${cert.folio}, emitido por ${certificadoEmisor}.`
+    : `Validación del certificado ${cert.folio} (${cert.tipo}), emitido por ${certificadoEmisor}.`;
+  return certificadoMetadata(`Certificado válido ${cert.folio}`, description, `/certificados/${cert.folio}/`);
 }
 
 export default async function CertificadoPage({ params }: { params: Promise<{ folio: string }> }) {
@@ -27,13 +27,23 @@ export default async function CertificadoPage({ params }: { params: Promise<{ fo
   const cert = getCertificado(folio);
   if (!cert) notFound();
 
+  // De curso: todo como antes. Con `tipo` (adenda 7): «Tipo» y sin Fechas, Duración ni En representación de.
+  const detalle: { label: string; value: React.ReactNode }[] = esCertificadoDeCurso(cert)
+    ? [
+        { label: "Curso", value: cert.curso },
+        { label: "Fechas", value: rangoFechas(cert.inicio, cert.fin) },
+        { label: "Duración", value: `${cert.horas} horas` },
+        { label: "Lugar", value: cert.lugar },
+        { label: "En representación de", value: cert.representacion },
+      ]
+    : [
+        { label: "Tipo", value: cert.tipo },
+        { label: "Lugar", value: cert.lugar },
+      ];
+
   const facts: { label: string; value: React.ReactNode }[] = [
     { label: "Folio", value: cert.folio },
-    { label: "Curso", value: cert.curso },
-    { label: "Fechas", value: rangoFechas(cert.inicio, cert.fin) },
-    { label: "Duración", value: `${cert.horas} horas` },
-    { label: "Lugar", value: cert.lugar },
-    { label: "En representación de", value: cert.representacion },
+    ...detalle,
     { label: "Expedido", value: fechaLarga(cert.expedido) },
     {
       label: "Estado",

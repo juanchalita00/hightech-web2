@@ -65,7 +65,11 @@ for (const product of truth.nano) {
 
 // Certificados: folio único y bien formado; solo el nombre como dato personal.
 const certificados = readJson("content/certificados.json");
-const certKeys = ["folio", "nombre", "curso", "inicio", "fin", "horas", "lugar", "representacion", "expedido", "estado"];
+// Dos tipos (adenda 7): certificado de CURSO (exige todo) y certificado con `tipo` (p. ej. «Instalador Certificado
+// Hightech»), que no exige los campos del curso. Los campos comunes se exigen siempre.
+const certCommonKeys = ["folio", "nombre", "lugar", "expedido", "estado"];
+const certCourseKeys = ["curso", "inicio", "fin", "horas", "representacion"];
+const certKeys = [...certCommonKeys, ...certCourseKeys, "tipo"];
 // Folio no secuencial: HT-AA-XXXXX con el alfabeto sin caracteres ambiguos (sin 0, 1, I, L, O).
 const certFolioFormat = /^HT-\d{2}-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{5}$/;
 const certFolios = new Set();
@@ -90,14 +94,20 @@ for (const cert of certificados.certificados ?? []) {
   }
   const extra = Object.keys(cert).filter((key) => !certKeys.includes(key) && key !== "pdf");
   if (extra.length) errors.push(`certificados ${label}: campos no permitidos (${extra.join(", ")}). Solo el nombre como dato personal.`);
-  for (const key of certKeys) if (cert[key] == null || cert[key] === "") errors.push(`certificados ${label}: falta ${key}.`);
+  const hasTipo = cert.tipo != null;
+  if (hasTipo && (typeof cert.tipo !== "string" || cert.tipo.trim() === "")) errors.push(`certificados ${label}: tipo debe ser un texto.`);
+  const required = hasTipo ? certCommonKeys : [...certCommonKeys, ...certCourseKeys];
+  for (const key of required) if (cert[key] == null || cert[key] === "") errors.push(`certificados ${label}: falta ${key}.`);
   if (typeof cert.folio !== "string" || !certFolioFormat.test(cert.folio)) errors.push(`certificados ${label}: folio debe ser HT-AA-XXXXX (5 caracteres de 23456789ABCDEFGHJKMNPQRSTUVWXYZ).`);
   const key = String(cert.folio).toUpperCase();
   if (certFolios.has(key)) errors.push(`certificados ${label}: folio repetido.`);
   certFolios.add(key);
-  for (const field of ["inicio", "fin", "expedido"]) if (!/^\d{4}-\d{2}-\d{2}$/.test(cert[field] ?? "")) errors.push(`certificados ${label}: ${field} debe ser AAAA-MM-DD.`);
+  for (const field of ["inicio", "fin", "expedido"]) {
+    if (field !== "expedido" && hasTipo && cert[field] == null) continue;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(cert[field] ?? "")) errors.push(`certificados ${label}: ${field} debe ser AAAA-MM-DD.`);
+  }
   if (!["VALIDO", "REVOCADO"].includes(cert.estado)) errors.push(`certificados ${label}: estado debe ser VALIDO o REVOCADO.`);
-  if (!Number.isFinite(cert.horas) || cert.horas <= 0) errors.push(`certificados ${label}: horas debe ser un número positivo.`);
+  if (!(hasTipo && cert.horas == null) && (!Number.isFinite(cert.horas) || cert.horas <= 0)) errors.push(`certificados ${label}: horas debe ser un número positivo.`);
 }
 
 const certDir = path.join(root, "public/certificados");

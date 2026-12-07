@@ -27,6 +27,15 @@
       "expedido": "2026-12-06",
       "estado": "VALIDO",
       "pdf": "/certificados/HT-26-XEXNS-mx664rhk4saf.pdf"
+    },
+    {
+      "folio": "HT-26-YSCHP",
+      "nombre": "Carlos Alberto Hernández Sánchez",
+      "tipo": "Instalador Certificado Hightech",
+      "lugar": "Zapopan, Jalisco",
+      "expedido": "2026-12-06",
+      "estado": "VALIDO",
+      "pdf": "/certificados/HT-26-YSCHP-pn9iwrya9bwu.pdf"
     }
   ]
 }

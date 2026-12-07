@@ -3,14 +3,17 @@
 Los certificados llevan un QR que abre `https://polarizadoshightech.com/certificados/<FOLIO>`.
 La página dice si el certificado es válido, muestra sus datos y deja descargar el PDF oficial.
 
-Folios vigentes (adenda 4 de Groki, 6-dic-2026):
+Folios vigentes (adendas 4 y 7, 6-dic-2026):
 
-| Folio | Nombre | PDF |
-|---|---|---|
-| `HT-26-3XPDM` | José Manuel Navarro Saucedo | `public/certificados/HT-26-3XPDM-tf8i9ggz7j56.pdf` |
-| `HT-26-XEXNS` | Alejandro Pantoja Munguia | `public/certificados/HT-26-XEXNS-mx664rhk4saf.pdf` |
+| Folio | Nombre | Tipo | PDF (sha256) |
+|---|---|---|---|
+| `HT-26-3XPDM` | José Manuel Navarro Saucedo | Curso | `public/certificados/HT-26-3XPDM-tf8i9ggz7j56.pdf` (`1811cc66…`) |
+| `HT-26-XEXNS` | Alejandro Pantoja Munguia | Curso | `public/certificados/HT-26-XEXNS-mx664rhk4saf.pdf` (`52689ab0…`) |
+| `HT-26-YSCHP` | Carlos Alberto Hernández Sánchez | Instalador Certificado Hightech | `public/certificados/HT-26-YSCHP-pn9iwrya9bwu.pdf` (`bb5e58ac…`) |
 
-Los PDF son copias exactas de los «-digital» de `certificados-curso-2026-12/v3/` (no los de imprenta ni impresión); en `fab3390` se cambiaron por la versión con rúbrica (14:12). Los folios de prueba `HT-CUR-2026-001` y `-002` se quitaron y ya dan 404.
+Historia de los PDF: copias de los «-digital» de `certificados-curso-2026-12/v3/` (adenda 4) → con rúbrica (`fab3390`) → título en trazos (`763c503`) → con el cargo «Director General» debajo del nombre de Fer y el de instalador de Carlos (adenda 7, desde `certificados-publicar-2026-12-06/`). Siempre con el mismo nombre de archivo, así que las URL no cambiaron. Los folios de prueba `HT-CUR-2026-001` y `-002` se quitaron y ya dan 404.
+
+**Dos tipos de certificado.** Si el folio trae `curso`, es de curso y exige `curso`, `inicio`, `fin`, `horas` y `representacion`. Si trae **`tipo`** (por ejemplo «Instalador Certificado Hightech») y no `curso`, la página muestra «Tipo» y **omite Fechas, Duración y En representación de**; `validate:content` no exige esos campos. Folio, Lugar, Expedido y Estado van en los dos.
 
 ## Qué hay
 

@@ -1,7 +1,43 @@
 import type { Metadata } from "next";
 import data from "../../content/certificados.json";
 
-export type Certificado = (typeof data.certificados)[number];
+type CertificadoBase = {
+  folio: string;
+  nombre: string;
+  lugar: string;
+  expedido: string;
+  estado: string;
+  pdf?: string;
+};
+
+/** Certificado de curso: trae curso, fechas, horas y «en representación de». */
+export type CertificadoCurso = CertificadoBase & {
+  curso: string;
+  inicio: string;
+  fin: string;
+  horas: number;
+  representacion: string;
+  tipo?: string;
+};
+
+/** Certificado con `tipo` (adenda 7, p. ej. «Instalador Certificado Hightech»): sin curso, fechas, horas ni representación. */
+export type CertificadoTipo = CertificadoBase & {
+  tipo: string;
+  curso?: undefined;
+  inicio?: undefined;
+  fin?: undefined;
+  horas?: undefined;
+  representacion?: undefined;
+};
+
+export type Certificado = CertificadoCurso | CertificadoTipo;
+
+const certificados: Certificado[] = data.certificados as Certificado[];
+
+/** Si trae `curso`, es de curso; si trae `tipo` y no `curso`, se muestra como certificado de tipo. */
+export function esCertificadoDeCurso(cert: Certificado): cert is CertificadoCurso {
+  return typeof cert.curso === "string";
+}
 
 export const certificadoEmisor = data.emisor;
 
@@ -72,11 +108,11 @@ export function parseFolioInput(raw: string | undefined | null): FolioInput {
 /** Solo se encuentran los folios con estado VALIDO. */
 export function getCertificado(rawFolio: string): Certificado | undefined {
   const folio = normalizeFolio(rawFolio);
-  return data.certificados.find((item) => item.estado === "VALIDO" && normalizeFolio(item.folio) === folio);
+  return certificados.find((item) => item.estado === "VALIDO" && normalizeFolio(item.folio) === folio);
 }
 
 export function getCertificadoFolios(): string[] {
-  return data.certificados.filter((item) => item.estado === "VALIDO").map((item) => item.folio);
+  return certificados.filter((item) => item.estado === "VALIDO").map((item) => item.folio);
 }
 
 const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
