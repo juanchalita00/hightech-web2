@@ -34,9 +34,31 @@
   .fact dt { white-space: nowrap; }
 }
 
-.issuer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem clamp(1.4rem, 5vw, 2.4rem); background: var(--surface-blue); border-top: 1px solid var(--line); }
-.issuer p { margin: 0; font-weight: 750; color: var(--brand-deep); }
-.issuer img { display: block; width: 132px; height: auto; }
+/* Pie de la tarjeta (adenda 6): una línea discreta, no una franja. Logo chico + texto chico y gris, a la izquierda. */
+/* Celular: dos líneas cortas junto al logo («Folio …» / «Verificado en …»), sin cortar el dominio. */
+.issuer { display: flex; align-items: center; gap: .7rem; padding: .75rem 1.1rem; background: var(--surface-alt); border-top: 1px solid var(--line); }
+.issuerLogo { display: block; flex: 0 0 auto; width: 88px; height: auto; }
+.issuerRule { display: none; }
+.issuerText { margin: 0; min-width: 0; font-size: .75rem; line-height: 1.45; color: var(--ink-soft); }
+.issuerText span { display: block; white-space: nowrap; }
+.issuerText .issuerDot { display: none; }
+
+/* Celulares muy angostos (320–374 px): el dominio no cabe junto al logo; va el logo arriba y el texto abajo. */
+@media (max-width: 374px) {
+  .issuer { flex-direction: column; align-items: flex-start; gap: .4rem; }
+  /* El botón de descarga cabe en una línea también a 320 px (curso §4.6). */
+  .download { padding-inline: .8rem; gap: .4rem; font-size: .9rem; white-space: nowrap; }
+}
+
+/* Escritorio: una sola línea, con una rayita fina entre el logo y el texto. */
+@media (min-width: 640px) {
+  .issuer { gap: .9rem; padding: .8rem clamp(1.4rem, 5vw, 2.4rem); }
+  .issuerLogo { width: 92px; }
+  .issuerRule { display: block; flex: 0 0 auto; width: 1px; align-self: stretch; margin-block: .25rem; background: var(--line); }
+  .issuerText { font-size: .8rem; }
+  .issuerText span { display: inline; }
+  .issuerText .issuerDot { display: inline; }
+}
 
 .note { margin: 1.5rem 0 0; color: var(--ink-soft); font-size: .98rem; }
 .note a { color: var(--brand); font-weight: 750; }

@@ -78,8 +78,15 @@ export default async function CertificadoPage({ params }: { params: Promise<{ fo
               </a>
             ) : null}
           </div>
+          {/* Pie discreto (adenda 6): logo chico + folio y dominio en gris. «Emitido por…» ya va en el sello. */}
           <footer className={styles.issuer}>
-            <Image src="/brand/hightech-logo-tight.png" alt={certificadoEmisor} width={455} height={195} sizes="132px" />
+            <Image className={styles.issuerLogo} src="/brand/hightech-logo-tight.png" alt={certificadoEmisor} width={455} height={195} sizes="92px" />
+            <span className={styles.issuerRule} aria-hidden="true" />
+            <p className={styles.issuerText}>
+              <span>Folio {cert.folio}</span>
+              <span className={styles.issuerDot} aria-hidden="true"> · </span>
+              <span>Verificado en {truth.site.canonicalHost}</span>
+            </p>
           </footer>
         </article>
         <p className={styles.note}>

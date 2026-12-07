@@ -31,7 +31,8 @@ Los PDF son copias exactas de los «-digital» de `certificados-curso-2026-12/v3
 Reglas:
 
 - **Marca:** en toda la página de certificados se escribe «Hightech Polarizados», pegado (corrección de Fer, 6-dic-2026). Sale del campo `emisor` de `content/certificados.json`. `validate:content` falla si la marca aparece separada en dos palabras en los archivos de certificados.
-- **Sello:** «Certificado válido» y, debajo, «Emitido por Hightech Polarizados».
+- **Sello:** «Certificado válido» y, debajo, «Emitido por Hightech Polarizados». Es el único lugar donde va esa frase.
+- **Pie de la tarjeta** (adenda 6): una línea discreta, no una franja. Logo de 88–92 px y, en gris chico, «Folio <FOLIO> · Verificado en polarizadoshightech.com» (el dominio sale de `publication-truth.json`). En el celular son dos líneas junto al logo; bajo 375 px, el logo arriba y el texto abajo.
 - **Folio:** `HT-AA-XXXXX`, con 5 caracteres al azar del alfabeto `23456789ABCDEFGHJKMNPQRSTUVWXYZ` (sin 0, 1, I, L, O). No son consecutivos. `validate:content` rechaza cualquier otro formato.
 - `/certificados/` es el **buscador** (200, `noindex`): título, una línea de ayuda, la casilla «Escribe el folio de tu certificado» y el botón «Consultar». **No lista folios** ni nombres. Sin captcha.
 - Solo se publica el **nombre**, completo y en un solo campo (`nombre`). Ningún otro dato personal (ni correo, ni teléfono, ni CURP). `validate:content` falla si aparece otro campo.
