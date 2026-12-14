@@ -31,7 +31,7 @@ export function WhatsAppCTA({ label, context, position = "FINAL_CTA", className 
   }
 
   return (
-    <a className={appearance === "plain" ? className : `button button-primary ${className}`.trim()} href={href} onClick={handleClick}>
+    <a className={appearance === "plain" ? className : `button button-primary ${className}`.trim()} href={href} onClick={handleClick} data-wa-inline="">
       {label}
     </a>
   );

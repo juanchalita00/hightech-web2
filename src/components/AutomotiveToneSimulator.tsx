@@ -984,7 +984,7 @@ export function AutomotiveToneSimulator() {
       </p>
 
       <div className={styles.cta}>
-        <a className={`button button-primary ${styles.ctaButton}`} href={whatsappHref} onClick={startWhatsApp}>
+        <a className={`button button-primary ${styles.ctaButton}`} href={whatsappHref} onClick={startWhatsApp} data-wa-inline="">
           <Icon name="message" size={20} />
           Me gusta esta configuración
         </a>

@@ -11,6 +11,7 @@ import { SarroService } from "@/components/SarroService";
 import { HightechTip } from "@/components/HightechTip";
 import { PriceBlock } from "@/components/PriceBlock";
 import { homePriceRows, projectMinimumText } from "@/lib/price-rows";
+import { homeFaqItems } from "@/lib/home-faq";
 import styles from "./residential-v1.module.css";
 
 export const metadata = { alternates: { canonical: "/residencial/" },
@@ -160,7 +161,7 @@ export default function ResidentialPage() {
       <section className="section section-alt application-faq-section">
         <div className="container faq-layout">
           <div><p className="eyebrow">Preguntas frecuentes</p><h2>Lo que conviene saber antes de instalar.</h2></div>
-          <FAQList items={faqs} />
+          <FAQList items={[...faqs, ...homeFaqItems]} />
         </div>
       </section>
 

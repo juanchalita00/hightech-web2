@@ -1,5 +1,5 @@
 /**
- * Ley de Jalisco citada literal (tomado de /boceto/ficha-ir15-auto/#ley, 23 nov 2026).
+ * Ley de Jalisco citada literal (tomado de la ficha IR15 de auto de la rama boceto-portada-fichas, 23 nov 2026).
  * Textos copiados de los PDF de la biblioteca del Congreso de Jalisco:
  * Reglamento de la Ley de Movilidad, art. 59 fr. VIII, y Ley de Movilidad, art. 360 fr. IX.
  * No se agrega interpretación legal propia. Revisión de abogado pendiente (content/legal/abogado-pendiente.md).

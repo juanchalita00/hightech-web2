@@ -110,7 +110,7 @@ const sharedFaq = [
   { question: "¿Qué garantía tiene?", answer: "10 años por escrito en instalaciones interiores. Las instalaciones exteriores y los casos especiales se evalúan caso por caso y pueden tener otras condiciones." },
 ];
 
-/** IR75 e IR5 sin foto: las de antes mostraban el logo de un cliente (7-Eleven, Tesla). Fer manda fotos después. */
+/** IR75 e IR5 sin foto: las de antes mostraban el logo de un cliente. Fer manda fotos después. */
 const toneImages: Record<string, { src: string; width: number; height: number; natural?: boolean; alt?: string; caption?: string }> = {
   IR50: { src: "/images/nanoceramica/nano-proyecto-ir50-torre-v3.webp", width: 1600, height: 1549, natural: true },
   IR35: { src: "/images/nanoceramica/nano-proyecto-ir35-v2.webp", width: 1115, height: 1544 },

@@ -33,8 +33,28 @@ export function FloatingWhatsApp() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  // Los bocetos traen su propia barra «Cotiza por WhatsApp»: el flotante duplicaría la acción y taparía contenido.
-  if (pathname?.startsWith("/boceto/")) return null;
+  // Un solo WhatsApp por pantalla: si un botón de WhatsApp de la página (data-wa-inline) está a la vista,
+  // el flotante se esconde (CSS en globals.css, :root[data-wa-inline-in-view]).
+  useEffect(() => {
+    const html = document.documentElement;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        if (visible.size > 0) html.setAttribute("data-wa-inline-in-view", "");
+        else html.removeAttribute("data-wa-inline-in-view");
+      },
+      { threshold: 0 },
+    );
+    document.querySelectorAll("[data-wa-inline]").forEach((el) => observer.observe(el));
+    return () => {
+      observer.disconnect();
+      html.removeAttribute("data-wa-inline-in-view");
+    };
+  }, [pathname]);
 
   return (
     <div className="float-whatsapp">

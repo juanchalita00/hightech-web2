@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { track } from "@/lib/analytics";
 import { truth } from "@/lib/truth";
 import {
   channelLabels,
@@ -96,6 +97,7 @@ export function QuoteForm({ initialService, initialMessage = "" }: Props) {
       }
       return;
     }
+    if (payload.channel === "whatsapp") track("whatsapp_started", { source_page: "/contacto/", cta_position: "QUOTE_FORM" });
     const opened = window.open(href, "_blank", "noopener,noreferrer");
     setStatus(opened ? "opened" : "manual");
   }
@@ -200,7 +202,7 @@ export function QuoteForm({ initialService, initialMessage = "" }: Props) {
       {status === "opened" || status === "manual" || status === "failed" ? (
         <p className="quote-form-status" role="status">
           {status === "failed" ? "No se pudo enviar la solicitud. " : status === "manual" ? "Tu navegador bloqueó la ventana nueva. " : "Si no se abrió, "}
-          <a href={fallbackHref} target="_blank" rel="noopener noreferrer">{channel === "correo" ? "continúa la cotización por correo" : "continúa la cotización por WhatsApp"}</a>.
+          <a href={fallbackHref} target="_blank" rel="noopener noreferrer" onClick={() => { if (channel === "whatsapp") track("whatsapp_started", { source_page: "/contacto/", cta_position: "QUOTE_FORM_FALLBACK" }); }}>{channel === "correo" ? "continúa la cotización por correo" : "continúa la cotización por WhatsApp"}</a>.
         </p>
       ) : null}
     </form>

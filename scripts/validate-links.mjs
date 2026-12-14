@@ -6,7 +6,7 @@ const root=path.resolve(path.dirname(url.fileURLToPath(import.meta.url)),"..");
 const routes=JSON.parse(fs.readFileSync(path.join(root,"content/routes.json"),"utf8"));
 const known=new Set(routes.map(r=>r.path));
 known.add("/sitemap.xml");known.add("/robots.txt");known.add("/rss.xml");
-// Páginas reales en src/app, incluidas las de boceto (noindex, fuera del registry público).
+// Páginas reales en src/app (también las que no van en el registry público, como /certificados/).
 function addAppPaths(dir, prefix=""){
   for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
     if(entry.name.startsWith(".") || entry.name.startsWith("_")) continue;

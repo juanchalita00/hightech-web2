@@ -1,4 +1,4 @@
-/* Boceto portada + ficha IR15 auto. Móvil primero (320 px), luego 768 y 1200+. */
+/* Portada (rama boceto-portada-fichas). Móvil primero (320 px), luego 768 y 1200+. */
 
 .page {
   --navy: #14304a;
@@ -9,8 +9,6 @@
   --sun: linear-gradient(90deg, #ffd23f 0%, #ff8a1f 50%, #e6322b 100%);
   color: var(--navy);
   background: var(--paper);
-  /* Espacio para la barra fija de móvil. */
-  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
   overflow-x: clip;
 }
 
@@ -41,17 +39,6 @@
 
 .narrow { max-width: 44rem; }
 
-/* Franja de boceto */
-.bocetoBanner {
-  margin: 0;
-  padding: .55rem 1rem;
-  background: #eef1f4;
-  border-bottom: 1px solid var(--rule);
-  color: #2b3a48;
-  font-size: .8125rem;
-  line-height: 1.4;
-  text-align: left;
-}
 
 /* Botón único */
 .cta,
@@ -84,44 +71,9 @@
 }
 .ctaNote { margin: 0; font-size: .95rem; color: var(--navy-soft); }
 
-/* Barra fija en móvil */
-.mobileBar {
-  position: fixed;
-  z-index: 44;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: .65rem 1rem calc(.65rem + env(safe-area-inset-bottom));
-  background: rgba(255, 255, 255, .97);
-  border-top: 1px solid var(--rule);
-  box-shadow: 0 -8px 24px rgba(20, 48, 74, .08);
-}
-.mobileBar .cta { width: 100%; }
 /* Si el aviso de cookies está abierto, la barra sube para no quedar debajo. */
-:global(:root[data-cookie-banner]) .mobileBar { bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+:global(:root[data-cookie-banner]) 
 
-/* Caja PENDIENTE: fondo amarillo claro, texto oscuro (#3b2f00 sobre #fff6cc ≈ 12:1). */
-.pendiente {
-  display: flex;
-  gap: .65rem;
-  align-items: flex-start;
-  margin: 1.25rem 0;
-  padding: .85rem 1rem;
-  border: 2px solid #c99a06;
-  border-radius: .6rem;
-  background: #fff6cc;
-  color: #3b2f00;
-  max-width: 44rem;
-}
-.pendiente p { margin: 0; font-size: .95rem; line-height: 1.45; color: #3b2f00; }
-.pendienteIcon { font-size: 1.15rem; line-height: 1.2; flex: 0 0 auto; }
-
-.fuente {
-  margin: .75rem 0 0;
-  font-size: .8125rem;
-  line-height: 1.45;
-  color: #4a5a69;
-}
 
 /* Secciones */
 .section { padding: 3.25rem 0; }
@@ -407,8 +359,6 @@
 
 /* ---------- Tableta ---------- */
 @media (min-width: 768px) {
-  .page { padding-bottom: 0; }
-  .mobileBar { display: none; }
   .section, .sectionAlt { padding: 5rem 0; }
   .sectionDark { padding: 5.5rem 0; }
   .hero { padding: 4.5rem 0 5rem; }
@@ -466,15 +416,3 @@
 }
 .workTicker { margin-top: 1.15rem; max-width: 100%; overflow-x: clip; }
 
-/* Galería boceto */
-.galleryFilters { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
-.galleryFilters a {
-  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1rem;
-  border: 1px solid var(--rule); border-radius: 999px;
-  font-size: .9rem; font-weight: 700; color: var(--navy); text-decoration: none; background: #fff;
-}
-.galleryGroup { margin-top: 2.25rem; scroll-margin-top: 5.5rem; }
-.galleryGroup h2 { font-size: 1.35rem; }
-.galleryGroup figcaption { display: grid; gap: .15rem; }
-.galleryGroup figcaption strong { color: var(--navy); font-weight: 700; }
-.galleryPending { color: #8a6d1f; }

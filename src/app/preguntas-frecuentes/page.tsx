@@ -6,6 +6,7 @@ import { ProductCTA } from "@/components/ProductCTA";
 import { TrustHero } from "@/components/TrustHero";
 import { automotiveOnSiteAnswer, automotiveOnSiteQuestion, automotiveOnSiteSchema } from "@/lib/automotive-onsite";
 import { hoursLabel, prices } from "@/lib/public-facts";
+import { homeFaqItems } from "@/lib/home-faq";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/preguntas-frecuentes/" },
@@ -89,6 +90,15 @@ export default function Page() {
             <h2>Lo esencial antes de cotizar.</h2>
           </div>
           <FAQList items={items} />
+        </div>
+      </section>
+      <section className="section section-alt">
+        <div className="container faq-page-grid">
+          <div>
+            <p className="eyebrow">En tu casa</p>
+            <h2>Cuando instalamos en tu casa.</h2>
+          </div>
+          <FAQList items={homeFaqItems} />
         </div>
       </section>
       <ProductCTA

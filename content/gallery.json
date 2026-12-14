@@ -2,6 +2,15 @@
   "instructions": "Solo fotos reales de trabajos de HIGHTECH. Nada generado ni de stock. Guarda el archivo en public/images/ y añade un objeto en items. category solo puede ser residencial, comercial o automotriz. Deja items vacío en una categoría y la página muestra el estado vacío de ese filtro.",
   "items": [
     {
+      "id": "residencial-ir50-interior",
+      "src": "/images/galeria/casa-ir50.webp",
+      "alt": "Interior de un departamento con película nanocerámica IR50 en las ventanas, junto a plantas.",
+      "title": "Película IR50 en casa",
+      "caption": "Película nanocerámica HIGHTECH, tono IR50.",
+      "category": "residencial",
+      "location": "Zona metropolitana de Guadalajara"
+    },
+    {
       "id": "residencial-ventanal",
       "src": "/images/projects/residential-landmark.webp",
       "alt": "Interior de una casa con ventanal de piso a techo y vista urbana, en un proyecto residencial de HIGHTECH.",
@@ -92,8 +101,8 @@
       "location": "Zona metropolitana de Guadalajara"
     },
     {
-      "id": "comercial-7eleven-obra",
-      "src": "/images/galeria/comercial-7eleven-obra.webp",
+      "id": "comercial-tienda-obra",
+      "src": "/images/galeria/comercial-tienda-obra.webp",
       "alt": "Cristales de una tienda de conveniencia durante los trabajos, trabajo documentado por HIGHTECH.",
       "title": "Tienda de conveniencia en obra",
       "caption": "Cristales de una tienda de conveniencia durante los trabajos.",
@@ -146,8 +155,8 @@
       "location": "Zona metropolitana de Guadalajara"
     },
     {
-      "id": "comercial-tesla-instalacion",
-      "src": "/images/galeria/comercial-tesla-instalacion.webp",
+      "id": "comercial-showroom-instalacion",
+      "src": "/images/galeria/comercial-showroom-instalacion.webp",
       "alt": "Instalación de película en los cristales de un showroom automotriz, trabajo documentado por HIGHTECH.",
       "title": "Instalación en showroom",
       "caption": "Instalación de película en los cristales de un showroom automotriz.",
@@ -155,8 +164,8 @@
       "location": "Zona metropolitana de Guadalajara"
     },
     {
-      "id": "comercial-tesla-ventanal-terminado",
-      "src": "/images/galeria/comercial-tesla-ventanal-terminado.webp",
+      "id": "comercial-showroom-ventanal-terminado",
+      "src": "/images/galeria/comercial-showroom-ventanal-terminado.webp",
       "alt": "Ventanal de un showroom automotriz con la película ya instalada, trabajo documentado por HIGHTECH.",
       "title": "Ventanal de showroom terminado",
       "caption": "Ventanal de un showroom automotriz con la película ya instalada.",
@@ -223,15 +232,6 @@
       "alt": "Instalación de película en las ventanas de un departamento, trabajo documentado por HIGHTECH.",
       "title": "Instalación en departamento",
       "caption": "Instalación de película en las ventanas de un departamento.",
-      "category": "residencial",
-      "location": "Zona metropolitana de Guadalajara"
-    },
-    {
-      "id": "residencial-fachada-casa",
-      "src": "/images/galeria/residencial-fachada-casa.webp",
-      "alt": "Fachada de una casa con ventanales, trabajo documentado por HIGHTECH.",
-      "title": "Fachada de casa",
-      "caption": "Fachada de una casa con ventanales.",
       "category": "residencial",
       "location": "Zona metropolitana de Guadalajara"
     },

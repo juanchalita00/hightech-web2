@@ -1858,3 +1858,6 @@ thead th { background: var(--surface-alt); }
 .jalisco-quote p + p { margin-top: .6rem; }
 .jalisco-cite { font-size: .85rem; }
 .jalisco-cite a { color: var(--brand); }
+
+/* Un solo WhatsApp por pantalla: el flotante se esconde mientras un botón de WhatsApp de la página está a la vista. */
+:root[data-wa-inline-in-view] .float-whatsapp { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility .2s; }

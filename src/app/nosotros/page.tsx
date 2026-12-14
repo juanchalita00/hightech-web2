@@ -4,8 +4,6 @@ import Link from "next/link";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { ClientTicker } from "@/components/ClientTicker";
-import { workScalePhotos } from "@/lib/work-scale-photos";
 import { addressLine, googleProfile, hoursLabel } from "@/lib/public-facts";
 import { truth } from "@/lib/truth";
 import styles from "./nosotros.module.css";
@@ -14,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/nosotros/" },
   title: "Quiénes somos",
   description:
-    "Hightech Polarizados lleva las películas Hightech a todo el país. Soluciones para ventanas de casa, negocio y auto. Instaladores con más de 15 años de experiencia. Taller en Zapopan.",
+    "Quiénes somos: instalamos película nanocerámica HIGHTECH en casas, negocios y autos. Especialistas por área y taller en Jardines Vallarta, Zapopan.",
 };
 
 export default function Page() {
@@ -26,14 +24,14 @@ export default function Page() {
           <div>
             <span className={styles.sunRule} aria-hidden="true" />
             <p className={styles.eyebrow}>Quiénes somos</p>
-            <h1 id="nosotros-hero-titulo">Hightech Polarizados lleva las películas Hightech a todo el país.</h1>
+            <h1 id="nosotros-hero-titulo">Hightech Polarizados: película para tus cristales, en Zapopan y Guadalajara.</h1>
             <p className={styles.heroLead}>
               Soluciones para ventanas de casa, negocio y auto. Te escuchamos primero, vemos tu cristal y elegimos contigo el tono que más te sirve.
             </p>
             <ul className={styles.pills} aria-label="Puntos clave">
               <li>Casa y negocio</li>
               <li>Auto en taller con cita</li>
-              <li>Instaladores con más de 15 años de experiencia</li>
+              <li>Especialistas por área</li>
             </ul>
           </div>
           <figure className={styles.heroMedia}>
@@ -59,7 +57,7 @@ export default function Page() {
             <h2 id="forma-trabajo-titulo">Cristales más frescos, sin complicarte.</h2>
             <div className={styles.copyStack}>
               <p>
-                <strong>Hightech Polarizados</strong> lleva las películas Hightech a todo el país, para ventanas de casa, negocio y auto.
+                <strong>Hightech Polarizados</strong> instala película nanocerámica HIGHTECH, línea IR, en ventanas de casa, negocio y auto.
               </p>
               <p>
                 Primero nos cuentas qué te molesta: el calor, el brillo del sol o la falta de privacidad. Después vemos el cristal y te recomendamos la película y el tono.
@@ -97,8 +95,8 @@ export default function Page() {
             <article className={styles.areaCard}>
               <div className={styles.photoWrap}>
                 <Image
-                  src="/images/galeria/residencial-fachada-casa-800.webp"
-                  alt="Fachada de casa con ventanas protegidas con película Hightech."
+                  src="/images/galeria/casa-ir50.webp"
+                  alt="Interior de un departamento con película nanocerámica IR50 en las ventanas, junto a plantas."
                   fill
                   sizes="(min-width: 768px) 44vw, calc(100vw - 2rem)"
                 />
@@ -110,7 +108,6 @@ export default function Page() {
               <p>
                 Especialistas en ventanas de casas, oficinas y fachadas. Cuidan pisos, muebles y acabados en cada cristal.
               </p>
-              <p>Instaladores con más de 15 años de experiencia en obra residencial y comercial.</p>
             </article>
 
             <article className={styles.areaCard}>
@@ -129,39 +126,16 @@ export default function Page() {
               <p>
                 Especialistas dedicados solo a autos. Trabajan en un taller cerrado y limpio, con cita para cuidar cada vidrio.
               </p>
-              <p>Instaladores con más de 15 años de experiencia en cristales automotrices.</p>
             </article>
           </div>
         </div>
       </section>
 
-      {/* PRUEBA REAL */}
-      {/* Trabajos reales: de una recámara a un aeropuerto. Fotos del repo; nombres de clientes solo en la tira. Fer, 23 nov 2026, 11:37. */}
+      {/* PRUEBA REAL. Sin tira de nombres de clientes (brief 13 dic 2026). */}
       <section className={styles.section} id="nosotros-prueba" aria-labelledby="prueba-nosotros-titulo">
         <div className={styles.shell}>
           <h2 id="prueba-nosotros-titulo">Desde un proyecto chico en tu casa hasta proyectos grandes</h2>
-          <p className={styles.scaleLead}>Cada proyecto con el mismo cuidado.</p>
-          <ul className={styles.workPhotos}>
-            {workScalePhotos.map((photo) => (
-              <li key={photo.src}>
-                <figure>
-                  <div className={styles.photoWrap}>
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(min-width: 800px) 22rem, 46vw"
-                    />
-                  </div>
-                  <figcaption className={styles.photoCaption}>{photo.caption}</figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-          {/* Logos reales pendientes de permiso de cada marca. Nombres confirmados por Fer, 23 nov 2026, 11:22 y 11:37. */}
-          <div className={styles.workTicker}>
-            <ClientTicker />
-          </div>
+          <p className={styles.scaleLead}>Instalamos en recámaras, oficinas, autos y en el Aeropuerto Internacional de Guadalajara. <Link href="/galeria/">Ver la galería</Link>.</p>
           <div className={styles.proofStat}>
             <strong>★★★★★ +{googleProfile.count} reseñas en Google</strong>
             <span>Opiniones reales verificadas al 15 de octubre de 2026.</span>
