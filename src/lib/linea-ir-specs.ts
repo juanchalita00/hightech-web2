@@ -13,7 +13,7 @@
  * El rechazo UV publicado es 99% en los cinco tonos, no 99.9%.
  *
  * Garantía: «10 años en todos los tonos» es la del material, según la ficha.
- * No se muestra una línea «Fuente:» en la vista.
+ * No se muestra la línea de origen del dato en la vista.
  */
 
 export type LineaIrSpec = {

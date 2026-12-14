@@ -32,7 +32,7 @@ export const ctaWhatsapp = "WhatsApp";
 export const googleProfile = { count: 70 };
 
 /**
- * Precios «desde». Fuente: tabla hightech_precios (Supabase), leída por Rod el 13 dic 2026; todas con incluye_iva = false.
+ * Precios «desde». Origen: tabla hightech_precios (Supabase), leída por Rod el 13 dic 2026; todas con incluye_iva = false.
  * Auto y parabrisas: la tabla no trae autos y no hay fuente del IVA del auto. En texto y esquema solo «desde», sin «+ IVA».
  */
 export const prices = {

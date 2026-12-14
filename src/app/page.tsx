@@ -327,7 +327,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. PRECIOS Y GARANTÍA. Fuente: hightech_precios (13 dic 2026). Casa: + IVA. Auto: sin dato de IVA. */}
+      {/* 8. PRECIOS Y GARANTÍA. Origen: hightech_precios (13 dic 2026). Casa: + IVA. Auto: sin dato de IVA. */}
       <section className={styles.sectionAlt} aria-labelledby="precios-titulo" id="precios">
         <div className={styles.shell}>
           <p className={styles.kicker}>Precios y garantía</p>

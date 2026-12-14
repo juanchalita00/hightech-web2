@@ -2,7 +2,7 @@ import { getGoogleReviews, type GoogleReview } from "@/lib/google-reviews";
 
 /**
  * Recortes literales (1 o 2 frases) de content/google-reviews.json. No se cambian palabras; si se corta, se usa «…».
- * Fuera: Christian Chávez (decía «la mejor opción», brief 13 dic 2026) y Michael Richards (grados sin método).
+ * Fuera: Christian Chávez (superlativo sin prueba, brief 13 dic 2026) y Michael Richards (grados sin método).
  */
 export const reviewExcerpts: Record<string, string> = {
   "Valeria Garnica": "Me gustó mucho el servicio, me pareció muy buena la asesoría… …bajó el calor de la habitación y no modifico la vista.",
