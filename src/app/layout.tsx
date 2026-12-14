@@ -22,7 +22,8 @@ export const metadata: Metadata = {
   title: { default: `Polarizado en Zapopan y Guadalajara | ${brandName}`, template: `%s | ${brandName}` },
   description: `${brandName}: película nanocerámica HIGHTECH, línea IR, para casa, negocio y auto. Menos calor y la luz que eliges. Instalamos en Zapopan y Guadalajara.`,
   // Noindex SOLO en vistas previas (VERCEL_ENV !== "production"). Ver docs/NOINDEX-PREVIEWS.md.
-  ...(isPreviewNoindex() ? { robots: { index: false, follow: false } } : {}),
+  // En producción se dice explícito «index, follow» (el kit lo pide); las páginas noindex (certificados, aviso) lo pisan.
+  robots: isPreviewNoindex() ? { index: false, follow: false } : { index: true, follow: true },
   openGraph: baseOpenGraph,
   twitter: { card: "summary_large_image", images: ["/og/hightech-og.jpg"] },
   icons: {

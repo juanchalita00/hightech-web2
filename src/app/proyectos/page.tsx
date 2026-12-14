@@ -35,7 +35,7 @@ export default function Page() {
           <li><span>03</span><div><strong>La evidencia</strong><p>Fotografías del trabajo. Las mediciones solo aparecen si existen.</p></div></li>
           <li><span>04</span><div><strong>El permiso</strong><p>Mostramos un proyecto cuando se puede compartir.</p></div></li>
         </ol>
-        <p><Link href="/galeria/">Ir a la galería</Link></p>
+        <p><Link className="text-link text-link-strong" href="/galeria/" style={{ display: "inline-block", paddingBlock: ".2rem" }}>Ir a la galería</Link></p>
       </div>
     </section>
   </>;

@@ -396,3 +396,6 @@
 }
 .workTicker { margin-top: 1.15rem; max-width: 100%; overflow-x: clip; }
 .workTicker + .proofStat { margin-top: 1.5rem; }
+
+/* Enlaces sueltos con al menos 24 px de alto. */
+.infoList a { display: inline-block; padding-block: .2rem; }

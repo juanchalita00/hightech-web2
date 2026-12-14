@@ -540,8 +540,8 @@ thead th { background: var(--surface-alt); }
   padding-top:1rem;
   font-size:.78rem;
 }
-.google-review-card footer span { color:#6d788f; font-weight:650; }
-.google-review-card footer a { color:var(--brand); font-weight:750; }
+.google-review-card footer span { color:#56607a; font-weight:650; }
+.google-review-card footer a { color:var(--brand); font-weight:750; display:inline-block; padding-block:.25rem; }
 @media (min-width: 760px) {
   .google-review-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
   .google-review-grid > :last-child:nth-child(odd) { grid-column:1 / -1; }
@@ -1224,9 +1224,9 @@ thead th { background: var(--surface-alt); }
 .trust-hero-points svg { color:var(--brand); }
 .trust-visual { position:relative; min-height:31rem; }
 .trust-glass { position:absolute; width:64%; min-height:14rem; padding:1.35rem; border:1px solid rgba(39,52,111,.13); border-radius:1.7rem; background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(222,233,255,.62)); box-shadow:var(--shadow-card); backdrop-filter:blur(16px); display:flex; flex-direction:column; justify-content:flex-end; }
-.trust-glass span { position:absolute; top:1rem; right:1rem; color:#8b96ae; font-size:.68rem; font-weight:850; letter-spacing:.12em; }
+.trust-glass span { position:absolute; top:1rem; right:1rem; color:#56607a; font-size:.68rem; font-weight:850; letter-spacing:.12em; }
 .trust-glass strong { font-size:1.45rem; letter-spacing:-.03em; }
-.trust-glass small { margin-top:.25rem; color:#69738b; }
+.trust-glass small { margin-top:.25rem; color:#4a5468; }
 .trust-glass-a { left:0; top:1rem; transform:rotate(-4deg); }
 .trust-glass-b { right:1rem; top:8rem; z-index:2; transform:rotate(3deg); background:linear-gradient(145deg,rgba(237,243,255,.9),rgba(169,190,235,.52)); }
 /* La tarjeta 03 cubre la parte baja de la 02: su texto va arriba para seguir legible. */
@@ -1561,8 +1561,8 @@ thead th { background: var(--surface-alt); }
 .install-times-note { max-width: 42rem; margin: 1rem 0 0; color: var(--ink-soft); }
 
 .float-whatsapp { position: fixed; z-index: 45; right: 1rem; bottom: calc(16px + env(safe-area-inset-bottom)); display: grid; justify-items: end; gap: .35rem; }
-.float-whatsapp a { min-height: 52px; display: inline-flex; align-items: center; gap: .45rem; padding: .8rem 1.05rem; border-radius: 999px; background: #128c7e; color: white; text-decoration: none; font-weight: 750; box-shadow: 0 12px 30px rgba(16, 40, 32, .22); }
-.float-whatsapp a:hover { background: #0e7468; }
+.float-whatsapp a { min-height: 52px; display: inline-flex; align-items: center; gap: .45rem; padding: .8rem 1.05rem; border-radius: 999px; background: #0e7468; color: white; text-decoration: none; font-weight: 750; box-shadow: 0 12px 30px rgba(16, 40, 32, .22); }
+.float-whatsapp a:hover { background: #0b5f55; }
 .float-whatsapp small { max-width: 12rem; padding: .25rem .55rem; border-radius: 999px; background: white; color: var(--ink-soft); font-size: .6875rem; box-shadow: var(--shadow-card); }
 
 .cookie-notice { position: fixed; z-index: 50; left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: .75rem; max-width: 40rem; margin-right: auto; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: .85rem; background: white; box-shadow: var(--shadow-soft); }
@@ -1669,7 +1669,7 @@ thead th { background: var(--surface-alt); }
 }
 
 /* Reseñas: estrellas del encabezado y nota de traducción */
-.google-review-headline-stars { display:block; margin-bottom:.35rem; color:#b57f00; letter-spacing:.12em; font-size:1.1rem; }
+.google-review-headline-stars { display:block; margin-bottom:.35rem; color:#8a5f00; letter-spacing:.12em; font-size:1.1rem; }
 .google-review-translated { margin:.5rem 0 0; font-size:.8125rem; color:#566078; }
 
 /* Referencia legal Jalisco: bloque informativo discreto */
@@ -1870,3 +1870,7 @@ thead th { background: var(--surface-alt); }
 .location-case p { color: var(--ink-soft); max-width: 36rem; }
 @media (min-width: 900px) { .location-case { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; } }
 .location-steps { margin: 0 0 1rem; padding-left: 1.3rem; display: grid; gap: .5rem; color: var(--ink-soft); max-width: 40rem; }
+
+/* Enlaces sueltos con al menos 24 px de alto; radios del formulario más grandes. */
+.nap-block a, .location-review footer a { display: inline-block; padding-block: .2rem; }
+.quote-form input[type="radio"], .quote-form input[type="checkbox"] { width: 1.4rem; height: 1.4rem; }
