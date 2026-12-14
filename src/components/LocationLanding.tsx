@@ -208,17 +208,12 @@ function GuadalajaraPage() {
             <li>Nos dices las medidas aproximadas, de qué lado da el sol y tu colonia.</li>
             <li>Te mandamos la cotización y agendamos el día.</li>
           </ol>
+          <p>Casa o negocio: desde {peso(prices.nanoFrom)} + IVA por m². <Link href="/residencial/#precios">Ver todos los precios</Link>.</p>
           <p>Para negocios en Guadalajara: <Link href="/comercial/">polarizado comercial</Link>.</p>
         </div>
       </section>
 
       <section className="section section-alt">
-        <div className="container">
-          <p>Casa o negocio: desde {peso(prices.nanoFrom)} + IVA por m². <Link href="/residencial/#precios">Ver todos los precios</Link>.</p>
-        </div>
-      </section>
-
-      <section className="section">
         <div className="container location-review">
           <div className="section-heading">
             <p className="eyebrow">Reseña en Google</p>
@@ -228,7 +223,7 @@ function GuadalajaraPage() {
         </div>
       </section>
 
-      <section className="section section-alt">
+      <section className="section">
         <div className="container">
           <div className="section-heading">
             <p className="eyebrow">Preguntas de Guadalajara</p>

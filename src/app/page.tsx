@@ -28,6 +28,11 @@ const ctaLabel = "Cotiza por WhatsApp";
 /** Fotos reales del repo, sin caras, sin casas reconocibles ni logos de clientes. */
 const workPhotos = [
   {
+    src: "/images/galeria/residencial-atardecer-ventanal-800.webp",
+    alt: "Ventanal de una casa al atardecer, con vista a la ciudad.",
+    caption: "Casa",
+  },
+  {
     src: "/images/galeria/comercial-terraza-fachada-800.webp",
     alt: "Fachada de cristal con terraza en un inmueble comercial con película instalada.",
     caption: "Negocio",
@@ -36,11 +41,6 @@ const workPhotos = [
     src: "/images/galeria/auto-sedan-rojo-lateral-1-800.webp",
     alt: "Sedán rojo con película en los cristales laterales.",
     caption: "Auto",
-  },
-  {
-    src: "/images/projects/airport-authority.webp",
-    alt: "Pasillo de cristal con película junto a la plataforma de un aeropuerto, al atardecer.",
-    caption: "Proyecto grande",
   },
 ] as const;
 

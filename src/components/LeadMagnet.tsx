@@ -15,6 +15,7 @@ export function LeadMagnet() {
       <a
         className="button button-primary"
         href={href}
+        data-wa-inline=""
         onClick={() => track("whatsapp_started", { source_page: "checklist", cta_position: "LEAD_MAGNET", product: "checklist-jalisco" })}
       >
         WhatsApp
