@@ -3,8 +3,8 @@ import { LocationLanding } from "@/components/LocationLanding";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/guadalajara/" },
-  title: { absolute: "Polarizado en Guadalajara | HIGHTECH Polarizados" },
-  description: "Películas para cristales en la zona metropolitana de Guadalajara. HIGHTECH atiende casas, negocios y vehículos desde su base en Zapopan, Jalisco.",
+  title: { absolute: "Polarizado en Guadalajara | High Tech Polarizados México" },
+  description: "Películas Hightech Línea IR para casa, negocio y auto en Guadalajara. Instalamos desde el taller en Zapopan. 95% de rechazo infrarrojo. +70 reseñas.",
 };
 
 export default function Page() {

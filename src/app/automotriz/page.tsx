@@ -9,6 +9,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { LeadMagnet } from "@/components/LeadMagnet";
 import { PriceBlock } from "@/components/PriceBlock";
 import { AutomotiveToneDatasheets } from "@/components/AutomotiveToneDatasheets";
+import { ServiceAreaLinks } from "@/components/ServiceAreaLinks";
+import { AutomotiveToneGuide } from "@/components/AutomotiveToneGuide";
+import { AutomotiveToneSimulator } from "@/components/AutomotiveToneSimulator";
 import { ProductCTA } from "@/components/ProductCTA";
 import { HightechTip } from "@/components/HightechTip";
 import { Icon } from "@/components/Icon";
@@ -17,8 +20,8 @@ import { onSitePolicy, prices } from "@/lib/public-facts";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/automotriz/" },
-  title: { absolute: "Polarizado para auto en Zapopan | HIGHTECH Polarizados" },
-  description: "Polarizado nanocerámico para auto en Zapopan: laterales, medallón y parabrisas completo. Desde $3,500 en auto compacto; parabrisas completo desde $1,500.",
+  title: { absolute: "Polarizado para auto en Zapopan y Guadalajara | High Tech México" },
+  description: "Polarizado nanocerámico para auto: laterales, medallón y parabrisas completo. Desde $4,000 + IVA; parabrisas completo desde $1,500 + IVA. Aceptamos todos los métodos de pago. Instalamos en Zapopan y Guadalajara.",
 };
 
 const peso = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
@@ -37,7 +40,7 @@ const faqs = [
     answer: (
       <p>
         No de la forma en que suele pensarse. Todos los tonos bloquean hasta 99% de los rayos UV y el calor que se siente en la piel junto a un cristal con sol.
-        El más oscuro gana un poco más de protección total y mucha más privacidad, y de noche se ve menos. El 5 es el único que a algunas personas les cuesta de noche.
+        El más oscuro gana más protección total y mucha más privacidad, y de noche se ve menos. El 5 es el único que a algunas personas les cuesta de noche.
       </p>
     ),
   },
@@ -45,7 +48,7 @@ const faqs = [
     question: "¿Puedo polarizar el parabrisas?",
     answer: (
       <p>
-        Sí. Instalamos parabrisas completo con nanocerámica, en claro o en el tono que prefieras. Desde {windshieldMoney}.
+        Sí. Instalamos parabrisas completo con nanocerámica, en claro o en el tono que prefieras. Desde {windshieldMoney} <span className="price-vat">+ IVA</span>.
         Te asesoramos en persona o por WhatsApp para elegir con buena visibilidad. <Link href="/guias/polarizado-automotriz-jalisco/">Ver la guía de Jalisco</Link>.
       </p>
     ),
@@ -56,7 +59,7 @@ const faqs = [
   },
   {
     question: "¿Cuánto cuesta?",
-    answer: <p>Desde {money}, laterales y medallón de un auto compacto. El parabrisas completo, desde {windshieldMoney}. Un vehículo más grande se cotiza aparte.</p>,
+    answer: <p>Desde {money} <span className="price-vat">+ IVA</span>, laterales y medallón. El parabrisas completo, desde {windshieldMoney} <span className="price-vat">+ IVA</span>. Aceptamos todos los métodos de pago. Un vehículo más grande se cotiza aparte.</p>,
   },
   {
     question: "¿Qué garantía tiene?",
@@ -72,7 +75,7 @@ export default function AutomotivePage() {
         variant="automotive"
         eyebrow="Polarizado automotriz · Zapopan"
         title="Polarizado para tu auto, a tu gusto."
-        description="Te ayudamos a elegir el tono: más claro para ver de noche, o un poco más oscuro en los cristales traseros para más privacidad. Todos bajan el calor del sol. Instalamos laterales, medallón y parabrisas completo."
+        description="Te ayudamos a elegir el tono: más claro para ver de noche, o un poco más oscuro en los cristales traseros para más privacidad. Todos frenan el calor infrarrojo. Entre más oscuro, más calor bloquea en total. Instalamos laterales, medallón y parabrisas completo."
         ctaLabel="Cotizar"
         context={{ sourcePage: "/automotriz/", businessLine: "automotive", product: "Nanocerámica" }}
         proofItems={["Laterales, medallón y parabrisas", "Garantía de 10 años", onSitePolicy]}
@@ -101,12 +104,25 @@ export default function AutomotivePage() {
           <PriceBlock
             title="Desde"
             rows={[
-              { label: "Laterales y medallón", price: money, note: "Auto compacto." },
-              { label: "Parabrisas completo, nanocerámica", price: windshieldMoney, note: "Claro o en el tono que elijas." },
+              { label: "Laterales y medallón", price: money, vat: true },
+              { label: "Parabrisas completo, nanocerámica", price: windshieldMoney, vat: true, note: "Claro o en el tono que elijas." },
             ]}
-            footnote="Un vehículo más grande se cotiza aparte. Garantía de 10 años."
+            footnote="Aceptamos todos los métodos de pago. Un vehículo más grande se cotiza aparte. Garantía de 10 años."
           />
           <p className="tone-cta"><Link className="button button-secondary" href="/peliculas/nanoceramica/">¿Cuál tono me conviene? <Icon name="arrow" size={18} /></Link></p>
+        </div>
+      </section>
+
+      <section className="section section-alt" id="tonos" style={{ scrollMarginTop: "6rem", overflowX: "clip" }}>
+        <div className="container">
+          <div className="section-heading">
+            <p className="eyebrow">Tonos en el cristal</p>
+            <h2>Prueba cómo se ve el tono.</h2>
+          </div>
+          <AutomotiveToneSimulator />
+          <div style={{ marginTop: "1.8rem" }}>
+            <AutomotiveToneGuide />
+          </div>
           <AutomotiveToneDatasheets />
         </div>
       </section>
@@ -125,6 +141,10 @@ export default function AutomotivePage() {
             <p className="eyebrow">Cómo trabajamos</p>
             <h2>En el taller, con cita.</h2>
             <p>{onSitePolicy} Te confirmamos fecha por WhatsApp según la disponibilidad de la semana.</p>
+            <div className="service-area-block">
+              <p className="service-area-title">Atendemos en Zapopan y Guadalajara</p>
+              <ServiceAreaLinks />
+            </div>
           </div>
           <Image
             src="/images/fotos/auto-suv-negra-taller-800.webp"

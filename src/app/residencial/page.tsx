@@ -16,8 +16,8 @@ const peso = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN"
 import styles from "./residential-v1.module.css";
 
 export const metadata = { alternates: { canonical: "/residencial/" },
-  title: { absolute: "Polarizado residencial en Zapopan | HIGHTECH Polarizados" },
-  description: "Polarizado para casa en Zapopan y Guadalajara. Nanocerámica desde $800 por metro cuadrado. Menos calor, con la luz que quieres conservar.",
+  title: { absolute: "Polarizado residencial en Zapopan y Guadalajara | High Tech México" },
+  description: "Polarizado para casa. Nanocerámica desde $800 + IVA por metro cuadrado. Menos calor, con la luz que quieres conservar. Instalamos en Zapopan y Guadalajara.",
 };
 
 const decisions = [
@@ -172,10 +172,10 @@ export default function ResidentialPage() {
           <PriceBlock
             title="Precios desde"
             rows={[
-              { label: "Nanocerámica", price: `${peso.format(prices.nanoFrom)} por m²` },
-              { label: "Otras películas para casa, incluida plata reflecta", price: `${peso.format(prices.architectureFrom)} por m²` },
+              { label: "Nanocerámica", price: `${peso.format(prices.nanoFrom)} por m²`, vat: true },
+              { label: "Otras películas para casa, incluida plata reflecta", price: `${peso.format(prices.architectureFrom)} por m²`, vat: true },
             ]}
-            footnote={`Mínimo de proyecto ${peso.format(prices.projectMinimum)}. Seguridad y película inteligente se cotizan aparte.`}
+            footnote={<>Mínimo de proyecto {peso.format(prices.projectMinimum)} <span className="price-vat">+ IVA</span>. Seguridad y película inteligente se cotizan aparte.</>}
           />
         </div>
       </section>

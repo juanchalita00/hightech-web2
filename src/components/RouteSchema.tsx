@@ -28,23 +28,26 @@ const names: Record<string, string> = {
   "/guadalajara/": "Polarizado en Guadalajara",
 };
 
-const services: Record<string, { name: string; description: string; minPrice?: number; unitText?: string }> = {
+const services: Record<string, { name: string; description: string; minPrice?: number; unitText?: string; vatIncluded?: boolean }> = {
   "/automotriz/": {
-    name: "Polarizado automotriz en Zapopan",
-    description: `Laterales, medallón y parabrisas completo con nanocerámica. Desde $${prices.autoFrom.toLocaleString("es-MX")} en auto compacto; parabrisas completo desde $${prices.windshieldFrom.toLocaleString("es-MX")}. Garantía de 10 años.`,
+    name: "Polarizado automotriz",
+    description: `Laterales, medallón y parabrisas completo con nanocerámica. Desde ${prices.autoFrom.toLocaleString("es-MX")} + IVA; parabrisas completo desde ${prices.windshieldFrom.toLocaleString("es-MX")} + IVA. Aceptamos todos los métodos de pago. Garantía de 10 años.`,
     minPrice: prices.autoFrom,
+    vatIncluded: false,
   },
   "/residencial/": {
-    name: "Polarizado residencial en Zapopan",
-    description: `Película para casa que baja el calor del sol. Nanocerámica desde $${prices.nanoFrom.toLocaleString("es-MX")} por metro cuadrado; otras películas desde $${prices.architectureFrom.toLocaleString("es-MX")}. Mínimo de proyecto $${prices.projectMinimum.toLocaleString("es-MX")}.`,
+    name: "Polarizado residencial",
+    description: `Película para casa que baja el calor del sol. Nanocerámica desde $${prices.nanoFrom.toLocaleString("es-MX")} + IVA por metro cuadrado; otras películas desde $${prices.architectureFrom.toLocaleString("es-MX")} + IVA. Mínimo de proyecto $${prices.projectMinimum.toLocaleString("es-MX")} + IVA.`,
     minPrice: prices.architectureFrom,
     unitText: "m²",
+    vatIncluded: false,
   },
   "/comercial/": {
-    name: "Polarizado comercial en Guadalajara y Zapopan",
-    description: `Película para oficinas, locales y fachadas. Nanocerámica desde $${prices.nanoFrom.toLocaleString("es-MX")} por metro cuadrado; otras películas desde $${prices.architectureFrom.toLocaleString("es-MX")}. Mínimo de proyecto $${prices.projectMinimum.toLocaleString("es-MX")}.`,
+    name: "Polarizado comercial",
+    description: `Película para oficinas, locales y fachadas. Nanocerámica desde $${prices.nanoFrom.toLocaleString("es-MX")} + IVA por metro cuadrado; otras películas desde $${prices.architectureFrom.toLocaleString("es-MX")} + IVA. Mínimo de proyecto $${prices.projectMinimum.toLocaleString("es-MX")} + IVA.`,
     minPrice: prices.architectureFrom,
     unitText: "m²",
+    vatIncluded: false,
   },
   "/peliculas/seguridad/": {
     name: "Película de seguridad para cristal",
@@ -107,6 +110,7 @@ export function RouteSchema() {
                   minPrice: service.minPrice,
                   priceCurrency: "MXN",
                   ...(service.unitText ? { unitText: service.unitText } : {}),
+                  ...(service.vatIncluded === false ? { valueAddedTaxIncluded: false } : {}),
                 },
               },
             }

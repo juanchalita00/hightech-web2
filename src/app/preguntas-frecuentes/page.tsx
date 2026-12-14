@@ -9,8 +9,8 @@ import { hoursLabel, prices } from "@/lib/public-facts";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/preguntas-frecuentes/" },
-  title: { absolute: "Preguntas frecuentes de polarizado | HIGHTECH Polarizados" },
-  description: "Respuestas claras sobre polarizado en Zapopan: calor, luz, auto en Jalisco, tiempos, garantía y precios desde.",
+  title: { absolute: "Preguntas frecuentes de polarizado | High Tech Polarizados México" },
+  description: "Respuestas claras sobre polarizado: calor, luz, auto en Jalisco, tiempos, garantía y precios desde. High Tech Polarizados México instala en Zapopan y Guadalajara.",
 };
 
 const autoFrom = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(prices.autoFrom);
@@ -22,7 +22,7 @@ const minimum = new Intl.NumberFormat("es-MX", { style: "currency", currency: "M
 const items = [
   {
     question: "¿Nanocerámica significa más oscuro?",
-    answer: <p>No. Es la tecnología que corta el calor y los rayos UV. El tono, del 75 al 5, es cuánta luz quieres dejar pasar. <Link href="/guias/que-es-vlt/">Ver cómo se lee la luz</Link>.</p>,
+    answer: <p>No. Es la tecnología que frena el calor y los rayos UV. El tono, del 75 al 5, es cuánta luz quieres dejar pasar. <Link href="/guias/que-es-vlt/">Ver cómo se lee la luz</Link>.</p>,
   },
   {
     question: "¿Un tono más oscuro quita más calor?",
@@ -42,11 +42,20 @@ const items = [
   },
   {
     question: "¿Cuánto cuesta?",
-    answer: <p>Auto desde {autoFrom} (laterales y medallón, compacto); parabrisas completo desde {windshield}. Nanocerámica para casa y negocio desde {nanoFrom} por metro cuadrado; otras películas desde {archFrom}. Mínimo de proyecto {minimum}. Película inteligente y seguridad se cotizan sin precio de lista.</p>,
+    answer: <p>Auto desde {autoFrom} <span className="price-vat">+ IVA</span> (laterales y medallón); parabrisas completo desde {windshield} <span className="price-vat">+ IVA</span>. Aceptamos todos los métodos de pago. Nanocerámica para casa y negocio desde {nanoFrom} <span className="price-vat">+ IVA</span> por metro cuadrado; otras películas desde {archFrom} <span className="price-vat">+ IVA</span>. Mínimo de proyecto {minimum} <span className="price-vat">+ IVA</span>. Película inteligente y seguridad se cotizan sin precio de lista.</p>,
   },
   {
     question: "¿Qué garantía tiene?",
     answer: <p>Nanocerámica y automotriz, 10 años. Seguridad, 5 o 10 años según la película. <Link href="/garantias/">Ver garantías</Link>.</p>,
+  },
+  {
+    question: "¿Interfiere con el celular?",
+    answer: (
+      <>
+        <p>No.</p>
+        <p>Tu celular sigue con señal.</p>
+      </>
+    ),
   },
   {
     question: "¿Cuánto tarda el auto?",

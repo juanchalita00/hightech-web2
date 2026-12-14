@@ -4,13 +4,14 @@ import Link from "next/link";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { Icon } from "@/components/Icon";
 import { SignatureGlass } from "@/components/SignatureGlass";
+import { ServiceAreaLinks } from "@/components/ServiceAreaLinks";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { airportName, googleProfile, onSitePolicy } from "@/lib/public-facts";
 import styles from "./home-v09.module.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "Polarizado en Zapopan y Guadalajara | HIGHTECH Polarizados" },
-  description: "Polarizado nanocerámico para casa, negocio y auto en Zapopan. El tono cambia la luz y la privacidad; el calor del sol se corta en todos.",
+  title: { absolute: "High Tech Polarizados México | Polarizado en Zapopan y Guadalajara" },
+  description: "Películas Hightech Línea IR para casa, negocio y auto en Zapopan y Guadalajara. Menos calor, tú eliges qué tan claro queda. +70 reseñas.",
   alternates: { canonical: "/" },
 };
 
@@ -61,10 +62,10 @@ export default function HomePage() {
         <div className={styles.shell}>
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
-              <p className={styles.kicker}>Polarizado en Zapopan</p>
+              <p className={styles.kicker}>High Tech Polarizados México</p>
               <h1>Menos calor, <span>con la luz que elijas.</span></h1>
               <p className={styles.heroDescription}>
-                La película corta el calor del sol en todos los tonos. El más oscuro no protege mucho más: cambia cuánta luz entra y cuánta privacidad quieres.
+                Todos los tonos frenan el calor infrarrojo (el calor invisible del sol). Entre más oscuro, más calor bloquea en total. El tono cambia cuánta luz entra y cuánta privacidad tienes.
               </p>
               <div className={styles.heroActions}>
                 <Link className={styles.primaryCta} href="/contacto/#cotizar">Cotizar</Link>
@@ -171,6 +172,13 @@ export default function HomePage() {
             ))}
           </div>
           <Link className={styles.proofCta} href="/garantias/">Ver garantías <Icon name="arrow" size={18} /></Link>
+        </div>
+      </section>
+
+      <section className={styles.citiesSection} aria-labelledby="ciudades-titulo">
+        <div className={styles.shell}>
+          <h2 id="ciudades-titulo" className={styles.citiesHeading}>Atendemos en Zapopan y Guadalajara</h2>
+          <ServiceAreaLinks />
         </div>
       </section>
 
