@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/terminos-y-condiciones/" },
-  title: { absolute: "Términos y Condiciones | High Tech Polarizados México" },
-  description: "Términos y Condiciones de High Tech Polarizados México: pago, medidas, fecha de instalación, curado y garantía de la película. Instalamos en Zapopan y Guadalajara.",
+  title: "Términos y Condiciones",
+  description: "Términos y Condiciones de Hightech Polarizados: pago, medidas, fecha de instalación, curado y garantía de la película. Instalamos en Zapopan y Guadalajara.",
 };
 
 const SECCIONES: { t: string; p: string[] }[] = [
   {
     "t": "1. Aceptación",
     "p": [
-      "Al aceptar una cotización de High Tech Polarizados, el cliente acepta estos Términos y Condiciones."
+      "Al aceptar una cotización de Hightech Polarizados, el cliente acepta estos Términos y Condiciones."
     ]
   },
   {
@@ -29,7 +29,7 @@ const SECCIONES: { t: string; p: string[] }[] = [
   {
     "t": "4. Fecha de instalación",
     "p": [
-      "La fecha de instalación es una cita estimada. Si High Tech Polarizados necesita moverla, te avisará con al menos 24 horas de anticipación y te ofrecerá una nueva fecha o la devolución de tu anticipo."
+      "La fecha de instalación es una cita estimada. Si Hightech Polarizados necesita moverla, te avisará con al menos 24 horas de anticipación y te ofrecerá una nueva fecha o la devolución de tu anticipo."
     ]
   },
   {
@@ -63,7 +63,7 @@ export default function Page() {
   return (
     <main style={{ maxWidth: 760, margin: "0 auto", padding: "48px 20px" }}>
       <h1>Términos y Condiciones</h1>
-      <p>High Tech Polarizados · Zapopan, Jalisco</p>
+      <p>Hightech Polarizados · Zapopan, Jalisco</p>
       {SECCIONES.map((s) => (
         <section key={s.t}>
           <h2>{s.t}</h2>

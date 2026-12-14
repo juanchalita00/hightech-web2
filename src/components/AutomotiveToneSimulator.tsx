@@ -973,7 +973,7 @@ export function AutomotiveToneSimulator() {
       </p>
 
       <p className={styles.factoryNote}>
-        «Sin película» muestra un vidrio de fábrica aproximado (tinte ligero): varía por vehículo; High Tech no lo
+        «Sin película» muestra un vidrio de fábrica aproximado (tinte ligero): varía por vehículo; nosotros no lo
         vende ni lo garantiza.
       </p>
 

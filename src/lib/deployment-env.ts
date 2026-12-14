@@ -16,3 +16,19 @@ export function deploymentEnvironment(env: Record<string, string | undefined> = 
 export function isProductionDeployment(env: Record<string, string | undefined> = process.env): boolean {
   return deploymentEnvironment(env) === "production";
 }
+
+/**
+ * Noindex SOLO en vistas previas (brief unión 13 dic 2026, §9).
+ * En un deploy de producción de Vercel, VERCEL_ENV vale "production" y no sale nada.
+ * En vista previa ("preview"), en local y en cualquier build sin VERCEL_ENV: noindex, nofollow.
+ * Se usa en next.config.ts (header X-Robots-Tag) y en el metadata del layout raíz. Ver docs/NOINDEX-PREVIEWS.md.
+ */
+export function isPreviewNoindex(env: Record<string, string | undefined> = process.env): boolean {
+  return env.VERCEL_ENV !== "production";
+}
+
+/** robots de una página que se quiere indexar en producción: en vista previa siempre gana el noindex. */
+export function pageRobots(indexable: boolean, env: Record<string, string | undefined> = process.env) {
+  if (isPreviewNoindex(env)) return { index: false, follow: false };
+  return indexable ? { index: true, follow: true } : { index: false, follow: true };
+}

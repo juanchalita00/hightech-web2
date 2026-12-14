@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { prices } from "@/lib/public-facts";
+import { peso, prices } from "@/lib/public-facts";
 
 const origin = "https://polarizadoshightech.com";
 
@@ -11,7 +11,7 @@ const names: Record<string, string> = {
   "/automotriz/": "Polarizado para auto",
   "/peliculas/": "Películas",
   "/peliculas/nanoceramica/": "Nanocerámica",
-  "/peliculas/plata-reflecta/": "Plata Reflecta",
+  "/peliculas/plata-reflecta/": "Plata Reflex",
   "/peliculas/seguridad/": "Película de seguridad",
   "/peliculas/seguridad/industria-bpm/": "Plantas y BPM",
   "/peliculas/privacidad/": "Privacidad",
@@ -31,20 +31,19 @@ const names: Record<string, string> = {
 const services: Record<string, { name: string; description: string; minPrice?: number; unitText?: string; vatIncluded?: boolean }> = {
   "/automotriz/": {
     name: "Polarizado automotriz",
-    description: `Laterales, medallón y parabrisas completo con nanocerámica. Desde ${prices.autoFrom.toLocaleString("es-MX")} + IVA; parabrisas completo desde ${prices.windshieldFrom.toLocaleString("es-MX")} + IVA. Aceptamos todos los métodos de pago. Garantía de 10 años.`,
+    description: `Laterales, medallón y parabrisas completo con nanocerámica. Desde ${peso(prices.autoFrom)}; parabrisas completo desde ${peso(prices.windshieldFrom)}. Aceptamos todos los métodos de pago. Garantía de 10 años.`,
     minPrice: prices.autoFrom,
-    vatIncluded: false,
   },
   "/residencial/": {
     name: "Polarizado residencial",
-    description: `Película para casa que baja el calor del sol. Nanocerámica desde $${prices.nanoFrom.toLocaleString("es-MX")} + IVA por metro cuadrado; otras películas desde $${prices.architectureFrom.toLocaleString("es-MX")} + IVA. Mínimo de proyecto $${prices.projectMinimum.toLocaleString("es-MX")} + IVA.`,
+    description: `Película para casa que baja el calor del sol. Nanocerámica desde ${peso(prices.nanoFrom)} + IVA por metro cuadrado (IR75 desde ${peso(prices.nanoIr75From)} + IVA); Plata Reflex y esmerilado desde ${peso(prices.architectureFrom)} + IVA. Mínimo de proyecto ${peso(prices.projectMinimum)} + IVA.`,
     minPrice: prices.architectureFrom,
     unitText: "m²",
     vatIncluded: false,
   },
   "/comercial/": {
     name: "Polarizado comercial",
-    description: `Película para oficinas, locales y fachadas. Nanocerámica desde $${prices.nanoFrom.toLocaleString("es-MX")} + IVA por metro cuadrado; otras películas desde $${prices.architectureFrom.toLocaleString("es-MX")} + IVA. Mínimo de proyecto $${prices.projectMinimum.toLocaleString("es-MX")} + IVA.`,
+    description: `Película para oficinas, locales y fachadas. Nanocerámica desde ${peso(prices.nanoFrom)} + IVA por metro cuadrado (IR75 desde ${peso(prices.nanoIr75From)} + IVA); Plata Reflex y esmerilado desde ${peso(prices.architectureFrom)} + IVA. Mínimo de proyecto ${peso(prices.projectMinimum)} + IVA.`,
     minPrice: prices.architectureFrom,
     unitText: "m²",
     vatIncluded: false,

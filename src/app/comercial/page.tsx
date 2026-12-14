@@ -12,7 +12,7 @@ import { prices } from "@/lib/public-facts";
 const peso = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
 
 export const metadata = { alternates: { canonical: "/comercial/" },
-  title: { absolute: "Polarizado comercial en Guadalajara y Zapopan | High Tech México" },
+  title: "Polarizado comercial en Guadalajara y Zapopan",
   description: "Polarizado para oficinas, fachadas y plantas. Nanocerámica desde $800 + IVA por metro cuadrado. Seguridad y control solar según el cristal. Instalamos en Zapopan y Guadalajara.",
 };
 

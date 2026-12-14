@@ -7,6 +7,7 @@ import { formatBlogDate, getBlogPost, getBlogPosts } from "@/lib/blog";
 import { Markdown } from "@/lib/markdown";
 import { canonicalUrl } from "@/lib/seo";
 import { truth } from "@/lib/truth";
+import { brandName } from "@/lib/public-facts";
 
 function MythPost({ body }: { body: string }) {
   const parts = body.split(/\n{2,}/);
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getBlogPost(slug);
   if (!post) return { robots: { index: false, follow: false } };
   return {
-    title: { absolute: `${post.title} | High Tech Polarizados México` },
+    title: `${post.title}`,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}/` },
     openGraph: { type: "article", title: post.title, description: post.description, publishedTime: post.date, modifiedTime: post.updated },
@@ -50,7 +51,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     dateModified: post.updated,
     inLanguage: "es-MX",
     mainEntityOfPage: url,
-    author: { "@type": "Organization", name: truth.brand.name, url: truth.site.canonicalBaseUrl },
+    author: { "@type": "Organization", name: brandName, url: truth.site.canonicalBaseUrl },
     publisher: { "@id": `${truth.site.canonicalBaseUrl}/#organization` },
     image: `${truth.site.canonicalBaseUrl}/brand/hightech-logo.png`,
   };
@@ -60,7 +61,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <div className="container blog-post-layout">
         <p className="eyebrow">{post.category}</p>
         <h1>{post.title}</h1>
-        <p className="blog-post-meta"><time dateTime={post.date}>{formatBlogDate(post.date)}</time> · High Tech Polarizados México</p>
+        <p className="blog-post-meta"><time dateTime={post.date}>{formatBlogDate(post.date)}</time> · {brandName}</p>
         {post.slug === "mitos-de-porcentajes-en-el-auto" ? <MythPost body={post.body} /> : <Markdown source={post.body} />}
         <p className="blog-post-cta"><Link className="button button-primary" href="/contacto/#cotizar">Cotizar</Link></p>
         {related.length ? (

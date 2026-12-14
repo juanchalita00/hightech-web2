@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
+import { brandName } from "@/lib/public-facts";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "High Tech Polarizados México",
-    short_name: "HIGHTECH",
-    description: "High Tech Polarizados México. Películas Hightech para casa, negocio y auto. Instalamos en Zapopan y Guadalajara.",
+    name: brandName,
+    short_name: "Hightech",
+    description: `${brandName}. Película nanocerámica HIGHTECH para casa, negocio y auto. Instalamos en Zapopan y Guadalajara.`,
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

@@ -1852,3 +1852,9 @@ thead th { background: var(--surface-alt); }
 .auto-tone-datasheets li:last-child { border-bottom: 0; }
 .auto-tone-datasheets li span { font-weight: 700; }
 .auto-tone-datasheets .datasheet-downloads { margin-top: .85rem; }
+
+/* Ley de Jalisco citada literal */
+.jalisco-quote { margin: .6rem 0; padding-left: 1rem; border-left: 3px solid var(--line); color: var(--ink); }
+.jalisco-quote p + p { margin-top: .6rem; }
+.jalisco-cite { font-size: .85rem; }
+.jalisco-cite a { color: var(--brand); }

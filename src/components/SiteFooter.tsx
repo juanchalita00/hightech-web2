@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import { SocialLinks } from "@/components/SocialLinks";
-import { addressLine, hoursLabel, phoneDisplay } from "@/lib/public-facts";
+import { addressLine, brandName, hoursLabel, phoneDisplay } from "@/lib/public-facts";
 import { truth } from "@/lib/truth";
 
 export function SiteFooter() {
@@ -10,7 +10,7 @@ export function SiteFooter() {
       <div className="container footer-main">
         <div className="footer-brand">
           <BrandLogo className="brand-logo-footer" variant="white" />
-          <p>High Tech Polarizados México. Películas Hightech para casa, negocio y auto. Instalamos en Zapopan y Guadalajara.</p>
+          <p>{brandName}. Película nanocerámica HIGHTECH para casa, negocio y auto. Instalamos en Zapopan y Guadalajara.</p>
           <span>{addressLine}</span>
           <span>{hoursLabel}</span>
           <SocialLinks />
@@ -28,7 +28,7 @@ export function SiteFooter() {
             <Link href="/galeria/">Galería</Link>
           </div>
           <div>
-            <strong>HIGHTECH</strong>
+            <strong>Hightech</strong>
             <Link href="/nosotros/">Nosotros</Link>
             <Link href="/guias/">Guías</Link>
             <Link href="/proyectos/">Proyectos</Link>
@@ -48,7 +48,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© 2026 High Tech Polarizados México</span>
+        <span>© 2026 {brandName}</span>
         <span>Instalamos en Zapopan y Guadalajara</span>
       </div>
     </footer>

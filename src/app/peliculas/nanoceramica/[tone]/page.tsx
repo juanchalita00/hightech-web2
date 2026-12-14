@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageRobots } from "@/lib/deployment-env";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
@@ -8,6 +9,7 @@ import { ProductHero } from "@/components/ProductHero";
 import { HightechTip } from "@/components/HightechTip";
 import { FAQList } from "@/components/FAQList";
 import { JsonLd } from "@/components/JsonLd";
+import { JaliscoLawQuote } from "@/components/JaliscoLaw";
 import { toneDatasheet, type LineaIrToneId } from "@/lib/datasheets";
 import { getNanoProduct, release, truth } from "@/lib/truth";
 import { toneName } from "@/lib/tones";
@@ -108,20 +110,11 @@ const sharedFaq = [
   { question: "¿Qué garantía tiene?", answer: "10 años por escrito en instalaciones interiores. Las instalaciones exteriores y los casos especiales se evalúan caso por caso y pueden tener otras condiciones." },
 ];
 
+/** IR75 e IR5 sin foto: las de antes mostraban el logo de un cliente (7-Eleven, Tesla). Fer manda fotos después. */
 const toneImages: Record<string, { src: string; width: number; height: number; natural?: boolean; alt?: string; caption?: string }> = {
-  IR75: {
-    src: "/images/nanoceramica/nano-proyecto-ir75-local.webp", width: 1106, height: 1600,
-    alt: "Fachada de una tienda de conveniencia con cristal de tono azulado por la película nanocerámica HIGHTECH en tono 75.",
-    caption: "Proyecto real · tono 75 · local comercial",
-  },
   IR50: { src: "/images/nanoceramica/nano-proyecto-ir50-torre-v3.webp", width: 1600, height: 1549, natural: true },
   IR35: { src: "/images/nanoceramica/nano-proyecto-ir35-v2.webp", width: 1115, height: 1544 },
   IR15: { src: "/images/nanoceramica/nano-proyecto-ir15.webp", width: 1200, height: 1600 },
-  IR5: {
-    src: "/images/nanoceramica/nano-proyecto-ir5-tesla.webp", width: 683, height: 910,
-    alt: "Exterior de la agencia Tesla en Guadalajara con película nanocerámica HIGHTECH en tono 5.",
-    caption: "Proyecto real · tono 5 · Agencia Tesla",
-  },
 };
 
 export function generateStaticParams() {
@@ -134,10 +127,10 @@ export async function generateMetadata({ params }: { params: Promise<{ tone: str
   if (!film) return {};
   const copy = toneCopy[film.id];
   return {
-    title: { absolute: `Polarizado nanocerámico tono ${toneName(film.id)} | High Tech Polarizados México` },
+    title: `Polarizado nanocerámico tono ${toneName(film.id)}`,
     description: `Tono ${toneName(film.id)}: ${copy.headline} Bloquea los rayos UV y el calor del sol, y deja pasar la luz de este tono.`,
     alternates:{canonical:`/peliculas/nanoceramica/${tone.toLowerCase()}/`},
-    robots: release.routes.tonePagesIndexable ? { index: true, follow: true } : { index: false, follow: true },
+    robots: pageRobots(release.routes.tonePagesIndexable),
   };
 }
 
@@ -253,6 +246,18 @@ export default async function TonePage({ params }: { params: Promise<{ tone: str
           </p>
         </div>
       </section>
+      {film.id === "IR15" ? (
+        <section className="section section-alt" id="auto-ley">
+          <div className="container" style={{ display: "grid", gap: "1rem", maxWidth: "46rem" }}>
+            <p className="eyebrow">En el auto</p>
+            <h2>El IR15 en tu auto.</h2>
+            <p>El IR15 se ve oscuro. Cada quien lo pone en las ventanas que prefiere; muchos lo eligen atrás para más privacidad.</p>
+            <p>Garantía de 10 años en la película nanocerámica interior.</p>
+            <JaliscoLawQuote />
+            <p>Tú eliges en qué ventanas lo quieres. Lee <Link href="/guias/polarizado-automotriz-jalisco/">la guía de Jalisco</Link> o prueba el tono en el <Link href="/automotriz/#tonos">simulador</Link>.</p>
+          </div>
+        </section>
+      ) : null}
       <section className="section section-alt">
         <div className="container" style={{ display: "grid", gap: "1rem", maxWidth: "46rem" }}>
           <p className="eyebrow">Cuidados</p>

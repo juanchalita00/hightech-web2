@@ -5,7 +5,7 @@ import { ProductCTA } from "@/components/ProductCTA";
 import { ProductHero } from "@/components/ProductHero";
 
 export const metadata = { alternates: { canonical: "/peliculas/privacidad/" },
-  title: { absolute: "Privacidad para cristales | High Tech Polarizados México" },
+  title: "Privacidad para cristales",
   description: "Opciones de privacidad para cristales según iluminación, oscuridad, reflectividad y necesidad de bloquear o difuminar la visión.",
 };
 

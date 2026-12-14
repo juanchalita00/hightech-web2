@@ -12,9 +12,9 @@ import styles from "./nosotros.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/nosotros/" },
-  title: { absolute: "Quiénes somos | High Tech Polarizados México" },
+  title: "Quiénes somos",
   description:
-    "High Tech Polarizados México lleva las películas Hightech a todo el país. Soluciones para ventanas de casa, negocio y auto. Instaladores con más de 15 años de experiencia. Taller en Zapopan.",
+    "Hightech Polarizados lleva las películas Hightech a todo el país. Soluciones para ventanas de casa, negocio y auto. Instaladores con más de 15 años de experiencia. Taller en Zapopan.",
 };
 
 export default function Page() {
@@ -26,7 +26,7 @@ export default function Page() {
           <div>
             <span className={styles.sunRule} aria-hidden="true" />
             <p className={styles.eyebrow}>Quiénes somos</p>
-            <h1 id="nosotros-hero-titulo">High Tech Polarizados México lleva las películas Hightech a todo el país.</h1>
+            <h1 id="nosotros-hero-titulo">Hightech Polarizados lleva las películas Hightech a todo el país.</h1>
             <p className={styles.heroLead}>
               Soluciones para ventanas de casa, negocio y auto. Te escuchamos primero, vemos tu cristal y elegimos contigo el tono que más te sirve.
             </p>
@@ -59,7 +59,7 @@ export default function Page() {
             <h2 id="forma-trabajo-titulo">Cristales más frescos, sin complicarte.</h2>
             <div className={styles.copyStack}>
               <p>
-                <strong>High Tech Polarizados México</strong> lleva las películas Hightech a todo el país, para ventanas de casa, negocio y auto.
+                <strong>Hightech Polarizados</strong> lleva las películas Hightech a todo el país, para ventanas de casa, negocio y auto.
               </p>
               <p>
                 Primero nos cuentas qué te molesta: el calor, el brillo del sol o la falta de privacidad. Después vemos el cristal y te recomendamos la película y el tono.
@@ -117,7 +117,7 @@ export default function Page() {
               <div className={styles.photoWrap}>
                 <Image
                   src="/images/galeria/automotriz-suv-taller-puerta-abierta-800.webp"
-                  alt="Camioneta en el taller de High Tech Polarizados en Zapopan lista para instalación."
+                  alt="Camioneta en el taller de Hightech Polarizados en Zapopan lista para instalación."
                   fill
                   sizes="(min-width: 768px) 44vw, calc(100vw - 2rem)"
                 />

@@ -1,5 +1,6 @@
 import { getBlogPosts } from "@/lib/blog";
 import { truth } from "@/lib/truth";
+import { brandName } from "@/lib/public-facts";
 
 function escapeXml(value: string) {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -18,9 +19,9 @@ export function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>Blog de High Tech Polarizados México</title>
+    <title>Blog de ${brandName}</title>
     <link>${base}/blog/</link>
-    <description>Artículos sobre películas para cristales de High Tech Polarizados México. Instalamos en Zapopan y Guadalajara.</description>
+    <description>Artículos sobre películas para cristales de ${brandName}. Instalamos en Zapopan y Guadalajara.</description>
     <language>es-mx</language>${items}
   </channel>
 </rss>`;

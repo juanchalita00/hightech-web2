@@ -9,7 +9,7 @@ import { ProductCTA } from "@/components/ProductCTA";
 import { ProductHero } from "@/components/ProductHero";
 
 export const metadata = { alternates: { canonical: "/peliculas/nanoceramica/" },
-  title: { absolute: "Película nanocerámica | High Tech Polarizados México" },
+  title: "Película nanocerámica",
   description: "Cinco tonos de nanocerámica. Todos cortan los rayos UV y el calor infrarrojo. Entre más oscuro, más calor bloquea en total.",
 };
 

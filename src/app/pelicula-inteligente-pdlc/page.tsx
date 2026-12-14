@@ -9,7 +9,7 @@ import { pdlcQuotePath } from "@/lib/quote";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/pelicula-inteligente-pdlc/" },
-  title: { absolute: "Película inteligente PDLC | High Tech Polarizados México" },
+  title: "Película inteligente PDLC",
   description: "Película inteligente PDLC, también llamada vidrio inteligente: el cristal pasa de opaco a transparente. Cotización con visita técnica. Instalamos en Zapopan y Guadalajara.",
 };
 

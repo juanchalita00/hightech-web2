@@ -107,7 +107,7 @@ export function formatQuoteMessage(payload: QuotePayload): string {
 }
 
 export function quoteMailUrl(payload: QuotePayload): string {
-  const subject = "Cotización HIGHTECH Polarizados";
+  const subject = "Cotización Hightech Polarizados";
   return `mailto:${truth.contact.emailSales}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formatQuoteMessage(payload))}`;
 }
 

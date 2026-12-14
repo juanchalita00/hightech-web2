@@ -1,6 +1,6 @@
 /** Hechos públicos de esta ronda. El nombre del dueño no se publica. */
 
-export const brandName = "HIGHTECH Polarizados";
+export const brandName = "Hightech Polarizados";
 
 export const hoursLabel = "Lunes a sábado, de 10:00 a 19:00, con cita. Domingo cerrado.";
 
@@ -28,14 +28,22 @@ export const ctaWhatsapp = "WhatsApp";
 /** Reseñas del perfil de Google al 15 de octubre de 2026. Se publica "+70 reseñas", sin promedio. */
 export const googleProfile = { count: 70 };
 
+/**
+ * Precios «desde». Fuente: tabla hightech_precios (Supabase), leída por Rod el 13 dic 2026; todas con incluye_iva = false.
+ * Auto y parabrisas: la tabla no trae autos y no hay fuente del IVA del auto. En texto y esquema solo «desde», sin «+ IVA».
+ */
 export const prices = {
-  autoFrom: 4000, // + IVA
+  autoFrom: 4000, // sin dato de IVA (no decir «+ IVA» ni «IVA incluido»)
   autoIncludes: "laterales y medallón",
-  architectureFrom: 600, // + IVA, esmerilado y Reflecta
-  nanoFrom: 800, // + IVA
-  projectMinimum: 1500, // mínimo de proyecto casa/negocio (config minimo_pedido) + IVA; no es el piso del parabrisas
-  windshieldFrom: 1500, // + IVA
+  architectureFrom: 600, // + IVA. Soluciones: Plata Reflex y esmerilado liso (REFLECTA_5, ESMERILADO)
+  nanoFrom: 850, // + IVA. Nanocerámica IR5, IR15, IR35, IR50 (NANO_5/15/35/50)
+  nanoIr75From: 1000, // + IVA. Nanocerámica IR75 (NANO_IR75)
+  projectMinimum: 1500, // + IVA. Mínimo de proyecto casa/negocio (config minimo_pedido); no es el piso del parabrisas
+  windshieldFrom: 1500, // sin dato de IVA, igual que el auto
 };
+
+/** Formato de precio en pesos sin decimales: $1,000. */
+export const peso = (value: number) => new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(value);
 
 export const geo = { latitude: 20.6839, longitude: -103.4262 };
 

@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import redirects from "./content/redirects.json";
-import { isProductionDeployment } from "./src/lib/deployment-env";
+import { isPreviewNoindex, isProductionDeployment } from "./src/lib/deployment-env";
 
 // Misma detección que robots y los hard gates (VERCEL_ENV > VERCEL_TARGET_ENV > NEXT_PUBLIC_DEPLOYMENT_ENV).
 const isProduction = isProductionDeployment();
@@ -12,6 +12,9 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
   ...(isProduction ? [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }] : []),
 ];
+
+// Vista previa (VERCEL_ENV !== "production"): todo el sitio con X-Robots-Tag noindex. Ver docs/NOINDEX-PREVIEWS.md.
+const previewNoindexHeaders = isPreviewNoindex() ? [{ source: "/(.*)", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : [];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -36,6 +39,7 @@ const nextConfig: NextConfig = {
       { source: "/(.*)", headers: securityHeaders },
       // Validación de certificados: fuera de los buscadores (también va noindex en la página). No se bloquea en robots.txt.
       { source: "/certificados/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      ...previewNoindexHeaders,
     ];
   },
 };

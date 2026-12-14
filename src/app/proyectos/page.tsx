@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageRobots } from "@/lib/deployment-env";
 import Link from "next/link";
 import { EvidenceGatePanel } from "@/components/EvidenceGatePanel";
 import { ProjectGrid } from "@/components/ProjectGrid";
@@ -9,9 +10,9 @@ import { release } from "@/lib/truth";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/proyectos/" },
-  title: { absolute: "Proyectos documentados | High Tech Polarizados México" },
-  description: "Casos de High Tech Polarizados México con el problema, la película instalada y el resultado que se puede mostrar. Las fotos sueltas están en la galería.",
-  robots: release.routes.projectsPublic ? { index: true, follow: true } : { index: false, follow: true },
+  title: "Proyectos documentados",
+  description: "Casos de Hightech Polarizados con el problema, la película instalada y el resultado que se puede mostrar. Las fotos sueltas están en la galería.",
+  robots: pageRobots(release.routes.projectsPublic),
 };
 
 export default function Page() {

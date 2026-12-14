@@ -20,7 +20,7 @@ import { onSitePolicy, prices } from "@/lib/public-facts";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/automotriz/" },
-  title: { absolute: "Polarizado para auto en Zapopan y Guadalajara | High Tech México" },
+  title: "Polarizado para auto en Zapopan y Guadalajara",
   description: "Polarizado nanocerámico para auto: laterales, medallón y parabrisas completo. Desde $4,000 + IVA; parabrisas completo desde $1,500 + IVA. Aceptamos todos los métodos de pago. Instalamos en Zapopan y Guadalajara.",
 };
 

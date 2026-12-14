@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { brandName } from "@/lib/public-facts";
 
 type Props = {
   href?: string;
@@ -12,10 +13,10 @@ export function BrandLogo({ href = "/", priority = false, className = "", varian
   const src = variant === "white" ? "/brand/hightech-logo-white.png" : "/brand/hightech-logo-tight.png";
 
   return (
-    <Link href={href} className={`brand-logo ${className}`.trim()} aria-label="HIGHTECH Polarizados, inicio">
+    <Link href={href} className={`brand-logo ${className}`.trim()} aria-label={`${brandName}, inicio`}>
       <Image
         src={src}
-        alt="HIGHTECH Polarizados"
+        alt={brandName}
         width={455}
         height={195}
         priority={priority}

@@ -16,13 +16,13 @@ const terms: LegalDraftDocument = {
   id: "terms",
   eyebrow: "Borrador no vigente",
   title: "Términos y condiciones",
-  summary: "Este documento todavía no está vigente. Cuando se publique, aceptar una cotización de HIGHTECH Polarizados incluirá aceptar estos términos, también las obligaciones de pago.",
+  summary: "Este documento todavía no está vigente. Cuando se publique, aceptar una cotización de Hightech Polarizados incluirá aceptar estos términos, también las obligaciones de pago.",
   sections: [
     {
       id: "identificacion",
       heading: "Quién presta el servicio",
       paragraphs: [
-        "La marca es HIGHTECH Polarizados. La base de trabajo está en Zapopan, Jalisco. El teléfono de contacto es 33 2228 9017 y el correo de ventas es ventas@polarizadoshightech.com.",
+        "La marca es Hightech Polarizados. La base de trabajo está en Zapopan, Jalisco. El teléfono de contacto es 33 2228 9017 y el correo de ventas es ventas@polarizadoshightech.com.",
         "La razón social, el RFC y el domicilio fiscal se incorporarán en la versión vigente.",
       ],
     },
@@ -101,7 +101,7 @@ const privacy: LegalDraftDocument = {
       id: "responsable",
       heading: "Responsable",
       paragraphs: [
-        "La marca responsable de la atención es HIGHTECH Polarizados, con base en Zapopan, Jalisco. El correo de contacto es ventas@polarizadoshightech.com y el teléfono es 33 2228 9017.",
+        "La marca responsable de la atención es Hightech Polarizados, con base en Zapopan, Jalisco. El correo de contacto es ventas@polarizadoshightech.com y el teléfono es 33 2228 9017.",
         "La razón social, el RFC y el domicilio fiscal del responsable se incorporarán en la versión vigente.",
       ],
     },
