@@ -7,9 +7,12 @@
  * publication-truth.json, la ficha, SoT §6–§7 y fichas_v3 coinciden en
  * VLT 48% para IR50 (el 50 es el nombre del tono, como el 5 que en ficha es 3%).
  *
- * Coeficiente de sombreado: Fer lo dio por publicado el 23 nov 2026 (22:23).
- * Ya no queda «en revisión». Los valores salen de las fichas (SRC-TECH-SEP19)
- * y quedaron también en publication-truth.json (shadingCoefficient).
+ * Coeficiente de sombreado (campo `shading`): OCULTO hasta que Fer lo confirme
+ * (13-dic-2026, pedido de Marcos). El dato se queda aquí y en
+ * publication-truth.json (shadingCoefficient), pero no se renderiza en ninguna
+ * página, tabla, nota ni esquema. scripts/validate-content.mjs lo vigila.
+ * Antes: Fer lo había dado por publicado el 23 nov 2026 (22:23). Los valores
+ * salen de las fichas (SRC-TECH-SEP19); los PDF de public/fichas/ lo siguen trayendo.
  * El rechazo UV publicado es 99% en los cinco tonos, no 99.9%.
  *
  * Garantía: «10 años en todos los tonos» es la del material, según la ficha.
@@ -22,6 +25,7 @@ export type LineaIrSpec = {
   tser: string;
   infrared: string;
   uv: string;
+  /** Oculto hasta que Fer lo confirme (13-dic-2026, pedido de Marcos). No renderizar. */
   shading: string;
 };
 

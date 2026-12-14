@@ -7,7 +7,8 @@ const rows = [
   { key: "tser" as const, label: "Energía solar total rechazada (TSER)" },
   { key: "infrared" as const, label: "IR a 950 nm" },
   { key: "uv" as const, label: "UV" },
-  { key: "shading" as const, label: "Coeficiente de sombreado" },
+  // El coeficiente de sombreado (lineaIrSpecs[].shading) no se muestra:
+  // oculto hasta que Fer lo confirme (13-dic-2026, pedido de Marcos).
 ];
 
 export function LineaIrSpecsTable() {
@@ -18,7 +19,7 @@ export function LineaIrSpecsTable() {
       <div className="table-wrap linea-ir-specs-wrap" tabIndex={0} aria-label="Tabla de datos de la Línea IR">
         <table className="linea-ir-specs">
           <caption className="sr-only">
-            Datos de ficha de los cinco tonos de la Línea IR: luz visible, energía solar total rechazada, rechazo infrarrojo a 950 nanómetros, rechazo UV, coeficiente de sombreado y garantía.
+            Datos de ficha de los cinco tonos de la Línea IR: luz visible, energía solar total rechazada, rechazo infrarrojo a 950 nanómetros, rechazo UV y garantía.
           </caption>
           <thead>
             <tr>

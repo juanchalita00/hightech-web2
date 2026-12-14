@@ -82,10 +82,10 @@ export default function NanoPage() {
       <div className="container">
         <div className="section-heading section-heading-split">
           <div><p className="eyebrow">Datos de la Línea IR</p><h2>Los cinco tonos, en una tabla.</h2></div>
-          <p>Luz, calor total, infrarrojo, UV y sombreado.</p>
+          <p>Luz, energía solar total rechazada, infrarrojo y UV, tal como vienen en la ficha.</p>
         </div>
         <LineaIrSpecsTable/>
-        <p className="linea-ir-note">El coeficiente de sombreado, entre más bajo, menos energía entra. La garantía de la tabla es la del material.</p>
+        <p className="linea-ir-note">La energía solar total rechazada (TSER) es un dato de ficha: no es lo mismo que cuántos grados baja el cuarto. La garantía de la tabla es la del material.</p>
         <DatasheetDownloads items={[{ kind: "casa" }, { kind: "auto" }]} />
       </div>
     </section>

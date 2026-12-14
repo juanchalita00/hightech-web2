@@ -178,6 +178,26 @@ for (const review of publicReviews) {
   if (!review.source || !review.sourceUrl || !review.publishedAt || !review.quote) errors.push(`${review.reviewId}: review incompleta.`);
 }
 
+// Corrección 2 (13-dic-2026, pedido de Marcos): el coeficiente de sombreado queda como dato
+// (linea-ir-specs.ts y publication-truth.json) pero oculto hasta que Fer lo confirme; y el TSER
+// no se presenta como «Bloquea hasta X % del calor» ni sale en /automotriz/.
+{
+  const walk = (dir) => fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((entry) => {
+    const rel = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(rel) : /\.(tsx?|mdx?)$/.test(entry.name) ? [rel] : [];
+  });
+  for (const rel of [...walk("src/app"), ...walk("src/components")]) {
+    const code = fs.readFileSync(path.join(root, rel), "utf8");
+    if (/coeficiente de sombreado|shadingCoefficient|key:\s*"shading"/i.test(code.replace(/\/\/.*$|\/\*[\s\S]*?\*\//gm, ""))) {
+      errors.push(`${rel}: el coeficiente de sombreado está oculto hasta que Fer lo confirme.`);
+    }
+    if (/Bloquea hasta \$?\{?[^}]*tser|% del calor/.test(code)) errors.push(`${rel}: el TSER no se presenta como «Bloquea hasta X % del calor».`);
+  }
+  if (/tser/i.test(fs.readFileSync(path.join(root, "src/components/AutomotiveToneGuide.tsx"), "utf8"))) {
+    errors.push("AutomotiveToneGuide.tsx: /automotriz/ no muestra el TSER como cifra (pedido de Marcos).");
+  }
+}
+
 if (errors.length) {
   console.error("\nCONTENT GATE FAILED\n");
   errors.forEach((error) => console.error(`- ${error}`));

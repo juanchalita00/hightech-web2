@@ -1,7 +1,8 @@
 {
   "meta": {
     "source": "HIGHTECH_Web2_System_of_Truth_v0.19",
-    "cutoff": "2026-09-30"
+    "cutoff": "2026-09-30",
+    "shadingCoefficientNote": "Oculto hasta que Fer lo confirme (13-dic-2026, pedido de Marcos). nano[].shadingCoefficient se conserva como dato, pero no se renderiza en ninguna página."
   },
   "brand": {
     "name": "Hightech Polarizados"
