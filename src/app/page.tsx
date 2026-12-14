@@ -52,7 +52,7 @@ export default function HomePage() {
     <div className={styles.page}>
       {/* 1. HERO */}
       <section className={styles.hero} aria-labelledby="hero-titulo">
-        <div className={`${styles.shell} ${styles.heroGrid}`}>
+        <div className={styles.shell}>
           <div>
             <span className={styles.sunRule} aria-hidden="true" />
             <p className={styles.kicker}>Casa, negocio y auto · {brandName}</p>

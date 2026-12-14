@@ -163,7 +163,8 @@
 
 
 /* ESPECIALISTAS POR ÁREA */
-.specialties { display: grid; gap: 1.5rem; margin: 1.5rem 0; }
+.specialties { display: grid; gap: 1.5rem; margin: 1.5rem 0; max-width: 44rem; }
+.specialties .figure { max-width: 28rem; }
 .specialties h3 { display: flex; align-items: center; gap: .5rem; font-size: 1.15rem; }
 .specialties p { margin: .45rem 0 0; }
 .specialty { padding: 0 0 0 1rem; border-left: 4px solid #ff8a1f; }
@@ -363,7 +364,8 @@
   .sectionDark { padding: 5.5rem 0; }
   .hero { padding: 4.5rem 0 5rem; }
   .quotes { grid-template-columns: 1fr 1fr; gap: 3rem; }
-  .specialties { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  /* Especialistas en una sola columna (corrección 2): Auto aún no tiene foto y dejaba un hueco. */
+  .specialties { gap: 2.5rem; }
   .reviews { grid-template-columns: repeat(3, 1fr); }
   .aboutCards { grid-template-columns: 1fr 1fr; }
   .aboutCards:has(:only-child) { grid-template-columns: minmax(0, 22rem); }
@@ -380,7 +382,8 @@
 
 /* ---------- Escritorio ---------- */
 @media (min-width: 1200px) {
-  .heroGrid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 4rem; align-items: end; }
+  /* Hero en una sola columna (corrección 2, 13-dic-2026): sin foto, la columna derecha quedaba vacía.
+     Los dos «✓» quedan debajo del botón, alineados con el texto, como en celular. */
   .benefitsGrid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 4rem; align-items: start; }
   .proofGrid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 3rem; align-items: start; }
   .fichaHeroGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; }
