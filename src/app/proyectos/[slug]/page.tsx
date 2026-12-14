@@ -9,6 +9,16 @@ import { release } from "@/lib/truth";
 
 const productLabel: Record<string, string> = { NANOCERAMICA: "Nanocerámica" };
 
+/** Descripción propia de cada proyecto (brief 13 dic 2026: las 3 eran iguales). Solo con lo que dice content/projects.json. */
+const projectDescriptions: Record<string, string> = {
+  "aeropuerto-internacional-de-guadalajara":
+    "Película nanocerámica en un pasillo de cristal junto a la plataforma del Aeropuerto Internacional de Guadalajara, con sol directo y operación continua.",
+  "ventanal-residencial":
+    "Caso de un ventanal de piso a techo en una casa: película nanocerámica para bajar el calor junto a la ventana sin perder la vista de la sala.",
+  "oficina-con-cristal":
+    "Caso de una oficina con divisiones y ventanales de cristal: película nanocerámica para bajar el calor y ordenar la luz del área de trabajo.",
+};
+
 export function generateStaticParams() {
   return getPublicProjects().map((project) => ({ slug: project.slug }));
 }
@@ -19,6 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!project) return { robots: { index: false, follow: false } };
   return {
     title: `Polarizado: ${project.internalTitle}`,
+    description: projectDescriptions[slug] ?? project.problem,
     alternates:{canonical:`/proyectos/${slug}/`},
     robots: pageRobots(release.routes.projectsPublic),
   };

@@ -3,8 +3,8 @@ import { LocationLanding } from "@/components/LocationLanding";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/zapopan/" },
-  title: "Polarizado en Zapopan, Jalisco",
-  description: "Películas Hightech Línea IR para casa, negocio y auto en Zapopan. Taller en Tomás Mann 5348, Jardines Vallarta. +70 reseñas en Google.",
+  title: "Polarizado en Zapopan, taller en Jardines Vallarta",
+  description: "Polarizado de autos en nuestro taller de Jardines Vallarta, Zapopan, con cita. Para casa y negocio vamos a tu domicilio: Puerta de Hierro, Valle Real y más.",
 };
 
 export default function Page() {

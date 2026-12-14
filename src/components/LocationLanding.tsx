@@ -1,144 +1,112 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { PriceBlock } from "@/components/PriceBlock";
+import { ReviewStars } from "@/components/ReviewStars";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { getGoogleReviews } from "@/lib/google-reviews";
+import { getNanoProduct } from "@/lib/truth";
 import {
   locationBusinessSchema,
   locationFaqSchema,
   locationFaqs,
-  metroAreaPhrase,
   zoneExamples,
   type ServiceCity,
 } from "@/lib/location-pages";
-import { addressLine, airportName, googleProfile, hoursLabel, phoneDisplay, prices } from "@/lib/public-facts";
+import { addressLine, hoursLabel, installNote, installTimes, peso, phoneDisplay, prices, waitingCopy } from "@/lib/public-facts";
+import { homePriceRows, projectMinimumText } from "@/lib/price-rows";
+import { getReviewExcerpts, reviewDate } from "@/lib/review-excerpts";
 import { truth } from "@/lib/truth";
-import { autoPriceRows, homePriceRows, projectMinimumText } from "@/lib/price-rows";
 
+/*
+ * Páginas de ciudad (se quedan por decisión de Fer; el curso dice una página por tema).
+ * Cada una con contenido propio. Medición de texto repetido: /workspace/hightech/union-web-2026-12/qa/ciudades-repetido.txt
+ */
 
-const copy: Record<ServiceCity, {
-  title: string;
-  lede: string;
-  servicesIntro: string;
-  services: { href: string; title: string; text: string }[];
-  irTitle: string;
-  irText: string[];
-  priceTitle: string;
-  priceLead: string;
-  reviewAuthor: string;
-  reviewLead: string;
-  other: { href: string; label: string };
-}> = {
-  Zapopan: {
-    title: "Polarizado en Zapopan.",
-    lede: "El taller está en Jardines Vallarta. Desde aquí instalamos película para casa, negocio y auto en Zapopan.",
-    servicesIntro: "Empezamos por tu casa o tu negocio. El auto se trabaja en el taller, con cita.",
-    services: [
-      { href: "/residencial/", title: "Casa", text: "Bajamos el calor del sol en ventanas de casa. Tú eliges qué tan claro queda el cristal." },
-      { href: "/comercial/", title: "Negocio", text: "Oficinas, fachadas y locales. La misma Línea IR, con el cuidado de cada cristal." },
-      { href: "/automotriz/", title: "Auto", text: "El auto se trabaja en el taller de Jardines Vallarta, con cita." },
-    ],
-    irTitle: "Línea IR, también en el tono claro.",
-    irText: [
-      "Trabajamos la Línea IR, una película nanocerámica Hightech.",
-      "Rechaza 95% del infrarrojo (el calor invisible del sol), medido a 950 nm.",
-      "Ese dato no significa 95% menos calor dentro del cuarto o del auto.",
-    ],
-    priceTitle: "Precios desde, en Zapopan",
-    priceLead: "Estos son los precios desde. El precio final sale en la cotización.",
-    reviewAuthor: "Valeria Garnica",
-    reviewLead: "Hay +70 reseñas en Google. Esta es una de ellas, del perfil público.",
-    other: { href: "/guadalajara/", label: "También instalamos en Guadalajara" },
-  },
-  Guadalajara: {
-    title: "Polarizado en Guadalajara.",
-    lede: "Instalamos en casas, negocios y autos de Guadalajara. El taller está en Zapopan, en Tomás Mann 5348.",
-    servicesIntro: "Vamos a tu casa o a tu negocio en Guadalajara. El auto se trabaja en el taller de Zapopan.",
-    services: [
-      { href: "/residencial/", title: "Casa", text: "Para cotizar una casa en Guadalajara nos bastan fotos y medidas. La instalación se agenda en tu domicilio." },
-      { href: "/comercial/", title: "Negocio", text: `Oficinas y locales en Guadalajara. Hay obra pública en el ${airportName}.` },
-      { href: "/automotriz/", title: "Auto", text: "El auto se polariza en el taller de Zapopan, con cita. A domicilio solo flotillas o autos de agencia." },
-    ],
-    irTitle: "La misma Línea IR, en tu cristal de Guadalajara.",
-    irText: [
-      "En casa, negocio y auto usamos la Línea IR.",
-      "La ficha técnica reporta 95% de rechazo infrarrojo, medido a 950 nm.",
-      "El tono lo eliges tú, según la luz que quieres dejar pasar.",
-    ],
-    priceTitle: "Precios desde, para Guadalajara",
-    priceLead: "Casa y negocio primero, luego el auto. El precio final sale en la cotización.",
-    reviewAuthor: "Christian Chávez",
-    reviewLead: "En Google hay +70 reseñas. Aquí va una, de una oficina que ya instalamos.",
-    other: { href: "/zapopan/", label: "Ver el taller en Zapopan" },
-  },
-};
+function CityFaq({ city }: { city: ServiceCity }) {
+  return (
+    <div className="city-faq">
+      {locationFaqs[city].map((item) => (
+        <article key={item.q}>
+          <h3>{item.q}</h3>
+          <p>{item.a}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
 
-export function LocationLanding({ city }: { city: ServiceCity }) {
-  const page = copy[city];
-  const faqs = locationFaqs[city];
-  const reviews = getGoogleReviews();
-  const review = reviews.find((item) => item.author === page.reviewAuthor) ?? reviews[0];
+function CityReview({ author }: { author: string }) {
+  const [review] = getReviewExcerpts([author]);
+  return (
+    <blockquote>
+      <p>{review.excerpt}</p>
+      <footer>
+        <cite>{review.author}</cite>
+        {typeof review.rating === "number" ? <> <ReviewStars rating={review.rating} /></> : null}
+        {review.publishedAt ? <span> {reviewDate(review.publishedAt)}</span> : null}
+        {" "}
+        <a href={review.sourceUrl} target="_blank" rel="noopener noreferrer">Ver en Google</a>
+      </footer>
+    </blockquote>
+  );
+}
 
+function ZapopanPage() {
+  const wa = { sourcePage: "/zapopan/" };
   return (
     <>
-      <JsonLd data={locationBusinessSchema()} />
-      <JsonLd data={locationFaqSchema(city)} />
-
       <section className="section location-hero">
         <div className="container location-hero-grid">
           <div>
-            <p className="eyebrow">{city}, Jalisco</p>
-            <h1>{page.title}</h1>
-            <p>{page.lede}</p>
-            <div className="location-zone">
-              <p>{metroAreaPhrase}</p>
-              <p>{zoneExamples[city]}</p>
-            </div>
+            <p className="eyebrow">Zapopan, Jalisco</p>
+            <h1>Polarizado en Zapopan, con taller en Jardines Vallarta.</h1>
+            <p>Tu auto se polariza en nuestro taller de Tomás Mann 5348. A tu casa o a tu negocio en Zapopan, vamos nosotros.</p>
             <div className="hero-actions">
-              <Link className="button button-primary" href="/contacto/#cotizar">Cotizar</Link>
-              <WhatsAppCTA label="WhatsApp" context={{ sourcePage: `/${city.toLowerCase()}/` }} position="HERO" className="button-secondary" />
-            </div>
-            <div className="nap-block">
-              <strong>{addressLine}</strong>
-              <span>{hoursLabel}</span>
-              <a href={`tel:${truth.contact.phoneE164}`}>{phoneDisplay}</a>
-              <a href={truth.contact.mapsUrl} target="_blank" rel="noopener noreferrer">Cómo llegar en Google Maps</a>
+              <WhatsAppCTA label="Cotiza por WhatsApp" context={wa} position="HERO" />
             </div>
           </div>
-          <ul className="location-points">
-            <li><Icon name="home" size={16} />Casa y negocio se instalan en el inmueble.</li>
-            <li><Icon name="car" size={16} />El auto, en el taller de Zapopan, con cita.</li>
-            <li><Icon name="check" size={16} />+{googleProfile.count} reseñas en Google.</li>
-          </ul>
+          <div className="nap-block location-points">
+            <strong>{addressLine}</strong>
+            <span>{hoursLabel}</span>
+            <a href={`tel:${truth.contact.phoneE164}`}>{phoneDisplay}</a>
+            <a href={truth.contact.mapsUrl} target="_blank" rel="noopener noreferrer">Cómo llegar en Google Maps</a>
+          </div>
         </div>
       </section>
 
-      <section className="section section-alt">
+      <section className="section section-alt" id="taller">
         <div className="container">
-          <div className="section-heading">
-            <p className="eyebrow">Qué instalamos</p>
-            <h2>Casa, negocio y auto.</h2>
+          <div className="section-heading section-heading-split">
+            <div>
+              <p className="eyebrow">El taller</p>
+              <h2>Cuánto tarda tu auto en el taller.</h2>
+            </div>
+            <p>{waitingCopy}</p>
           </div>
-          <p>{page.servicesIntro}</p>
-          <div className="location-links location-links-three">
-            {page.services.map((item) => (
-              <Link href={item.href} key={item.title}>
-                <strong>{item.title}</strong>
-                <span>{item.text}</span>
-              </Link>
-            ))}
+          <div className="table-scroll">
+            <table className="install-times">
+              <caption className="sr-only">Tiempos en el taller de Zapopan</caption>
+              <thead><tr><th>Trabajo</th><th>Tiempo</th></tr></thead>
+              <tbody>
+                {installTimes.map((row) => <tr key={row.job}><td>{row.job}</td><td>{row.time}</td></tr>)}
+              </tbody>
+            </table>
           </div>
+          <p className="install-times-note">{installNote}</p>
+          <p><Link className="text-link text-link-strong" href="/automotriz/">Ver polarizado para auto <Icon name="arrow" size={17} /></Link></p>
         </div>
       </section>
 
       <section className="section">
         <div className="container location-ir">
           <div className="section-heading">
-            <p className="eyebrow">Línea IR</p>
-            <h2>{page.irTitle}</h2>
+            <p className="eyebrow">Casa y negocio en Zapopan</p>
+            <h2>Puerta de Hierro, Valle Real, Andares y más.</h2>
           </div>
-          {page.irText.map((text) => <p key={text}>{text}</p>)}
+          <p>{zoneExamples.Zapopan} También vamos al resto del municipio.</p>
+          <p>Para tu casa o tu negocio no tienes que venir al taller. Mándanos fotos y medidas, y agendamos la instalación en tu domicilio.</p>
+          <p><Link className="text-link text-link-strong" href="/residencial/">Ver polarizado para casa <Icon name="arrow" size={17} /></Link></p>
         </div>
       </section>
 
@@ -146,59 +114,142 @@ export function LocationLanding({ city }: { city: ServiceCity }) {
         <div className="container">
           <div className="section-heading">
             <p className="eyebrow">Precios</p>
-            <h2>Cuánto cuesta.</h2>
+            <h2>Precios desde, en Zapopan.</h2>
           </div>
-          <p>{page.priceLead}</p>
           <PriceBlock
-            title={page.priceTitle}
-            rows={[...homePriceRows, ...autoPriceRows]}
-            footnote={`${projectMinimumText} Aceptamos todos los métodos de pago. Película inteligente y seguridad se cotizan sin precio de lista.`}
+            title="Casa y negocio"
+            rows={homePriceRows}
+            footnote={projectMinimumText}
           />
+          <p>Auto: laterales y medallón desde {peso(prices.autoFrom)}.</p>
         </div>
       </section>
 
-      {review ? (
-        <section className="section">
-          <div className="container location-review">
-            <div className="section-heading">
-              <p className="eyebrow">Reseñas</p>
-              <h2>+{googleProfile.count} reseñas en Google.</h2>
-            </div>
-            <p>{page.reviewLead}</p>
-            <blockquote>
-              <p>{review.quote}</p>
-              <footer>
-                <cite>{review.author}</cite>
-                {review.translatedFrom ? <span>Traducida del {review.translatedFrom}.</span> : null}
-                {" "}
-                <a href={review.sourceUrl} target="_blank" rel="noopener noreferrer">Ver en Google</a>
-              </footer>
-            </blockquote>
+      <section className="section">
+        <div className="container location-review">
+          <div className="section-heading">
+            <p className="eyebrow">Una reseña</p>
+            <h2>Lo que dice una clienta en Google.</h2>
           </div>
-        </section>
-      ) : null}
+          <CityReview author="Valeria Garnica" />
+        </div>
+      </section>
 
       <section className="section section-alt">
         <div className="container">
           <div className="section-heading">
-            <p className="eyebrow">Preguntas de {city}</p>
-            <h2>Antes de pedir la cotización.</h2>
+            <p className="eyebrow">Preguntas de Zapopan</p>
+            <h2>Sobre el taller.</h2>
           </div>
-          <div className="city-faq">
-            {faqs.map((item) => (
-              <article key={item.q}>
-                <h3>{item.q}</h3>
-                <p>{item.a}</p>
-              </article>
-            ))}
-          </div>
+          <CityFaq city="Zapopan" />
           <p className="location-sibling">
-            <Link className="text-link text-link-strong" href={page.other.href}>
-              {page.other.label} <Icon name="arrow" size={17} />
-            </Link>
+            <Link className="text-link text-link-strong" href="/guadalajara/">¿Estás en Guadalajara? <Icon name="arrow" size={17} /></Link>
           </p>
         </div>
       </section>
+    </>
+  );
+}
+
+function GuadalajaraPage() {
+  const wa = { sourcePage: "/guadalajara/" };
+  const ir5 = getNanoProduct("IR5");
+  return (
+    <>
+      <section className="section location-hero">
+        <div className="container location-hero-grid">
+          <div>
+            <p className="eyebrow">Guadalajara, Jalisco</p>
+            <h1>Polarizado en Guadalajara: vamos a tu casa o negocio.</h1>
+            <p>Llegamos con la película a tu domicilio en Guadalajara. Donde más trabajamos es en Providencia.</p>
+            <div className="hero-actions">
+              <WhatsAppCTA label="Cotiza por WhatsApp" context={wa} position="HERO" />
+            </div>
+          </div>
+          <ul className="location-points">
+            <li><Icon name="home" size={16} />Casas y departamentos: instalamos en tu domicilio.</li>
+            <li><Icon name="building" size={16} />Oficinas, locales y showrooms.</li>
+            <li><Icon name="car" size={16} />Autos: en el taller de Zapopan, con cita.</li>
+          </ul>
+        </div>
+      </section>
+
+      {/* Caso real: showroom de autos en Guadalajara con IR5 (texto de la ficha IR5 en producción, commit 3656e24; sin nombrar a la empresa). */}
+      <section className="section section-alt">
+        <div className="container location-case">
+          <figure>
+            <div className="location-case-photo">
+              <Image
+                src="/images/galeria/comercial-showroom-ventanal-terminado-800.webp"
+                alt="Ventanal de un showroom de autos con la película ya instalada."
+                fill
+                sizes="(min-width: 900px) 30rem, calc(100vw - 2rem)"
+              />
+            </div>
+          </figure>
+          <div>
+            <p className="eyebrow">Un trabajo en Guadalajara</p>
+            <h2>El ventanal de un showroom de autos, con el tono más oscuro.</h2>
+            <p>Pusimos película nanocerámica HIGHTECH, tono IR5, en los ventanales de un showroom de autos.</p>
+            {ir5 ? <p>El IR5 deja pasar {ir5.vlt}% de la luz. De día, desde la calle cuesta ver hacia adentro.</p> : null}
+            <p><Link className="text-link text-link-strong" href="/peliculas/nanoceramica/ir5/">Ver el tono IR5 <Icon name="arrow" size={17} /></Link></p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container location-ir">
+          <div className="section-heading">
+            <p className="eyebrow">Cómo cotizamos</p>
+            <h2>Sin salir de Guadalajara.</h2>
+          </div>
+          <ol className="location-steps">
+            <li>Nos mandas fotos de tus ventanas.</li>
+            <li>Nos dices las medidas aproximadas, de qué lado da el sol y tu colonia.</li>
+            <li>Te mandamos la cotización y agendamos el día.</li>
+          </ol>
+          <p>Para negocios en Guadalajara: <Link href="/comercial/">polarizado comercial</Link>.</p>
+        </div>
+      </section>
+
+      <section className="section section-alt">
+        <div className="container">
+          <p>Casa o negocio: desde {peso(prices.nanoFrom)} + IVA por m². <Link href="/residencial/#precios">Ver todos los precios</Link>.</p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container location-review">
+          <div className="section-heading">
+            <p className="eyebrow">Reseña en Google</p>
+            <h2>Así nos calificó un cliente.</h2>
+          </div>
+          <CityReview author="Miguel Tiongson" />
+        </div>
+      </section>
+
+      <section className="section section-alt">
+        <div className="container">
+          <div className="section-heading">
+            <p className="eyebrow">Preguntas de Guadalajara</p>
+            <h2>Antes de pedir tu cotización.</h2>
+          </div>
+          <CityFaq city="Guadalajara" />
+          <p className="location-sibling">
+            <Link className="text-link text-link-strong" href="/zapopan/">El taller está en Zapopan <Icon name="arrow" size={17} /></Link>
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function LocationLanding({ city }: { city: ServiceCity }) {
+  return (
+    <>
+      <JsonLd data={locationBusinessSchema()} />
+      <JsonLd data={locationFaqSchema(city)} />
+      {city === "Zapopan" ? <ZapopanPage /> : <GuadalajaraPage />}
     </>
   );
 }

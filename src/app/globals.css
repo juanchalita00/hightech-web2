@@ -1861,3 +1861,12 @@ thead th { background: var(--surface-alt); }
 
 /* Un solo WhatsApp por pantalla: el flotante se esconde mientras un botón de WhatsApp de la página está a la vista. */
 :root[data-wa-inline-in-view] .float-whatsapp { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility .2s; }
+
+/* Páginas de ciudad: caso real y pasos */
+.location-case { display: grid; gap: 1.5rem; align-items: center; min-width: 0; }
+.location-case figure { margin: 0; min-width: 0; }
+.location-case-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 1rem; overflow: hidden; background: #0d1a28; }
+.location-case-photo img { object-fit: cover; }
+.location-case p { color: var(--ink-soft); max-width: 36rem; }
+@media (min-width: 900px) { .location-case { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; } }
+.location-steps { margin: 0 0 1rem; padding-left: 1.3rem; display: grid; gap: .5rem; color: var(--ink-soft); max-width: 40rem; }

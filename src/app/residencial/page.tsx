@@ -166,7 +166,7 @@ export default function ResidentialPage() {
       </section>
 
       <SarroService />
-      <section className="price-block-wrap">
+      <section className="price-block-wrap" id="precios">
         <div className="container">
           <PriceBlock
             title="Precios desde"
