@@ -24,7 +24,7 @@ const goals: Goal[] = [
     strategy: "Reflectividad",
     text: "Cuando el exterior está más iluminado que el interior, una película reflectiva puede dificultar la vista hacia adentro sin tener que bloquear completamente el cristal.",
     caveat: "Por la noche, el resultado cambia con el contraste de iluminación.",
-    cta: "Ver Plata Reflecta",
+    cta: "Ver Plata Reflex",
     href: "/peliculas/plata-reflecta/",
     sceneLabel: "Desde afuera, de día, el cristal refleja sobre todo el cielo, los árboles y el edificio de enfrente; detrás apenas se insinúa el interior. Desde adentro, la vista hacia el exterior se conserva con un ligero cambio de tono.",
   },

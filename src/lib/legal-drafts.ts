@@ -173,8 +173,8 @@ const warranty: LegalDraftDocument = {
       heading: "Otras líneas, todavía abiertas",
       paragraphs: [
         "Seguridad incolora interior: referencia de 5 años, sin producto, espesor ni condiciones cerradas. El nombre comercial Ultra Safe 4 mm no confirma un espesor físico de 4 mm. No hay película de seguridad automotriz.",
-        "Plata Reflecta: la referencia está entre 3 y 5 años. Falta el plazo exacto.",
-        "Domo con reflecta y protección exterior: referencia de 1 año para la capa exterior y una vida útil aproximada de 5 años. Hay que separar qué cubre cada capa. La vida útil no es la garantía.",
+        "Plata Reflex: la referencia está entre 3 y 5 años. Falta el plazo exacto.",
+        "Domo con Plata Reflex y protección exterior: referencia de 1 año para la capa exterior y una vida útil aproximada de 5 años. Hay que separar qué cubre cada capa. La vida útil no es la garantía.",
         "Otras líneas automotrices distintas de la nanocerámica se confirman en la cotización de ese trabajo.",
       ],
     },

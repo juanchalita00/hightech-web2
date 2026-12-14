@@ -14,8 +14,8 @@ import {
 } from "@/lib/location-pages";
 import { addressLine, airportName, googleProfile, hoursLabel, phoneDisplay, prices } from "@/lib/public-facts";
 import { truth } from "@/lib/truth";
+import { autoPriceRows, homePriceRows, projectMinimumText } from "@/lib/price-rows";
 
-const money = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
 
 const copy: Record<ServiceCity, {
   title: string;
@@ -46,7 +46,7 @@ const copy: Record<ServiceCity, {
       "Ese dato no significa 95% menos calor dentro del cuarto o del auto.",
     ],
     priceTitle: "Precios desde, en Zapopan",
-    priceLead: "Estos son los precios desde. El IVA va aparte. El precio final sale en la cotización.",
+    priceLead: "Estos son los precios desde. El precio final sale en la cotización.",
     reviewAuthor: "Valeria Garnica",
     reviewLead: "Hay +70 reseñas en Google. Esta es una de ellas, del perfil público.",
     other: { href: "/guadalajara/", label: "También instalamos en Guadalajara" },
@@ -67,7 +67,7 @@ const copy: Record<ServiceCity, {
       "El tono lo eliges tú, según la luz que quieres dejar pasar.",
     ],
     priceTitle: "Precios desde, para Guadalajara",
-    priceLead: "Casa y negocio primero, luego el auto. Todos los precios son más IVA.",
+    priceLead: "Casa y negocio primero, luego el auto. El precio final sale en la cotización.",
     reviewAuthor: "Christian Chávez",
     reviewLead: "En Google hay +70 reseñas. Aquí va una, de una oficina que ya instalamos.",
     other: { href: "/zapopan/", label: "Ver el taller en Zapopan" },
@@ -151,14 +151,8 @@ export function LocationLanding({ city }: { city: ServiceCity }) {
           <p>{page.priceLead}</p>
           <PriceBlock
             title={page.priceTitle}
-            rows={[
-              { label: "Casa y negocio, Línea IR", price: `${money.format(prices.nanoFrom)}`, vat: true, note: "Por metro cuadrado." },
-              { label: "Otras películas para casa y negocio", price: `${money.format(prices.architectureFrom)}`, vat: true, note: "Por metro cuadrado. Esmerilado y Reflecta." },
-              { label: "Mínimo de proyecto", price: `${money.format(prices.projectMinimum)}`, vat: true, note: "Casa y negocio." },
-              { label: "Auto, laterales y medallón", price: `${money.format(prices.autoFrom)}`, vat: true },
-              { label: "Parabrisas completo", price: `${money.format(prices.windshieldFrom)}`, vat: true },
-            ]}
-            footnote="Aceptamos todos los métodos de pago. Película inteligente y seguridad se cotizan sin precio de lista."
+            rows={[...homePriceRows, ...autoPriceRows]}
+            footnote={`${projectMinimumText} Aceptamos todos los métodos de pago. Película inteligente y seguridad se cotizan sin precio de lista.`}
           />
         </div>
       </section>

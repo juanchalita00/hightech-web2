@@ -17,6 +17,7 @@ const autoFrom = new Intl.NumberFormat("es-MX", { style: "currency", currency: "
 const archFrom = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(prices.architectureFrom);
 const nanoFrom = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(prices.nanoFrom);
 const windshield = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(prices.windshieldFrom);
+const ir75From = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(prices.nanoIr75From);
 const minimum = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(prices.projectMinimum);
 
 const items = [
@@ -42,7 +43,7 @@ const items = [
   },
   {
     question: "¿Cuánto cuesta?",
-    answer: <p>Auto desde {autoFrom} <span className="price-vat">+ IVA</span> (laterales y medallón); parabrisas completo desde {windshield} <span className="price-vat">+ IVA</span>. Aceptamos todos los métodos de pago. Nanocerámica para casa y negocio desde {nanoFrom} <span className="price-vat">+ IVA</span> por metro cuadrado; otras películas desde {archFrom} <span className="price-vat">+ IVA</span>. Mínimo de proyecto {minimum} <span className="price-vat">+ IVA</span>. Película inteligente y seguridad se cotizan sin precio de lista.</p>,
+    answer: <p>Auto desde {autoFrom} (laterales y medallón); parabrisas completo desde {windshield}. Aceptamos todos los métodos de pago. Nanocerámica para casa y negocio desde {nanoFrom} <span className="price-vat">+ IVA</span> por metro cuadrado; el IR75, desde {ir75From} <span className="price-vat">+ IVA</span>. Plata Reflex y esmerilado desde {archFrom} <span className="price-vat">+ IVA</span>. Mínimo de proyecto {minimum} <span className="price-vat">+ IVA</span>. Película inteligente y seguridad se cotizan sin precio de lista.</p>,
   },
   {
     question: "¿Qué garantía tiene?",

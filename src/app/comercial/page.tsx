@@ -7,13 +7,13 @@ import { Icon } from "@/components/Icon";
 import { ProcessRail } from "@/components/ProcessRail";
 import { SarroService } from "@/components/SarroService";
 import { PriceBlock } from "@/components/PriceBlock";
-import { prices } from "@/lib/public-facts";
+import { peso, prices } from "@/lib/public-facts";
+import { homePriceRows, projectMinimumText } from "@/lib/price-rows";
 
-const peso = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
 
 export const metadata = { alternates: { canonical: "/comercial/" },
   title: "Polarizado comercial en Guadalajara y Zapopan",
-  description: "Polarizado para oficinas, fachadas y plantas. Nanocerámica desde $800 + IVA por metro cuadrado. Seguridad y control solar según el cristal. Instalamos en Zapopan y Guadalajara.",
+  description: "Polarizado para oficinas, fachadas y plantas en Zapopan y Guadalajara. Nanocerámica desde $850 + IVA por m². Seguridad y control solar según el cristal.",
 };
 
 const decisions = [
@@ -33,7 +33,7 @@ const steps = [
 const faqs = [
   { question: "¿Trabajan sólo oficinas?", answer: <p>No. La línea comercial puede aplicarse a oficinas, fachadas, locales e instalaciones institucionales, siempre según el vidrio y el objetivo del proyecto.</p> },
   { question: "¿Pueden cotizar con planos o medidas?", answer: <p>Podemos empezar con la información que ya tengas disponible, como medidas, planos o fotografías del proyecto. Según el alcance, puede hacer falta una revisión adicional antes de cerrar la especificación.</p> },
-  { question: "¿Publican precio por m²?", answer: <p>Publicamos precios desde: nanocerámica desde $800 + IVA por m² y otras películas desde $600 + IVA por m², con mínimo de proyecto de $1,500 <span className="price-vat">+ IVA</span>. El precio final cambia con el material, el metraje, el acceso, el retiro de película previa, los horarios y las condiciones del vidrio.</p> },
+  { question: "¿Publican precio por m²?", answer: <p>Publicamos precios desde: nanocerámica desde {peso(prices.nanoFrom)} <span className="price-vat">+ IVA</span> por m² (IR75 desde {peso(prices.nanoIr75From)} <span className="price-vat">+ IVA</span>) y Plata Reflex o esmerilado desde {peso(prices.architectureFrom)} <span className="price-vat">+ IVA</span> por m², con mínimo de proyecto de {peso(prices.projectMinimum)} <span className="price-vat">+ IVA</span>. El precio final cambia con el material, el metraje, el acceso, el retiro de película previa, los horarios y las condiciones del vidrio.</p> },
   { question: "¿La película reflectiva da privacidad de noche?", answer: <p>No debe prometerse así. La privacidad reflectiva depende del contraste de iluminación y puede invertirse cuando el interior está más iluminado que el exterior. <Link href="/guias/privacidad-ventanas-noche/">Entender privacidad de noche</Link>.</p> },
 ] as const;
 
@@ -84,7 +84,7 @@ export default function CommercialPage() {
           </div>
           <div className="commercial-solution-list">
             <Link href="/peliculas/nanoceramica/"><span>Control solar y claridad</span><strong>Nanocerámica</strong><Icon name="arrow" size={18}/></Link>
-            <Link href="/peliculas/plata-reflecta/"><span>Privacidad diurna y apariencia reflectiva</span><strong>Plata Reflecta</strong><Icon name="arrow" size={18}/></Link>
+            <Link href="/peliculas/plata-reflecta/"><span>Privacidad diurna y apariencia reflectiva</span><strong>Plata Reflex</strong><Icon name="arrow" size={18}/></Link>
             <Link href="/peliculas/seguridad/"><span>Retención de fragmentos</span><strong>Seguridad</strong><Icon name="arrow" size={18}/></Link>
             <Link href="/peliculas/privacidad/"><span>Control de visibilidad</span><strong>Privacidad</strong><Icon name="arrow" size={18}/></Link>
             <Link href="/pelicula-inteligente-pdlc/"><span>Privacidad con un botón, en interior</span><strong>Película inteligente</strong><Icon name="arrow" size={18}/></Link>
@@ -131,11 +131,8 @@ export default function CommercialPage() {
         <div className="container">
           <PriceBlock
             title="Precios desde"
-            rows={[
-              { label: "Nanocerámica", price: `${peso.format(prices.nanoFrom)} por m²`, vat: true },
-              { label: "Otras películas para negocio, incluida plata reflecta", price: `${peso.format(prices.architectureFrom)} por m²`, vat: true },
-            ]}
-            footnote={<>Mínimo de proyecto {peso.format(prices.projectMinimum)} <span className="price-vat">+ IVA</span>. Seguridad y película inteligente se cotizan aparte.</>}
+            rows={homePriceRows}
+            footnote={<>{projectMinimumText} Seguridad y película inteligente se cotizan aparte.</>}
           />
         </div>
       </section>

@@ -1,6 +1,9 @@
 /** Hechos públicos de esta ronda. El nombre del dueño no se publica. */
 
+/** Nombre de la empresa en títulos, siteName, OG, manifiesto, RSS, pie y esquema. Decisión de Fer, 13 dic 2026. */
 export const brandName = "Hightech Polarizados";
+/** Otras formas en que la gente escribe el nombre. Solo para el esquema (alternateName). */
+export const brandAlternateNames = ["HIGHTECH Polarizados", "High Tech Polarizados"] as const;
 
 export const hoursLabel = "Lunes a sábado, de 10:00 a 19:00, con cita. Domingo cerrado.";
 

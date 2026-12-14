@@ -1,5 +1,5 @@
 {
-  "instructions": "Solo fotos reales de trabajos de HIGHTECH. Nada generado, de stock ni del fabricante. Guarda el archivo en public/images/ y añade un objeto en items. category solo puede ser residencial, comercial o automotriz. Deja items vacío en una categoría y la página muestra el estado vacío de ese filtro.",
+  "instructions": "Solo fotos reales de trabajos de HIGHTECH. Nada generado ni de stock. Guarda el archivo en public/images/ y añade un objeto en items. category solo puede ser residencial, comercial o automotriz. Deja items vacío en una categoría y la página muestra el estado vacío de ese filtro.",
   "items": [
     {
       "id": "residencial-ventanal",

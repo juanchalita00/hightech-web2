@@ -217,7 +217,7 @@ export default function Page() {
             <h2>Respaldo claro por película.</h2>
             <ul className={styles.warrantyList}>
               <li><span>Nanocerámica interior (casa, negocio y auto)</span><strong>10 años</strong></li>
-              <li><span>Plata Reflecta</span><strong>5 años</strong></li>
+              <li><span>Plata Reflex</span><strong>5 años</strong></li>
               <li><span>Película de seguridad</span><strong>5 o 10 años, según la película</strong></li>
               <li><span>Esmerilado y película exterior</span><strong>1 año</strong></li>
             </ul>

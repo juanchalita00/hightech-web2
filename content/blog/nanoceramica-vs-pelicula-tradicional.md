@@ -29,9 +29,9 @@ Los tonos se pueden combinar por cristal o por zona. En la protección térmica,
 
 Las fichas de la gama reportan un rechazo alto de UV, de hasta 99%, y hasta 95% de rechazo de radiación infrarroja. Esa cifra de infrarrojo no significa 95% menos calor dentro de la habitación o del vehículo.
 
-## Plata Reflecta es otra decisión
+## Plata Reflex es otra decisión
 
-Plata Reflecta es solo para arquitectura. Da privacidad de día, apariencia de espejo y control solar, y es más económica que la nanocerámica. No la presentamos como una opción superior: resuelve otra prioridad.
+Plata Reflex es solo para arquitectura. Da privacidad de día, apariencia de espejo y control solar, y es más económica que la nanocerámica. No la presentamos como una opción superior: resuelve otra prioridad.
 
 La película de seguridad incolora también es solo para arquitectura. Ayuda a retener fragmentos. No es irrompible, no es antibalas y no garantiza impedir una intrusión. No hay película de seguridad automotriz.
 

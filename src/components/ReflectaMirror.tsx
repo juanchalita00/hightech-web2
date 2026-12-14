@@ -17,7 +17,7 @@ export function ReflectaMirror() {
             <div className="reflecta-shot">
               <Image
                 src="/images/comparador/fachada-exterior-base.webp"
-                alt="Fachada de día con película Plata Reflecta: el cristal refleja el cielo como un espejo."
+                alt="Fachada de día con película Plata Reflex: el cristal refleja el cielo como un espejo."
                 width={1600}
                 height={900}
               />

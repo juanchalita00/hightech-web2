@@ -23,7 +23,7 @@ La protección UV es distinta de la oscuridad. Una película puede cuidar interi
 
 La privacidad depende de qué lado tiene más luz. De día, con el exterior más iluminado, se dificulta ver hacia adentro. De noche, si hay más luz dentro, el efecto se invierte y sí se puede ver el interior. No existe privacidad total ni las 24 horas. En casa, la película se complementa con cortinas.
 
-Si el objetivo es que un vecino no vea hacia dentro, se revisan tonos oscuros, Plata Reflecta o una solución que difumine la vista, como un esmerilado. Siempre hay un intercambio entre luz, vista y presupuesto.
+Si el objetivo es que un vecino no vea hacia dentro, se revisan tonos oscuros, Plata Reflex o una solución que difumine la vista, como un esmerilado. Siempre hay un intercambio entre luz, vista y presupuesto.
 
 ## El cristal también pone condiciones
 

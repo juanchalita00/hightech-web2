@@ -10,14 +10,12 @@ import { ProcessRail } from "@/components/ProcessRail";
 import { SarroService } from "@/components/SarroService";
 import { HightechTip } from "@/components/HightechTip";
 import { PriceBlock } from "@/components/PriceBlock";
-import { prices } from "@/lib/public-facts";
-
-const peso = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
+import { homePriceRows, projectMinimumText } from "@/lib/price-rows";
 import styles from "./residential-v1.module.css";
 
 export const metadata = { alternates: { canonical: "/residencial/" },
   title: "Polarizado residencial en Zapopan y Guadalajara",
-  description: "Polarizado para casa. Nanocerámica desde $800 + IVA por metro cuadrado. Menos calor, con la luz que quieres conservar. Instalamos en Zapopan y Guadalajara.",
+  description: "Polarizado para casa en Zapopan y Guadalajara. Nanocerámica desde $850 + IVA por m². Menos calor, con la luz que quieres conservar.",
 };
 
 const decisions = [
@@ -103,7 +101,7 @@ export default function ResidentialPage() {
             <h2>No empezamos por el tono. Empezamos por lo que quieres resolver.</h2>
             <div className="solution-link-list">
               <Link href="/peliculas/nanoceramica/"><span><strong>Nanocerámica</strong><small>Control solar con distintos niveles de luz, desde opciones muy claras hasta más oscuras.</small></span><Icon name="arrow" size={18}/></Link>
-              <Link href="/peliculas/plata-reflecta/"><span><strong>Plata Reflecta</strong><small>Control solar y privacidad durante el día con una apariencia más reflectiva.</small></span><Icon name="arrow" size={18}/></Link>
+              <Link href="/peliculas/plata-reflecta/"><span><strong>Plata Reflex</strong><small>Control solar y privacidad durante el día con una apariencia más reflectiva.</small></span><Icon name="arrow" size={18}/></Link>
               <Link href="/peliculas/privacidad/"><span><strong>Privacidad</strong><small>Para limitar la visibilidad hacia el interior, considerando que el efecto cambia entre día y noche.</small></span><Icon name="arrow" size={18}/></Link>
               <Link href="/peliculas/seguridad/"><span><strong>Seguridad</strong><small>Ayuda a mantener unidos los fragmentos del cristal en caso de rotura.</small></span><Icon name="arrow" size={18}/></Link>
               <Link href="/pelicula-inteligente-pdlc/"><span><strong>Película inteligente</strong><small>De opaca a transparente en vidrio interior. En baño, solo lejos del agua.</small></span><Icon name="arrow" size={18}/></Link>
@@ -171,11 +169,8 @@ export default function ResidentialPage() {
         <div className="container">
           <PriceBlock
             title="Precios desde"
-            rows={[
-              { label: "Nanocerámica", price: `${peso.format(prices.nanoFrom)} por m²`, vat: true },
-              { label: "Otras películas para casa, incluida plata reflecta", price: `${peso.format(prices.architectureFrom)} por m²`, vat: true },
-            ]}
-            footnote={<>Mínimo de proyecto {peso.format(prices.projectMinimum)} <span className="price-vat">+ IVA</span>. Seguridad y película inteligente se cotizan aparte.</>}
+            rows={homePriceRows}
+            footnote={<>{projectMinimumText} Seguridad y película inteligente se cotizan aparte.</>}
           />
         </div>
       </section>

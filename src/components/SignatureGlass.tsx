@@ -100,11 +100,11 @@ const views = [
   },
   {
     id: "reflecta",
-    label: "Reflecta",
+    label: "Plata Reflex",
     shade: 0,
     mirror: true,
     src: "/images/comparador/fachada-exterior-reflecta.webp",
-    alt: "Fachada moderna vista desde la calle, con película Plata Reflecta de apariencia espejo en el cristal.",
+    alt: "Fachada moderna vista desde la calle, con película Plata Reflex de apariencia espejo en el cristal.",
   },
 ] as const;
 
@@ -207,7 +207,7 @@ export function SignatureGlass() {
       <p className={styles.signatureStatus} aria-live="polite">Desde la calle · {view.label}</p>
 
       <p className={styles.signatureFootnote}>
-        Desde la calle, un tono más bajo se ve más oscuro. Reflecta se ve como espejo. Es apariencia, no desempeño.
+        Desde la calle, un tono más bajo se ve más oscuro. Plata Reflex se ve como espejo. Es apariencia, no desempeño.
       </p>
     </div>
   );
