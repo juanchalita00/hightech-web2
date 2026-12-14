@@ -45,6 +45,19 @@ export const prices = {
   windshieldFrom: 1500, // sin dato de IVA, igual que el auto
 };
 
+/**
+ * Plazos de garantía: UNA sola fuente para /garantias/, /nosotros/, la portada y los términos.
+ * Película exterior (protección exterior): 1 año. Corrección 2, 13-dic-2026 (pedido de Marcos).
+ * El esmerilado comparte ese plazo, como ya decían /nosotros/ y los términos. No usar content/warranties.json:
+ * esa lista está cerrada mientras warrantiesApproved=false.
+ */
+export const warranties = {
+  nano: "10 años",
+  plataReflex: "5 años",
+  security: "5 o 10 años, según la película",
+  exterior: "1 año",
+} as const;
+
 /** Formato de precio en pesos sin decimales: $1,000. */
 export const peso = (value: number) => new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(value);
 

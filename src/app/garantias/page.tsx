@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ProductCTA } from "@/components/ProductCTA";
 import { HightechTip } from "@/components/HightechTip";
 import { ogFor } from "@/lib/seo";
+import { warranties } from "@/lib/public-facts";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/garantias/" }, openGraph: ogFor("/garantias/"),
@@ -11,10 +12,11 @@ export const metadata: Metadata = {
 };
 
 const rows = [
-  ["Nanocerámica en casa o negocio", "10 años"],
-  ["Nanocerámica automotriz", "10 años"],
-  ["Plata Reflex", "5 años"],
-  ["Película de seguridad", "5 o 10 años, según la película"],
+  ["Nanocerámica en casa o negocio", warranties.nano],
+  ["Nanocerámica automotriz", warranties.nano],
+  ["Plata Reflex", warranties.plataReflex],
+  ["Película de seguridad", warranties.security],
+  ["Esmerilado y película exterior", warranties.exterior],
 ];
 
 export default function Page() {

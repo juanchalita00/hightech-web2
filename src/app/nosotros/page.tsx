@@ -4,7 +4,7 @@ import Link from "next/link";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { addressLine, googleProfile, hoursLabel } from "@/lib/public-facts";
+import { addressLine, googleProfile, hoursLabel, warranties } from "@/lib/public-facts";
 import { truth } from "@/lib/truth";
 import styles from "./nosotros.module.css";
 import { ogFor } from "@/lib/seo";
@@ -191,10 +191,10 @@ export default function Page() {
             <p className={styles.eyebrow}>Garantía por escrito</p>
             <h2>Respaldo claro por película.</h2>
             <ul className={styles.warrantyList}>
-              <li><span>Nanocerámica interior (casa, negocio y auto)</span><strong>10 años</strong></li>
-              <li><span>Plata Reflex</span><strong>5 años</strong></li>
-              <li><span>Película de seguridad</span><strong>5 o 10 años, según la película</strong></li>
-              <li><span>Esmerilado y película exterior</span><strong>1 año</strong></li>
+              <li><span>Nanocerámica interior (casa, negocio y auto)</span><strong>{warranties.nano}</strong></li>
+              <li><span>Plata Reflex</span><strong>{warranties.plataReflex}</strong></li>
+              <li><span>Película de seguridad</span><strong>{warranties.security}</strong></li>
+              <li><span>Esmerilado y película exterior</span><strong>{warranties.exterior}</strong></li>
             </ul>
           </div>
         </div>

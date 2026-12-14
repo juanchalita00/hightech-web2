@@ -5,7 +5,7 @@ import { Icon } from "@/components/Icon";
 import { ReviewStars } from "@/components/ReviewStars";
 import { ServiceAreaLinks } from "@/components/ServiceAreaLinks";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { airportName, brandName, googleProfile, peso, prices, responsePromise } from "@/lib/public-facts";
+import { airportName, brandName, googleProfile, peso, prices, responsePromise, warranties } from "@/lib/public-facts";
 import { getReviewExcerpts, reviewDate } from "@/lib/review-excerpts";
 import { truth } from "@/lib/truth";
 import styles from "./portada.module.css";
@@ -352,8 +352,9 @@ export default function HomePage() {
 
           <h3 style={{ marginTop: "2.5rem" }}>Garantía por escrito</h3>
           <ul className={styles.warranty}>
-            <li><span>Nanocerámica interior</span><strong>10 años</strong></li>
-            <li><span>Plata Reflex</span><strong>5 años</strong></li>
+            <li><span>Nanocerámica interior</span><strong>{warranties.nano}</strong></li>
+            <li><span>Plata Reflex</span><strong>{warranties.plataReflex}</strong></li>
+            <li><span>Esmerilado y película exterior</span><strong>{warranties.exterior}</strong></li>
           </ul>
           <p><Link href="/garantias/">Ver todas las garantías</Link></p>
         </div>

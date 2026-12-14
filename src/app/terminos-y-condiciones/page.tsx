@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ogFor } from "@/lib/seo";
+import { warranties } from "@/lib/public-facts";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/terminos-y-condiciones/" }, openGraph: ogFor("/terminos-y-condiciones/"),
@@ -50,9 +51,9 @@ const SECCIONES: { t: string; p: string[] }[] = [
     "p": [
       "La garantía que aplica a tu trabajo se indica en tu cotización:",
       "Nanocerámica: 10 años en el material y 10 años en la instalación.",
-      "Plata Reflex: 5 años.",
-      "Película de seguridad: 5 o 10 años, según la película.",
-      "Esmerilado y cualquier película instalada por el exterior del vidrio: 1 año.",
+      `Plata Reflex: ${warranties.plataReflex}.`,
+      `Película de seguridad: ${warranties.security}.`,
+      `Esmerilado y cualquier película instalada por el exterior del vidrio: ${warranties.exterior}.`,
       "Otras películas: la garantía indicada en la cotización.",
       "Los defectos visibles (rayones, basura o burbujas que sigan después del curado) deben reportarse dentro de los 15 días siguientes a la instalación.",
       "La garantía no cubre golpes, rayones posteriores a la instalación, daños por limpiadores con amoniaco ni choque térmico del vidrio."
