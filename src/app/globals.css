@@ -221,7 +221,7 @@ a:hover .text-link svg, .text-link:hover svg, .journey-card:hover .journey-cta s
 .proof-list { display: grid; align-content: center; padding: clamp(1.5rem, 4vw, 3rem); background: white; }
 .proof-list article { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1.35rem 0; }
 .proof-list article:not(:last-child) { border-bottom: 1px solid var(--line); }
-.proof-list article > span { color: #9aa4b7; font-size: .72rem; font-weight: 800; }
+.proof-list article > span { color: #56607a; font-size: .72rem; font-weight: 800; }
 .proof-list p { margin: .45rem 0 0; color: var(--ink-soft); font-size: .9rem; }
 
 /* Final CTA */
@@ -1287,13 +1287,13 @@ thead th { background: var(--surface-alt); }
 .project-standard-grid > div p:not(.eyebrow) { color:var(--ink-soft); }
 .project-standard-grid ol { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
 .project-standard-grid li { display:grid; grid-template-columns:3rem 1fr; gap:1rem; padding:1.2rem 0; border-bottom:1px solid var(--line); }
-.project-standard-grid li > span { color:#9ca6bb; font-size:.7rem; font-weight:830; letter-spacing:.08em; }
+.project-standard-grid li > span { color:#56607a; font-size:.7rem; font-weight:830; letter-spacing:.08em; }
 .project-standard-grid li p { margin:.3rem 0 0; color:var(--ink-soft); font-size:.86rem; }
 .project-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; }
 .project-card { overflow:hidden; border:1px solid var(--line); border-radius:1.35rem; background:white; text-decoration:none; }
 .project-card-visual { min-height:15rem; display:grid; place-items:center; color:var(--brand); background:linear-gradient(145deg,#e8f1fb,#ccd8ec); }
 .project-card > div:last-child { padding:1.15rem; }
-.project-card small { text-transform:uppercase; letter-spacing:.1em; color:#8791a6; font-weight:800; }
+.project-card small { text-transform:uppercase; letter-spacing:.1em; color:#56607a; font-weight:800; }
 .project-card h3 { margin:.55rem 0 1rem; }
 .project-card > div:last-child > span { display:flex; align-items:center; gap:.35rem; color:var(--brand); font-weight:760; font-size:.86rem; }
 .project-case-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
@@ -1873,4 +1873,4 @@ thead th { background: var(--surface-alt); }
 
 /* Enlaces sueltos con al menos 24 px de alto; radios del formulario más grandes. */
 .nap-block a, .location-review footer a { display: inline-block; padding-block: .2rem; }
-.quote-form input[type="radio"], .quote-form input[type="checkbox"] { width: 1.4rem; height: 1.4rem; }
+.quote-form input[type="radio"], .quote-form input[type="checkbox"] { width: 1.6rem; height: 1.6rem; }

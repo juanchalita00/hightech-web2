@@ -419,3 +419,4 @@
 
 /* Enlaces sueltos: al menos 24 px de alto para el dedo (kit: «Lo que se toca mide al menos 24×24»). */
 .review figcaption a, .facts a, .proofGrid p > a { display: inline-block; padding-block: .2rem; }
+.page p > a:only-child { display: inline-block; padding-block: .2rem; }
