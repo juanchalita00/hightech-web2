@@ -31,10 +31,6 @@ export function AutomotiveToneGuide() {
               <span>{data.label}</span>
               <p>{data.use}</p>
             </div>
-            <div className="auto-tone-spec">
-              <span>TSER</span>
-              <strong>{film.tser}%</strong>
-            </div>
             <Icon name="arrow" size={18} />
           </Link>
         );

@@ -167,7 +167,6 @@ export default async function TonePage({ params }: { params: Promise<{ tone: str
         facts={[
           { label: "Luz", value: copy.light },
           { label: "Rayos UV", value: "Bloquea hasta 99%" },
-          { label: "Calor del sol", value: `Bloquea hasta ${film.tser}% del calor` },
         ]}
         image={img ? {
           src: img.src,

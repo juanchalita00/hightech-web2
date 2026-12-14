@@ -412,7 +412,7 @@ thead th { background: var(--surface-alt); }
 .auto-tones-copy h2 { max-width:9ch; }
 .auto-tones-copy > p:not(.eyebrow) { max-width:30rem; margin:1.2rem 0 0; color:var(--ink-soft); }
 .auto-tone-guide { padding:.65rem; border:1px solid var(--line); border-radius:1.6rem; background:white; box-shadow:var(--shadow-card); }
-.auto-tone-row { display:grid; grid-template-columns:4.7rem 1fr 4.8rem auto; gap:1rem; align-items:center; padding:.78rem; border-radius:1rem; text-decoration:none; }
+.auto-tone-row { display:grid; grid-template-columns:4.7rem 1fr auto; gap:1rem; align-items:center; padding:.78rem; border-radius:1rem; text-decoration:none; }
 .auto-tone-row:hover { background:var(--surface-alt); }
 .auto-tone-row:not(:last-of-type) { border-bottom:1px solid #edf0f5; }
 .auto-tone-glass { position:relative; height:3.5rem; display:grid; place-items:center; overflow:hidden; border-radius:.78rem; background-color:#e4e8ed; }
@@ -423,9 +423,6 @@ thead th { background: var(--surface-alt); }
 .auto-tone-main strong { font-size:1.06rem; }
 .auto-tone-main > span { color:var(--brand); font-size:.72rem; font-weight:760; }
 .auto-tone-main p { margin:.28rem 0 0; color:var(--ink-soft); font-size:.74rem; line-height:1.4; }
-.auto-tone-spec { display:grid; justify-items:end; }
-.auto-tone-spec span { color:#626d82; font-size:.64rem; text-transform:uppercase; letter-spacing:.07em; }
-.auto-tone-spec strong { margin-top:.12rem; font-size:1rem; }
 .auto-tone-row > svg { color:#9aa5b8; }
 .auto-tone-note { margin:.9rem .8rem .35rem; color:#626c7f; font-size:.7rem; }
 .automotive-diff-section { padding:clamp(3.5rem,6vw,5.5rem) 0; }
@@ -669,7 +666,6 @@ thead th { background: var(--surface-alt); }
   .commercial-solution-list span { grid-column:1 / -1; }
   .commercial-spec-panel, .commercial-spec-checklist { border-radius:1.4rem; }
   .auto-tone-row { grid-template-columns:3.8rem 1fr auto; gap:.75rem; }
-  .auto-tone-spec { display:none; }
   .auto-law-tones { grid-template-columns:1fr; }
   .auto-tone-main p { display:none; }
 }

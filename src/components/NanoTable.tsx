@@ -5,7 +5,7 @@ export function NanoTable() {
     <div className="table-wrap" tabIndex={0} aria-label="Comparador de películas nanocerámicas">
       <table>
         <thead>
-          <tr><th>Película</th><th>VLT</th><th>UV</th><th>IR</th><th>TSER</th></tr>
+          <tr><th>Película</th><th>VLT</th><th>UV</th><th>IR</th><th>Energía solar total rechazada (TSER)</th></tr>
         </thead>
         <tbody>
           {truth.nano.map((film) => (
@@ -19,7 +19,7 @@ export function NanoTable() {
           ))}
         </tbody>
       </table>
-      <p className="fine-print">Los valores son especificaciones de ficha. Bloquea hasta 95% del infrarrojo a 950 nm; eso no significa 95% menos calor interior.</p>
+      <p className="fine-print">Los valores son especificaciones de ficha. Rechazo infrarrojo a 950 nm: 95 % (dato de ficha); no significa 95 % menos calor interior.</p>
     </div>
   );
 }

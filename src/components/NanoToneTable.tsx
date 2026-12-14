@@ -29,7 +29,6 @@ export function NanoToneTable() {
               style={{ "--tone-bg": toneSamples[film.id] } as CSSProperties}
               aria-hidden="true"
             />
-            <span className={styles.toneMeta}><strong>TSER {film.tser}%</strong></span>
           </Link>
         ))}
       </div>
