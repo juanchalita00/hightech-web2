@@ -4,9 +4,10 @@ import { ApplicationFinalCTA } from "@/components/ApplicationFinalCTA";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import styles from "./servicios.module.css";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/servicios/" },
+  alternates: { canonical: "/servicios/" }, openGraph: ogFor("/servicios/"),
   title: "Soluciones para cristales",
   description: "Encuentra soluciones para reducir calor y deslumbramiento, mejorar privacidad, protección UV o seguridad en cristales residenciales, comerciales y automotrices.",
 };

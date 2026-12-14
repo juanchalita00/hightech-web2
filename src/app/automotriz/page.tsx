@@ -17,10 +17,11 @@ import { HightechTip } from "@/components/HightechTip";
 import { Icon } from "@/components/Icon";
 import { automotiveOnSiteAnswer, automotiveOnSiteQuestion, automotiveOnSiteSchema } from "@/lib/automotive-onsite";
 import { onSitePolicy, prices } from "@/lib/public-facts";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/automotriz/" },
-  title: "Polarizado para auto en Zapopan y Guadalajara",
+  alternates: { canonical: "/automotriz/" }, openGraph: ogFor("/automotriz/"),
+  title: "Polarizado de autos en Guadalajara",
   description: "Polarizado nanocerámico para auto en Zapopan y Guadalajara. Laterales y medallón desde $4,000; parabrisas completo desde $1,500. Garantía de 10 años.",
 };
 

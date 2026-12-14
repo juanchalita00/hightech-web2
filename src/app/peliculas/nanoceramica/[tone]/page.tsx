@@ -13,6 +13,7 @@ import { JaliscoLawQuote } from "@/components/JaliscoLaw";
 import { toneDatasheet, type LineaIrToneId } from "@/lib/datasheets";
 import { getNanoProduct, release, truth } from "@/lib/truth";
 import { toneName } from "@/lib/tones";
+import { ogFor } from "@/lib/seo";
 
 const toneCopy: Record<string, { headline: string; decision: string; light: string; where: string; whereNote: string; caution?: string; neighbors: string[] }> = {
   IR75: {
@@ -128,8 +129,8 @@ export async function generateMetadata({ params }: { params: Promise<{ tone: str
   const copy = toneCopy[film.id];
   return {
     title: `Polarizado nanocerámico tono ${toneName(film.id)}`,
-    description: `Tono ${toneName(film.id)}: ${copy.headline} Bloquea los rayos UV y el calor del sol, y deja pasar la luz de este tono.`,
-    alternates:{canonical:`/peliculas/nanoceramica/${tone.toLowerCase()}/`},
+    description: `Tono ${toneName(film.id)} de la película nanocerámica HIGHTECH: ${copy.headline} Bloquea hasta 99% de los rayos UV y frena el calor del sol.`,
+    alternates:{canonical:`/peliculas/nanoceramica/${tone.toLowerCase()}/`}, openGraph: ogFor(`/peliculas/nanoceramica/${tone.toLowerCase()}/`),
     robots: pageRobots(release.routes.tonePagesIndexable),
   };
 }

@@ -5,11 +5,12 @@ import { JaliscoLaw } from "@/components/JaliscoLaw";
 import { LeadMagnet } from "@/components/LeadMagnet";
 import { ProductCTA } from "@/components/ProductCTA";
 import { HightechTip } from "@/components/HightechTip";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/guias/polarizado-automotriz-jalisco/" },
-  title: "Polarizado automotriz en Jalisco: qué tono va en cada cristal",
-  description: "Qué tono se usa en cada cristal del auto en Jalisco, qué dice la regla y qué vemos en la práctica en Guadalajara. Te asesoramos para elegir con buena visibilidad.",
+  alternates: { canonical: "/guias/polarizado-automotriz-jalisco/" }, openGraph: ogFor("/guias/polarizado-automotriz-jalisco/"),
+  title: "Polarizado de auto en Jalisco: tonos",
+  description: "Qué tono se usa en cada cristal del auto en Jalisco, qué dice la ley citada tal cual y qué vemos en Guadalajara. Para elegir con buena visibilidad.",
 };
 
 export default function Page() {

@@ -7,8 +7,9 @@ import { LineaIrSpecsTable } from "@/components/LineaIrSpecsTable";
 import { NanoComparison } from "@/components/NanoComparison";
 import { ProductCTA } from "@/components/ProductCTA";
 import { ProductHero } from "@/components/ProductHero";
+import { ogFor } from "@/lib/seo";
 
-export const metadata = { alternates: { canonical: "/peliculas/nanoceramica/" },
+export const metadata = { alternates: { canonical: "/peliculas/nanoceramica/" }, openGraph: ogFor("/peliculas/nanoceramica/"),
   title: "Película nanocerámica",
   description: "Cinco tonos de nanocerámica. Todos cortan los rayos UV y el calor infrarrojo. Entre más oscuro, más calor bloquea en total.",
 };

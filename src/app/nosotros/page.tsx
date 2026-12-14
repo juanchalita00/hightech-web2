@@ -7,9 +7,10 @@ import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { addressLine, googleProfile, hoursLabel } from "@/lib/public-facts";
 import { truth } from "@/lib/truth";
 import styles from "./nosotros.module.css";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/nosotros/" },
+  alternates: { canonical: "/nosotros/" }, openGraph: ogFor("/nosotros/"),
   title: "Quiénes somos",
   description:
     "Quiénes somos: instalamos película nanocerámica HIGHTECH en casas, negocios y autos. Especialistas por área y taller en Jardines Vallarta, Zapopan.",

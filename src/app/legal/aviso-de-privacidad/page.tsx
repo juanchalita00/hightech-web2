@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { addressLine, brandName, hoursLabel, phoneDisplay } from "@/lib/public-facts";
 import { truth } from "@/lib/truth";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/legal/aviso-de-privacidad/" },
+  alternates: { canonical: "/legal/aviso-de-privacidad/" }, openGraph: ogFor("/legal/aviso-de-privacidad/"),
   title: "Aviso de privacidad",
   description: "Aviso de privacidad de Hightech Polarizados para los datos del formulario de cotización y de WhatsApp.",
   robots: { index: false, follow: false },

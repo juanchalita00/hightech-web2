@@ -5,8 +5,9 @@ import { ProductCTA } from "@/components/ProductCTA";
 import { ProductHero } from "@/components/ProductHero";
 import { ReflectaMirror } from "@/components/ReflectaMirror";
 import { HightechTip } from "@/components/HightechTip";
+import { ogFor } from "@/lib/seo";
 
-export const metadata = { alternates: { canonical: "/peliculas/plata-reflecta/" },
+export const metadata = { alternates: { canonical: "/peliculas/plata-reflecta/" }, openGraph: ogFor("/peliculas/plata-reflecta/"),
   title: "Película Plata Reflex",
   description: "Solución arquitectónica reflectiva para control solar y privacidad principalmente diurna, evaluada según cristal y proyecto.",
 };

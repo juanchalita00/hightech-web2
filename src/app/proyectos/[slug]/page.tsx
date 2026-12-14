@@ -6,6 +6,7 @@ import { ProductCTA } from "@/components/ProductCTA";
 import { requireReleasedInProduction } from "@/lib/deployment";
 import { getPublicProject, getPublicProjects } from "@/lib/projects";
 import { release } from "@/lib/truth";
+import { ogFor } from "@/lib/seo";
 
 const productLabel: Record<string, string> = { NANOCERAMICA: "Nanocerámica" };
 
@@ -28,9 +29,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const project = getPublicProject(slug);
   if (!project) return { robots: { index: false, follow: false } };
   return {
-    title: `Polarizado: ${project.internalTitle}`,
+    title: slug === "aeropuerto-internacional-de-guadalajara" ? "Caso: Aeropuerto de Guadalajara" : `Polarizado: ${project.internalTitle}`,
     description: projectDescriptions[slug] ?? project.problem,
-    alternates:{canonical:`/proyectos/${slug}/`},
+    alternates:{canonical:`/proyectos/${slug}/`}, openGraph: ogFor(`/proyectos/${slug}/`),
     robots: pageRobots(release.routes.projectsPublic),
   };
 }

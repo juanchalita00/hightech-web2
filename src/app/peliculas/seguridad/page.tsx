@@ -5,9 +5,10 @@ import { DatasheetDownloads } from "@/components/DatasheetDownloads";
 import { ProductCTA } from "@/components/ProductCTA";
 import { ProductHero } from "@/components/ProductHero";
 import { HightechTip } from "@/components/HightechTip";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/peliculas/seguridad/" },
+  alternates: { canonical: "/peliculas/seguridad/" }, openGraph: ogFor("/peliculas/seguridad/"),
   title: "Película de seguridad para cristal",
   description: "Película de seguridad que retiene los fragmentos si el cristal se rompe. Garantía de 5 o 10 años según la película. Para casa, negocio y plantas.",
 };

@@ -3,8 +3,9 @@ import { Icon } from "@/components/Icon";
 import { PrivacyDecisionTool } from "@/components/PrivacyDecisionTool";
 import { ProductCTA } from "@/components/ProductCTA";
 import { ProductHero } from "@/components/ProductHero";
+import { ogFor } from "@/lib/seo";
 
-export const metadata = { alternates: { canonical: "/peliculas/privacidad/" },
+export const metadata = { alternates: { canonical: "/peliculas/privacidad/" }, openGraph: ogFor("/peliculas/privacidad/"),
   title: "Privacidad para cristales",
   description: "Opciones de privacidad para cristales según iluminación, oscuridad, reflectividad y necesidad de bloquear o difuminar la visión.",
 };

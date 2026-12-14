@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { GuideHero } from "@/components/GuideHero";
 import { ProductCTA } from "@/components/ProductCTA";
 import { HightechTip } from "@/components/HightechTip";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/guias/estres-termico-cristal/" },
+  alternates: { canonical: "/guias/estres-termico-cristal/" }, openGraph: ogFor("/guias/estres-termico-cristal/"),
   title: "Por qué el tipo de vidrio importa",
-  description: "Un cristal grande al sol se calienta de forma dispareja. Antes de instalar, vemos qué vidrio es para no forzarlo.",
+  description: "Un cristal grande al sol se calienta de forma dispareja. Antes de instalar película revisamos qué vidrio es, para no forzarlo. Así lo decidimos.",
 };
 
 export default function Page() {

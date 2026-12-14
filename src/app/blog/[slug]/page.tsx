@@ -5,7 +5,7 @@ import { AutomotiveLawCopy } from "@/components/AutomotiveLawCopy";
 import { JsonLd } from "@/components/JsonLd";
 import { formatBlogDate, getBlogPost, getBlogPosts } from "@/lib/blog";
 import { Markdown } from "@/lib/markdown";
-import { canonicalUrl } from "@/lib/seo";
+import { canonicalUrl, ogFor } from "@/lib/seo";
 import { truth } from "@/lib/truth";
 import { brandName } from "@/lib/public-facts";
 
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${post.title}`,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}/` },
-    openGraph: { type: "article", title: post.title, description: post.description, publishedTime: post.date, modifiedTime: post.updated },
+    openGraph: { ...ogFor(`/blog/${post.slug}/`), type: "article", title: post.title, description: post.description, publishedTime: post.date, modifiedTime: post.updated },
   };
 }
 

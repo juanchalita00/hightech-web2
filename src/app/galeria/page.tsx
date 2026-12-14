@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GalleryBrowser } from "@/components/GalleryBrowser";
 import { getGalleryItems } from "@/lib/gallery";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/galeria/" },
+  alternates: { canonical: "/galeria/" }, openGraph: ogFor("/galeria/"),
   title: "Galería de proyectos de polarizado",
   description: "Fotos reales de instalaciones residenciales y comerciales de Hightech Polarizados. Instalamos en Zapopan y la zona metropolitana de Guadalajara.",
 };

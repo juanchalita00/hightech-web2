@@ -8,7 +8,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd } from "@/components/JsonLd";
 import { RouteSchema } from "@/components/RouteSchema";
-import { localBusinessSchema, organizationSchema, websiteSchema } from "@/lib/seo";
+import { baseOpenGraph, localBusinessSchema, organizationSchema, websiteSchema } from "@/lib/seo";
 import { brandName } from "@/lib/public-facts";
 import { isPreviewNoindex } from "@/lib/deployment-env";
 
@@ -23,12 +23,7 @@ export const metadata: Metadata = {
   description: `${brandName}: película nanocerámica HIGHTECH, línea IR, para casa, negocio y auto. Menos calor y la luz que eliges. Instalamos en Zapopan y Guadalajara.`,
   // Noindex SOLO en vistas previas (VERCEL_ENV !== "production"). Ver docs/NOINDEX-PREVIEWS.md.
   ...(isPreviewNoindex() ? { robots: { index: false, follow: false } } : {}),
-  openGraph: {
-    type: "website",
-    locale: "es_MX",
-    siteName: brandName,
-    images: [{ url: "/og/hightech-og.jpg", width: 1200, height: 630, alt: `${brandName} · Película nanocerámica HIGHTECH para casa, negocio y auto` }],
-  },
+  openGraph: baseOpenGraph,
   twitter: { card: "summary_large_image", images: ["/og/hightech-og.jpg"] },
   icons: {
     icon: [

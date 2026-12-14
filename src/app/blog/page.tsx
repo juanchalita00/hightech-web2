@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatBlogDate, getBlogPosts } from "@/lib/blog";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/blog/" },
+  alternates: { canonical: "/blog/" }, openGraph: ogFor("/blog/"),
   title: "Blog de películas para cristales",
   description: "Artículos de Hightech Polarizados sobre nanocerámica, confort en casa y porcentajes automotrices. Instalamos en Zapopan y Guadalajara.",
 };

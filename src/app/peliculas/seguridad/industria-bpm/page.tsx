@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductCTA } from "@/components/ProductCTA";
 import { HightechTip } from "@/components/HightechTip";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/peliculas/seguridad/industria-bpm/" },
-  title: "Película de seguridad para plantas y BPM",
-  description: "En plantas de alimento, bebida y farmacéutica, la película de seguridad ayuda a cumplir el punto de control de vidrio que revisan los auditores. No certifica la planta.",
+  alternates: { canonical: "/peliculas/seguridad/industria-bpm/" }, openGraph: ogFor("/peliculas/seguridad/industria-bpm/"),
+  title: "Película de seguridad para plantas",
+  description: "Película de seguridad para plantas de alimentos, bebidas y farmacéutica: ayuda con el punto de control de vidrio de la auditoría. No certifica la planta.",
 };
 
 const sectors = ["Alimentos", "Bebidas", "Lácteos", "Panificación", "Farmacéutica", "Comedores industriales", "Almacenes"];

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { GuideHero } from "@/components/GuideHero";
 import { ProductCTA } from "@/components/ProductCTA";
 import { HightechTip } from "@/components/HightechTip";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/guias/irr-vs-tser/" },
+  alternates: { canonical: "/guias/irr-vs-tser/" }, openGraph: ogFor("/guias/irr-vs-tser/"),
   title: "Calor del sol y tono del polarizado",
   description: "Todos los tonos cortan el calor que se siente en la piel junto a la ventana. La protección total varía un poco con el tono, menos de lo que suele pensarse.",
 };

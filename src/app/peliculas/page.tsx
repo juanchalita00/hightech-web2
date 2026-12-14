@@ -3,8 +3,9 @@ import { Icon } from "@/components/Icon";
 import { ProductCTA } from "@/components/ProductCTA";
 import { ProductHero } from "@/components/ProductHero";
 import { TechnologyMatrix } from "@/components/TechnologyMatrix";
+import { ogFor } from "@/lib/seo";
 
-export const metadata = { alternates: { canonical: "/peliculas/" },
+export const metadata = { alternates: { canonical: "/peliculas/" }, openGraph: ogFor("/peliculas/"),
   title: "Películas para cristales",
   description: "Compara nanocerámica, película reflectiva, seguridad, privacidad y película inteligente PDLC según el problema, la apariencia y la aplicación.",
 };

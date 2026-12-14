@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/terminos-y-condiciones/" },
+  alternates: { canonical: "/terminos-y-condiciones/" }, openGraph: ogFor("/terminos-y-condiciones/"),
   title: "Términos y Condiciones",
   description: "Términos y Condiciones de Hightech Polarizados: pago, medidas, fecha de instalación, curado y garantía de la película. Instalamos en Zapopan y Guadalajara.",
 };

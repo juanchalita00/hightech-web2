@@ -7,9 +7,10 @@ import { TrustHero } from "@/components/TrustHero";
 import { automotiveOnSiteAnswer, automotiveOnSiteQuestion, automotiveOnSiteSchema } from "@/lib/automotive-onsite";
 import { hoursLabel, prices } from "@/lib/public-facts";
 import { homeFaqItems } from "@/lib/home-faq";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/preguntas-frecuentes/" },
+  alternates: { canonical: "/preguntas-frecuentes/" }, openGraph: ogFor("/preguntas-frecuentes/"),
   title: "Preguntas frecuentes de polarizado",
   description: "Respuestas claras sobre polarizado: calor, luz, auto en Jalisco, tiempos, garantía y precios desde. Hightech Polarizados instala en Zapopan y Guadalajara.",
 };

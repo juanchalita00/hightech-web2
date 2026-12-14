@@ -9,6 +9,7 @@ import { airportName, brandName, googleProfile, peso, prices, responsePromise } 
 import { getReviewExcerpts, reviewDate } from "@/lib/review-excerpts";
 import { truth } from "@/lib/truth";
 import styles from "./portada.module.css";
+import { ogFor } from "@/lib/seo";
 
 /*
  * Portada. Viene de la portada de la rama boceto-portada-fichas (Fer, 19 a 25 nov 2026) con los cambios del brief del 13 dic 2026:
@@ -18,7 +19,7 @@ import styles from "./portada.module.css";
 export const metadata: Metadata = {
   title: { absolute: `Polarizado en Guadalajara y Zapopan | ${brandName}` },
   description: "Polarizado para autos, casas y negocios en Guadalajara y Zapopan. Película nanocerámica HIGHTECH: menos calor y tú eliges el tono. Cotiza por WhatsApp.",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/" }, openGraph: ogFor("/"),
 };
 
 const wa = { sourcePage: "/" } as const;

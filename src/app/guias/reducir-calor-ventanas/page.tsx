@@ -3,11 +3,12 @@ import { GuideHero } from "@/components/GuideHero";
 import { ProductCTA } from "@/components/ProductCTA";
 import { HightechTip } from "@/components/HightechTip";
 import { peso, prices } from "@/lib/public-facts";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/guias/reducir-calor-ventanas/" },
+  alternates: { canonical: "/guias/reducir-calor-ventanas/" }, openGraph: ogFor("/guias/reducir-calor-ventanas/"),
   title: "Cómo bajar el calor de las ventanas",
-  description: "El calor entra con el sol, no solo con el tono oscuro. Una película nanocerámica lo corta y deja la luz que elijas.",
+  description: "El calor entra con el sol, no solo por un tono claro. La película nanocerámica frena el calor del sol y deja pasar la luz que elijas. Así se decide.",
 };
 
 export default function Page() {

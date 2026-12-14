@@ -118,3 +118,16 @@ export function localBusinessSchema() {
     ],
   };
 }
+
+/** Open Graph base. Las páginas lo repiten con su url (Next reemplaza openGraph completo, no lo mezcla). */
+export const baseOpenGraph = {
+  type: "website" as const,
+  locale: "es_MX",
+  siteName: brandName,
+  images: [{ url: "/og/hightech-og.jpg", width: 1200, height: 630, alt: `${brandName} · Película nanocerámica HIGHTECH para casa, negocio y auto` }],
+};
+
+/** og:url igual al canonical de la página (brief 13 dic 2026, §7). */
+export function ogFor(path: string) {
+  return { ...baseOpenGraph, url: path };
+}

@@ -7,9 +7,10 @@ import { TrustHero } from "@/components/TrustHero";
 import { getPublicProjects } from "@/lib/projects";
 import { requireReleasedInProduction } from "@/lib/deployment";
 import { release } from "@/lib/truth";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/proyectos/" },
+  alternates: { canonical: "/proyectos/" }, openGraph: ogFor("/proyectos/"),
   title: "Proyectos documentados",
   description: "Casos de Hightech Polarizados con el problema, la película instalada y el resultado que se puede mostrar. Las fotos sueltas están en la galería.",
   robots: pageRobots(release.routes.projectsPublic),

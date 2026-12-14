@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductCTA } from "@/components/ProductCTA";
 import { HightechTip } from "@/components/HightechTip";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/garantias/" },
+  alternates: { canonical: "/garantias/" }, openGraph: ogFor("/garantias/"),
   title: "Garantías de polarizado",
   description: "Nanocerámica y automotriz, 10 años. Películas de seguridad, 5 o 10 años según la película. Hightech Polarizados. Instalamos en Zapopan y Guadalajara.",
 };

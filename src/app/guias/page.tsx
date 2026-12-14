@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { GuideCard } from "@/components/GuideCard";
 import { GuideHero } from "@/components/GuideHero";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/guias/" },
+  alternates: { canonical: "/guias/" }, openGraph: ogFor("/guias/"),
   title: "Guías de polarizado",
-  description: "Guías en claro sobre calor, rayos UV, luz, privacidad de noche y el tono del auto en Jalisco.",
+  description: "Guías cortas sobre polarizado: cómo bajar el calor, rayos UV, qué significa el número del tono, privacidad de noche y el tono del auto en Jalisco.",
 };
 
 const guides = [

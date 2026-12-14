@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { GuideHero } from "@/components/GuideHero";
 import { ProductCTA } from "@/components/ProductCTA";
 import { HightechTip } from "@/components/HightechTip";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/guias/privacidad-ventanas-noche/" },
+  alternates: { canonical: "/guias/privacidad-ventanas-noche/" }, openGraph: ogFor("/guias/privacidad-ventanas-noche/"),
   title: "Privacidad de noche en las ventanas",
   description: "De día un tono o un espejo esconden la sala. De noche, si la luz está adentro, se vuelve a ver. Así funciona el contraste.",
 };

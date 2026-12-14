@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { GuideHero } from "@/components/GuideHero";
 import { ProductCTA } from "@/components/ProductCTA";
 import { HightechTip } from "@/components/HightechTip";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/guias/proteccion-uv-ventanas/" },
+  alternates: { canonical: "/guias/proteccion-uv-ventanas/" }, openGraph: ogFor("/guias/proteccion-uv-ventanas/"),
   title: "Rayos UV en las ventanas",
   description: "Los rayos UV decoloran pisos y muebles junto a la ventana. La nanocerámica los bloquea en todos los tonos, también en el más claro.",
 };

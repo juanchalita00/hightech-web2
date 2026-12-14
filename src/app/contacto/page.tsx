@@ -7,11 +7,12 @@ import { QuotePrep } from "@/components/QuotePrep";
 import { TrustHero } from "@/components/TrustHero";
 import { isQuoteService } from "@/lib/quote";
 import { truth } from "@/lib/truth";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/contacto/" },
-  title: "Cotizar polarizado en Zapopan y Guadalajara",
-  description: "Pide una cotización de polarizado residencial, comercial o automotriz. Instalamos en Zapopan y la zona metropolitana de Guadalajara. Elige si te contactamos por WhatsApp o por correo.",
+  alternates: { canonical: "/contacto/" }, openGraph: ogFor("/contacto/"),
+  title: "Cotizar polarizado en Guadalajara",
+  description: "Pide tu cotización de polarizado para casa, negocio o auto en Guadalajara y Zapopan. Te contestamos por WhatsApp o por correo, el mismo día.",
 };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ servicio?: string; producto?: string }> }) {

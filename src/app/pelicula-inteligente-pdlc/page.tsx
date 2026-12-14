@@ -6,11 +6,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { PdlcExamples } from "@/components/PdlcExamples";
 import { PdlcLayers } from "@/components/PdlcLayers";
 import { pdlcQuotePath } from "@/lib/quote";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/pelicula-inteligente-pdlc/" },
+  alternates: { canonical: "/pelicula-inteligente-pdlc/" }, openGraph: ogFor("/pelicula-inteligente-pdlc/"),
   title: "Película inteligente PDLC",
-  description: "Película inteligente PDLC, también llamada vidrio inteligente: el cristal pasa de opaco a transparente. Cotización con visita técnica. Instalamos en Zapopan y Guadalajara.",
+  description: "Película inteligente PDLC o vidrio inteligente: con un botón, el cristal pasa de opaco a transparente. Se cotiza con visita técnica en Zapopan y Guadalajara.",
 };
 
 const faqs = [

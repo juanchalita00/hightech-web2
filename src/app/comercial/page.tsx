@@ -9,10 +9,11 @@ import { SarroService } from "@/components/SarroService";
 import { PriceBlock } from "@/components/PriceBlock";
 import { peso, prices } from "@/lib/public-facts";
 import { homePriceRows, projectMinimumText } from "@/lib/price-rows";
+import { ogFor } from "@/lib/seo";
 
 
-export const metadata = { alternates: { canonical: "/comercial/" },
-  title: "Polarizado comercial en Guadalajara y Zapopan",
+export const metadata = { alternates: { canonical: "/comercial/" }, openGraph: ogFor("/comercial/"),
+  title: "Polarizado comercial en Guadalajara",
   description: "Polarizado para oficinas, fachadas y plantas en Zapopan y Guadalajara. Nanocerámica desde $850 + IVA por m². Seguridad y control solar según el cristal.",
 };
 

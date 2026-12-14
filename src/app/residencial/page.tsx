@@ -13,9 +13,10 @@ import { PriceBlock } from "@/components/PriceBlock";
 import { homePriceRows, projectMinimumText } from "@/lib/price-rows";
 import { homeFaqItems } from "@/lib/home-faq";
 import styles from "./residential-v1.module.css";
+import { ogFor } from "@/lib/seo";
 
-export const metadata = { alternates: { canonical: "/residencial/" },
-  title: "Polarizado residencial en Zapopan y Guadalajara",
+export const metadata = { alternates: { canonical: "/residencial/" }, openGraph: ogFor("/residencial/"),
+  title: "Polarizado residencial Guadalajara",
   description: "Polarizado para casa en Zapopan y Guadalajara. Nanocerámica desde $850 + IVA por m². Menos calor, con la luz que quieres conservar.",
 };
 

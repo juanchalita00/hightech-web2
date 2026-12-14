@@ -3,11 +3,12 @@ import Link from "next/link";
 import { GuideHero } from "@/components/GuideHero";
 import { ProductCTA } from "@/components/ProductCTA";
 import { HightechTip } from "@/components/HightechTip";
+import { ogFor } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/guias/que-es-vlt/" },
-  title: "Qué significan 75, 50, 35, 15 y 5 en un polarizado",
-  description: "El número del tono es la luz que el cristal deja pasar. 75 es claro. 5 es muy oscuro. No mide, por sí solo, el calor.",
+  alternates: { canonical: "/guias/que-es-vlt/" }, openGraph: ogFor("/guias/que-es-vlt/"),
+  title: "Qué significa el número del tono",
+  description: "El número del tono es la luz que el cristal deja pasar: 75 es claro y 5 es muy oscuro. Por sí solo no mide el calor. Aquí te explicamos cómo leerlo.",
 };
 
 export default function Page() {
