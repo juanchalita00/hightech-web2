@@ -5,7 +5,7 @@ import { getGoogleReviews, type GoogleReview } from "@/lib/google-reviews";
  * Fuera: Christian Chávez (superlativo sin prueba, brief 13 dic 2026) y Michael Richards (grados sin método).
  */
 export const reviewExcerpts: Record<string, string> = {
-  "Valeria Garnica": "Me gustó mucho el servicio, me pareció muy buena la asesoría… …bajó el calor de la habitación y no modifico la vista.",
+  "Valeria Garnica": "Me gustó mucho el servicio, me pareció muy buena la asesoría.",
   "Miguel Tiongson": "Excelente asesoría, atención y servicio. Muy buena calidad de trabajo.",
   "Marivi AC": "Excelente, servicio, todos muy atentos y puntuales.",
 };
